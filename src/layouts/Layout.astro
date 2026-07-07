@@ -127,7 +127,7 @@ const htmlLang = Astro.currentLocale === 'it' ? 'it' : 'en';
 			</div>
 		</dialog>
 
-		<script is:inline set:html={`window.__L7_CAL_INLINE__=${JSON.stringify(calInline)};`} />
+		<script is:inline set:html={`window.__MC_CAL_INLINE__=${JSON.stringify(calInline)};`} />
 
 		<script is:inline>
 			(function () {
@@ -238,7 +238,7 @@ const htmlLang = Astro.currentLocale === 'it' ? 'it' : 'en';
 
 		<script is:inline>
 			(function () {
-				var cfg = window.__L7_CAL_INLINE__;
+				var cfg = window.__MC_CAL_INLINE__;
 				if (!cfg) return;
 				var dialog = document.getElementById('cal-booking-dialog');
 				var closeBtn = document.getElementById('cal-booking-dialog-close');

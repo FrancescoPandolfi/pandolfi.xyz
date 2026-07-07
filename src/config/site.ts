@@ -1,7 +1,7 @@
 export const site = {
-	brand: 'LAYER7',
+	brand: 'MicroCode Lab',
 	tagline: 'AI-Powered. Human-Validated.',
-	email: 'hello@layer7.io',
+	email: 'hello@microcode.io',
 	portfolioUrl: '#',
 } as const;
 

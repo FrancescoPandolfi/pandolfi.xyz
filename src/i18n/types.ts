@@ -62,7 +62,7 @@ export interface Translations {
 			feature: string;
 			fullTime: string;
 			agency: string;
-			layer7: string;
+			brand: string;
 		}[];
 	};
 	pricingPlans: {

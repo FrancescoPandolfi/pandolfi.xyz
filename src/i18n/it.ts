@@ -2,17 +2,17 @@ import type { Translations } from './types';
 
 export const it: Translations = {
 	meta: {
-		title: 'LAYER7 — AI-Powered. Human-Validated.',
+		title: 'MicroCode Lab — AI-Powered. Human-Validated.',
 		description:
 			'Angular enterprise in abbonamento. Sviluppo accelerato dall\'AI, revisione a livello Principal. Metti in pausa o disdici quando vuoi.',
 		ogLocale: 'it_IT',
 		serviceType: 'Ingegneria Angular enterprise',
-		ogImageAlt: 'LAYER7 — anteprima social',
+		ogImageAlt: 'MicroCode Lab — anteprima social',
 	},
 	ui: {
 		navAvailability: 'Verifica disponibilità',
 		openMenu: 'Apri menu',
-		homeAria: 'Home LAYER7',
+		homeAria: 'Home MicroCode Lab',
 		scroll: 'Scorri',
 		pricingEyebrow: 'PREZZI',
 		pricingHeadline: 'Un abbonamento. Metti in pausa quando vuoi.',
@@ -30,7 +30,7 @@ export const it: Translations = {
 	hero: {
 		headline: 'Ingegneria Angular. Accelerata.',
 		subheadline:
-			'Elimina il collo di bottiglia delle assunzioni. LAYER7 unisce la velocità dell\'AI alla maestria di livello Principal per consegnare architetture Angular a prova di proiettile. Zero overhead gestionale. Zero debito tecnico. Solo output.',
+			'Elimina il collo di bottiglia delle assunzioni. MicroCode Lab unisce la velocità dell\'AI alla maestria di livello Principal per consegnare architetture Angular a prova di proiettile. Zero overhead gestionale. Zero debito tecnico. Solo output.',
 		ctaPrimary: 'Vedi piani e prezzi',
 		ctaSecondary: 'Prenota un intro di 15 min',
 		ctaMicro: 'Nessuna call obbligatoria. Parti in 24 ore.',
@@ -71,31 +71,31 @@ export const it: Translations = {
 	},
 	comparison: {
 		headline: 'Il nuovo standard ingegneristico.',
-		headers: ['Efficienza', 'Assunzione full-time', 'Agenzia tradizionale', 'LAYER7'],
+		headers: ['Efficienza', 'Assunzione full-time', 'Agenzia tradizionale', 'MicroCode Lab'],
 		rows: [
 			{
 				feature: 'Investimento mensile',
 				fullTime: '$18k–25k+ (costo totale)',
 				agency: '$15k–30k+',
-				layer7: 'Fisso $7.495',
+				brand: 'Fisso $7.495',
 			},
 			{
 				feature: 'Tempo di onboarding',
 				fullTime: '3–6 mesi',
 				agency: '4–6 settimane',
-				layer7: 'Meno di 24 ore',
+				brand: 'Meno di 24 ore',
 			},
 			{
 				feature: 'Impegno',
 				fullTime: 'Alto (equity/HR)',
 				agency: 'Contratti 6–12 mesi',
-				layer7: 'Mese per mese',
+				brand: 'Mese per mese',
 			},
 			{
 				feature: 'Rumore amministrativo',
 				fullTime: 'Daily stand-up',
 				agency: 'Account management',
-				layer7: 'Zero. Async first.',
+				brand: 'Zero. Async first.',
 			},
 		],
 	},
@@ -115,14 +115,14 @@ export const it: Translations = {
 				'Metti in pausa o disdici quando vuoi',
 			],
 			cta: 'Prenota un intro di 15 min',
-			mailSubject: 'LAYER7 — Richiesta piano Architect',
+			mailSubject: 'MicroCode Lab — Richiesta piano Architect',
 			highlight: true,
 		},
 	],
 	faqs: [
 		{
 			q: 'Perché non assumere semplicemente un Senior Developer a tempo pieno?',
-			a: 'Il costo "fully loaded" di un Senior Angular negli USA (stipendio, benefit, 401k, equity e tasse) supera spesso i $220k/anno. Aggiungi 3 mesi di hiring e l\'overhead gestionale. Con LAYER7 ottieni subito esecuzione a livello Principal con un costo fisso. Scali quando hai roadmap e metti in pausa quando non serve. È ingegneria come utility, non come passivo.',
+			a: 'Il costo "fully loaded" di un Senior Angular negli USA (stipendio, benefit, 401k, equity e tasse) supera spesso i $220k/anno. Aggiungi 3 mesi di hiring e l\'overhead gestionale. Con MicroCode Lab ottieni subito esecuzione a livello Principal con un costo fisso. Scali quando hai roadmap e metti in pausa quando non serve. È ingegneria come utility, non come passivo.',
 		},
 		{
 			q: 'Come funziona il processo "AI-Augmented, Human-Vetted"?',
@@ -142,7 +142,7 @@ export const it: Translations = {
 		},
 		{
 			q: 'Come funziona la funzione "Pausa"?',
-			a: 'Qui LAYER7 batte le agenzie tradizionali. I cicli di fatturazione sono su 31 giorni. Se usi il servizio 10 giorni e poi metti in pausa, i restanti 21 giorni restano accreditati. Puoi riprendere e usarli quando la roadmap lo richiede, senza scadenza.',
+			a: 'Qui MicroCode Lab batte le agenzie tradizionali. I cicli di fatturazione sono su 31 giorni. Se usi il servizio 10 giorni e poi metti in pausa, i restanti 21 giorni restano accreditati. Puoi riprendere e usarli quando la roadmap lo richiede, senza scadenza.',
 		},
 		{
 			q: 'Qual è il vostro tech stack principale?',
@@ -154,11 +154,11 @@ export const it: Translations = {
 		},
 		{
 			q: 'Chi possiede la proprietà intellettuale?',
-			a: 'Tu. Al 100%. Tutto il codice, gli asset e la documentazione consegnati da LAYER7 sono di tua esclusiva proprietà al pagamento. Noi forniamo l\'expertise; tu possiedi i risultati.',
+			a: 'Tu. Al 100%. Tutto il codice, gli asset e la documentazione consegnati da MicroCode Lab sono di tua esclusiva proprietà al pagamento. Noi forniamo l\'expertise; tu possiedi i risultati.',
 		},
 		{
 			q: 'Come gestite sicurezza e NDA?',
-			a: 'La sicurezza è nel protocollo LAYER7. Seguiamo il principio del minimo privilegio per l\'accesso ai repo e firmiamo NDA e questionari di sicurezza standard. Logica proprietaria e dati restano strettamente confidenziali.',
+			a: 'La sicurezza è nel protocollo MicroCode Lab. Seguiamo il principio del minimo privilegio per l\'accesso ai repo e firmiamo NDA e questionari di sicurezza standard. Logica proprietaria e dati restano strettamente confidenziali.',
 		},
 		{
 			q: 'Ci sono rimborsi?',
@@ -174,30 +174,30 @@ export const it: Translations = {
 		subheadline: 'Prenotazioni aperte per novembre 2026. Resta 1 slot.',
 		primaryBtn: {
 			text: 'Prenota un intro di 15 min',
-			link: 'https://cal.com/layer7/15min-intro',
+			link: 'https://cal.com/microcode/15min-intro',
 			subtext: 'Attesa media: 1 settimana',
-			calLink: 'layer7/15min-intro',
+			calLink: 'microcode/15min-intro',
 			calNamespace: '15min-intro',
 			calBrandColor: '#dfff00',
 			calConfig: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
 		},
 		secondaryBtn: {
 			text: 'Email per la corsia prioritaria',
-			emailDisplay: 'build@layer7.studio',
-			link: `mailto:build@layer7.studio?subject=${encodeURIComponent('LAYER7 // Richiesta accesso prioritario: [Nome progetto]')}`,
+			emailDisplay: 'hello@microcode.io',
+			link: `mailto:hello@microcode.io?subject=${encodeURIComponent('MicroCode Lab // Richiesta accesso prioritario: [Nome progetto]')}`,
 			subtext: 'Risposta in meno di 4 ore',
 		},
 	},
 	legal: {
 		privacy: {
-			title: 'Privacy Policy — LAYER7',
+			title: 'Privacy Policy — MicroCode Lab',
 			description:
-				'Privacy Policy per i servizi di ingegneria Angular in abbonamento LAYER7 e come trattiamo i tuoi dati.',
+				'Privacy Policy per i servizi di ingegneria Angular in abbonamento MicroCode Lab e come trattiamo i tuoi dati.',
 			eyebrow: 'Legale',
-			heading: 'LAYER7 // Privacy Policy',
+			heading: 'MicroCode Lab // Privacy Policy',
 			lastUpdated: 'Ultimo aggiornamento: aprile 2026',
 			intro:
-				'In LAYER7 rispettiamo la tua privacy e la tua proprietà intellettuale. Questa policy descrive come gestiamo i dati per i nostri servizi in abbonamento architetturale.',
+				'In MicroCode Lab rispettiamo la tua privacy e la tua proprietà intellettuale. Questa policy descrive come gestiamo i dati per i nostri servizi in abbonamento architetturale.',
 			sections: [
 				{
 					title: '1. Dati che raccogliamo',
@@ -235,7 +235,7 @@ export const it: Translations = {
 				{
 					title: '4. Proprietà intellettuale e riservatezza',
 					paragraphs: [
-						'Tutte le informazioni proprietarie, la business logic e i codebase condivisi con LAYER7 sono trattati come strettamente confidenziali. Non mostriamo il tuo lavoro proprietario nel portfolio senza consenso scritto esplicito.',
+						'Tutte le informazioni proprietarie, la business logic e i codebase condivisi con MicroCode Lab sono trattati come strettamente confidenziali. Non mostriamo il tuo lavoro proprietario nel portfolio senza consenso scritto esplicito.',
 					],
 				},
 				{
@@ -262,19 +262,19 @@ export const it: Translations = {
 			],
 		},
 		terms: {
-			title: 'Termini di servizio — LAYER7',
+			title: 'Termini di servizio — MicroCode Lab',
 			description:
-				'Termini di servizio per l\'ingegneria Angular in abbonamento e la consulenza architetturale LAYER7.',
+				'Termini di servizio per l\'ingegneria Angular in abbonamento e la consulenza architetturale MicroCode Lab.',
 			eyebrow: 'Legale',
-			heading: 'LAYER7 // Termini di servizio',
+			heading: 'MicroCode Lab // Termini di servizio',
 			lastUpdated: 'Ultimo aggiornamento: aprile 2026',
 			intro:
-				'Benvenuto in LAYER7. Abbonandoti ai nostri servizi architetturali accetti i seguenti termini. Li abbiamo mantenuti semplici e trasparenti—come scriviamo il codice.',
+				'Benvenuto in MicroCode Lab. Abbonandoti ai nostri servizi architetturali accetti i seguenti termini. Li abbiamo mantenuti semplici e trasparenti—come scriviamo il codice.',
 			sections: [
 				{
 					title: '1. Il protocollo di servizio',
 					paragraphs: [
-						'LAYER7 fornisce ingegneria Angular ad alta velocità e consulenza architetturale.',
+						'MicroCode Lab fornisce ingegneria Angular ad alta velocità e consulenza architetturale.',
 						'<strong>La regola "One Track":</strong> l\'abbonamento copre un task di sviluppo attivo alla volta. Puoi avere una coda illimitata, ma li eseguiamo in sequenza per garantire qualità Principal.',
 						'<strong>Cadenza di consegna:</strong> puntiamo a 48–72 ore per la maggior parte dei task. Cambi architetturali complessi possono richiedere più tempo, comunicato via Slack/Loom.',
 					],
@@ -284,7 +284,7 @@ export const it: Translations = {
 					paragraphs: [
 						'<strong>Modello prepagato:</strong> i servizi sono fatturati mensilmente in anticipo.',
 						'<strong>Pausa o disdetta:</strong> puoi mettere in pausa o disdire in qualsiasi momento dal portale di fatturazione. In pausa, i giorni restanti del ciclo vengono conservati per uso futuro.',
-						'<strong>Nessun rimborso:</strong> per l\'intensità del lavoro architetturale e l\'allocazione immediata delle risorse, LAYER7 non offre rimborsi una volta iniziato il ciclo di fatturazione.',
+						'<strong>Nessun rimborso:</strong> per l\'intensità del lavoro architetturale e l\'allocazione immediata delle risorse, MicroCode Lab non offre rimborsi una volta iniziato il ciclo di fatturazione.',
 					],
 				},
 				{
@@ -297,14 +297,14 @@ export const it: Translations = {
 				{
 					title: '4. Workflow di comunicazione',
 					paragraphs: [
-						'<strong>Asincrono first:</strong> per mantenere l\'efficienza del "Deep Work", LAYER7 opera in modalità asincrona via Slack.',
+						'<strong>Asincrono first:</strong> per mantenere l\'efficienza del "Deep Work", MicroCode Lab opera in modalità asincrona via Slack.',
 						'<strong>Sync strategici:</strong> è inclusa una video call strategica da 30 minuti a settimana per allineare roadmap e decisioni ad alto livello.',
 					],
 				},
 				{
 					title: '5. Responsabilità e garanzia',
 					paragraphs: [
-						'<strong>Consegna "as-is":</strong> pur fornendo codice di livello elite, i servizi LAYER7 sono forniti "as-is". Non siamo responsabili per danni, perdita di dati o interruzioni operative derivanti dall\'implementazione delle nostre raccomandazioni architetturali.',
+						'<strong>Consegna "as-is":</strong> pur fornendo codice di livello elite, i servizi MicroCode Lab sono forniti "as-is". Non siamo responsabili per danni, perdita di dati o interruzioni operative derivanti dall\'implementazione delle nostre raccomandazioni architetturali.',
 						'<strong>Dipendenze terze:</strong> non siamo responsabili per problemi da API, librerie (inclusi aggiornamenti Angular core) o provider di hosting di terze parti.',
 					],
 				},
