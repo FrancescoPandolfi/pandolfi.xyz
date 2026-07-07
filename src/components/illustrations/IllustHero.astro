@@ -1,0 +1,164 @@
+---
+/**
+ * Hero illustration — floating isometric layer (rhombus), scaled up.
+ * Transparent canvas: no backdrop, no floor shadow, no CSS drop-shadow on usage.
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+/** Rhombus center (isometric top face) */
+const ox = 220;
+const oy = 143;
+---
+
+<svg
+	class:list={['illust-hero max-w-full', className]}
+	viewBox="0 0 480 360"
+	fill="none"
+	xmlns="http://www.w3.org/2000/svg"
+	aria-hidden="true"
+>
+	<defs>
+		<linearGradient id="ih-top" x1="220" y1="78" x2="220" y2="206" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#f4f4f8" stop-opacity="0.22" />
+			<stop offset="0.45" stop-color="#f4f4f8" stop-opacity="0.09" />
+			<stop offset="1" stop-color="#dfff00" stop-opacity="0.14" />
+		</linearGradient>
+
+		<!-- Grain only inside shape alpha — unclipped turbulence fills the filter bbox (grey rectangle bug). -->
+		<filter id="ih-grain" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" result="n" />
+			<feColorMatrix
+				in="n"
+				type="matrix"
+				values="1 0 0 0 0
+				        0 1 0 0 0
+				        0 0 1 0 0
+				        0 0 0 0.18 0"
+				result="g"
+			/>
+			<feComposite in="g" in2="SourceGraphic" operator="in" result="gClip" />
+			<feBlend in="SourceGraphic" in2="gClip" mode="overlay" />
+		</filter>
+
+		<filter id="ih-glow" x="-60%" y="-60%" width="220%" height="220%">
+			<feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b" />
+			<feMerge>
+				<feMergeNode in="b" />
+				<feMergeNode in="SourceGraphic" />
+			</feMerge>
+		</filter>
+	</defs>
+
+	<g class="illust-float">
+		<g transform={`translate(248 178) scale(1.48) translate(${-ox} ${-oy})`}>
+			<!-- Primary dashed orbit -->
+			<ellipse
+				cx="220"
+				cy="148"
+				rx="124"
+				ry="42"
+				transform="rotate(-24 220 148)"
+				stroke="rgba(223, 255, 0, 0.28)"
+				stroke-width="1"
+				stroke-dasharray="10 14"
+			/>
+			<!-- Secondary orbit, cooler tone -->
+			<ellipse
+				cx="220"
+				cy="152"
+				rx="148"
+				ry="52"
+				transform="rotate(16 220 152)"
+				stroke="rgba(244,244,248,0.11)"
+				stroke-width="0.85"
+				stroke-dasharray="5 12 2 12"
+			/>
+
+			<!-- Faint inner ring -->
+			<ellipse
+				cx="220"
+				cy="143"
+				rx="92"
+				ry="32"
+				transform="rotate(-8 220 143)"
+				stroke="rgba(223,255,0,0.12)"
+				stroke-width="0.65"
+			/>
+
+			<!-- Top face — layer rhombus -->
+			<path
+				d="M220 78l118 70-118 60-118-70 118-60Z"
+				fill="url(#ih-top)"
+				stroke="rgba(223,255,0,0.52)"
+				stroke-width="1.25"
+				stroke-linejoin="round"
+				filter="url(#ih-grain)"
+			/>
+
+			<!-- Grid on top face -->
+			<g stroke="rgba(244,244,248,0.17)" stroke-width="0.75" stroke-linecap="round">
+				<path d="M102 148 338 148" />
+				<path d="M220 78 220 208" />
+			</g>
+
+			<!-- Mid-edge micro ticks -->
+			<g stroke="rgba(244,244,248,0.22)" stroke-width="0.9" stroke-linecap="round">
+				<path d="M220 208v10" />
+				<path d="M338 148h10" />
+				<path d="M102 148h-10" />
+			</g>
+
+			<!-- Corner brackets (open L-shapes, not closed rects) -->
+			<g stroke="rgba(223,255,0,0.4)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+				<path d="M205 66 220 66 220 81" />
+				<path d="M347 138 347 153 332 153" />
+				<path d="M93 153 93 138 108 138" />
+				<path d="M220 215 205 215 205 200" />
+			</g>
+
+			<!-- Accent ticks on vertices -->
+			<g stroke="#dfff00" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round" filter="url(#ih-glow)">
+				<path d="M220 78v12" />
+				<path d="M338 148 328 154" />
+				<path d="M102 148 112 154" />
+			</g>
+
+			<!-- Arc accents -->
+			<path
+				d="M 352 118 A 36 36 0 0 1 388 152"
+				stroke="rgba(223,255,0,0.22)"
+				stroke-width="1"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 88 178 A 28 28 0 0 0 58 208"
+				stroke="rgba(244,244,248,0.14)"
+				stroke-width="0.85"
+				stroke-linecap="round"
+			/>
+
+			<!-- Floating nodes (circles only) -->
+			<g opacity="0.9">
+				<circle cx="58" cy="108" r="4" fill="rgba(223,255,0,0.38)" />
+				<circle cx="395" cy="88" r="3" fill="rgba(223,255,0,0.28)" />
+				<circle cx="402" cy="188" r="3.5" fill="rgba(244,244,248,0.18)" />
+				<circle cx="48" cy="218" r="2.5" fill="rgba(244,244,248,0.22)" />
+				<circle cx="320" cy="52" r="2" fill="rgba(223,255,0,0.35)" />
+				<circle cx="128" cy="62" r="2" fill="rgba(244,244,248,0.14)" />
+				<circle cx="285" cy="232" r="2.5" fill="rgba(223,255,0,0.2)" />
+				<circle cx="175" cy="248" r="2" fill="rgba(244,244,248,0.12)" />
+			</g>
+
+			<!-- Thin “signal” lines -->
+			<g stroke="rgba(244,244,248,0.1)" stroke-width="0.65" stroke-linecap="round">
+				<path d="M32 140h28" />
+				<path d="M390 128h38" />
+				<path d="M210 32v24" />
+			</g>
+		</g>
+	</g>
+</svg>

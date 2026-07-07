@@ -1,0 +1,316 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { callToAction } from '../data/landing';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = `${site.brand} — ${site.tagline}`,
+	description =
+		'Enterprise Angular on subscription. AI-accelerated builds, Principal-level review. Pause or cancel anytime.',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const origin = Astro.site ?? Astro.url;
+const ogImageURL = new URL('/og.svg', origin).href;
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: site.brand,
+	description,
+	url: canonicalURL.href,
+	image: ogImageURL,
+	serviceType: 'Enterprise Angular engineering',
+	areaServed: { '@type': 'Place', name: 'Worldwide' },
+};
+
+const calInline = {
+	calLink: callToAction.primaryBtn.calLink,
+	namespace: callToAction.primaryBtn.calNamespace,
+	config: callToAction.primaryBtn.calConfig,
+	fallbackUrl: callToAction.primaryBtn.link,
+	title: callToAction.primaryBtn.text,
+};
+
+/** Matches Cal element-click embed `ui` (used with our dialog + inline mount). */
+const calUi = {
+	cssVarsPerTheme: {
+		light: { 'cal-brand': callToAction.primaryBtn.calBrandColor },
+		dark: { 'cal-brand': callToAction.primaryBtn.calBrandColor },
+	},
+	hideEventTypeDetails: false,
+	layout: 'month_view' as const,
+};
+
+const calNamespace = callToAction.primaryBtn.calNamespace;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#030304" />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:type" content="image/svg+xml" />
+		<meta property="og:image:alt" content={`${site.brand} — social preview`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL} />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class="antialiased">
+		<slot />
+
+		<dialog
+			id="cal-booking-dialog"
+			class="cal-booking-dialog box-border fixed left-1/2 top-1/2 z-[200] w-[min(calc(100vw-2rem),72rem)] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/12 bg-hero p-0 text-white shadow-[0_32px_120px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/[0.08] backdrop:bg-black/65 backdrop:backdrop-blur-sm open:flex open:max-h-[min(calc(100vh-2.5rem),46rem)] open:flex-col open:min-h-0 sm:w-[min(calc(100vw-3rem),72rem)] sm:open:max-h-[min(calc(100vh-3rem),46rem)]"
+			aria-labelledby="cal-booking-dialog-title"
+		>
+			<div
+				class="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6 sm:py-4"
+			>
+				<h2
+					id="cal-booking-dialog-title"
+					class="font-display text-sm font-semibold tracking-[-0.02em] text-white sm:text-base"
+				>
+					{calInline.title}
+				</h2>
+				<button
+					type="button"
+					id="cal-booking-dialog-close"
+					class="rounded-lg p-2 text-white/55 transition hover:bg-white/[0.08] hover:text-white"
+					aria-label="Close"
+				>
+					<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path
+							d="M6 6l12 12M18 6L6 18"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linecap="round"></path>
+					</svg>
+				</button>
+			</div>
+			<!-- Cal inline mount: same id + width/height 100% + overflow:scroll semantics as Cal snippet -->
+			<div
+				id="my-cal-inline-15min-intro"
+				class="cal-inline-mount box-border min-h-0 w-full min-w-0 flex-1 overflow-scroll overscroll-contain bg-hero"
+			>
+			</div>
+		</dialog>
+
+		<script is:inline set:html={`window.__L7_CAL_INLINE__=${JSON.stringify(calInline)};`} />
+
+		<script is:inline>
+			(function () {
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.querySelectorAll('.reveal-ready').forEach(function (el) {
+						el.classList.add('reveal-visible');
+						el.classList.remove('reveal-ready');
+					});
+					return;
+				}
+				var nodes = [].slice.call(document.querySelectorAll('.reveal-ready'));
+				if (!nodes.length) return;
+				var io = new IntersectionObserver(
+					function (entries) {
+						entries.forEach(function (e) {
+							if (!e.isIntersecting) return;
+							var target = e.target;
+							io.unobserve(target);
+							/* Double rAF: avoids iOS Safari jank when IO fires mid-scroll / mid-paint */
+							requestAnimationFrame(function () {
+								requestAnimationFrame(function () {
+									target.classList.add('reveal-visible');
+									target.classList.remove('reveal-ready');
+								});
+							});
+						});
+					},
+					{ rootMargin: '24px 0px -4% 0px', threshold: 0.05 }
+				);
+				nodes.forEach(function (n) {
+					var delay = n.getAttribute('data-reveal-delay');
+					if (delay) n.style.transitionDelay = delay;
+					io.observe(n);
+				});
+			})();
+		</script>
+
+		<script is:inline>
+			(function () {
+				document.addEventListener(
+					'click',
+					function (e) {
+						if (e.defaultPrevented) return;
+						if (e.button !== 0) return;
+						if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+						var t = e.target;
+						if (!t || !t.closest) return;
+						var a = t.closest('a[href^="#"]');
+						if (!a) return;
+						if (a.getAttribute('target') === '_blank' || a.hasAttribute('download')) return;
+						var href = a.getAttribute('href');
+						if (!href || href === '#') return;
+						var id = decodeURIComponent(href.slice(1));
+						if (!id) return;
+						var el = document.getElementById(id);
+						if (!el) return;
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+						e.preventDefault();
+						el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+						if (history.pushState) {
+							history.pushState(null, '', href);
+						} else {
+							location.hash = href;
+						}
+					},
+					true
+				);
+			})();
+		</script>
+
+		<!-- Cal.com: init + our <dialog> hosts inline embed (not element-click popup) -->
+		<script is:inline define:vars={{ calUi, calNamespace }}>
+			(function (C, A, L) {
+				let p = function (a, ar) {
+					a.q.push(ar);
+				};
+				let d = C.document;
+				C.Cal =
+					C.Cal ||
+					function () {
+						let cal = C.Cal;
+						let ar = arguments;
+						if (!cal.loaded) {
+							cal.ns = {};
+							cal.q = cal.q || [];
+							d.head.appendChild(d.createElement('script')).src = A;
+							cal.loaded = true;
+						}
+						if (ar[0] === L) {
+							const api = function () {
+								p(api, arguments);
+							};
+							const namespace = ar[1];
+							api.q = api.q || [];
+							if (typeof namespace === 'string') {
+								cal.ns[namespace] = cal.ns[namespace] || api;
+								p(cal.ns[namespace], ar);
+								p(cal, ['initNamespace', namespace]);
+							} else p(cal, ar);
+							return;
+						}
+						p(cal, ar);
+					};
+			})(window, 'https://app.cal.com/embed/embed.js', 'init');
+			Cal('init', calNamespace, { origin: 'https://app.cal.com' });
+			Cal.ns[calNamespace]('ui', calUi);
+		</script>
+
+		<script is:inline>
+			(function () {
+				var cfg = window.__L7_CAL_INLINE__;
+				if (!cfg) return;
+				var dialog = document.getElementById('cal-booking-dialog');
+				var closeBtn = document.getElementById('cal-booking-dialog-close');
+				var mount = document.getElementById('my-cal-inline-15min-intro');
+				var inlineDone = false;
+
+				function mountCalInline() {
+					if (inlineDone) return true;
+					if (!mount) return false;
+					var C = window.Cal;
+					var ns = cfg.namespace;
+					if (!C || !C.ns || !C.ns[ns]) return false;
+					try {
+						C.ns[ns]('inline', {
+							elementOrSelector: mount,
+							calLink: cfg.calLink,
+							config: cfg.config || {},
+						});
+						inlineDone = true;
+						return true;
+					} catch (err) {
+						console.error('[Cal inline]', err);
+						return false;
+					}
+				}
+
+				function scheduleMount() {
+					if (mountCalInline()) return;
+					var n = 0;
+					var t = setInterval(function () {
+						n++;
+						if (mountCalInline() || n > 100) {
+							clearInterval(t);
+							if (!inlineDone && mount && cfg.fallbackUrl) {
+								mount.innerHTML =
+									'<p class="px-4 py-8 text-center text-sm leading-relaxed text-white/60">The calendar did not load. <a class="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="' +
+									cfg.fallbackUrl +
+									'" target="_blank" rel="noopener noreferrer">Open Cal.com in a new tab</a>.</p>';
+							}
+						}
+					}, 50);
+				}
+
+				function openDialog() {
+					if (!dialog) return;
+					dialog.showModal();
+					requestAnimationFrame(function () {
+						requestAnimationFrame(scheduleMount);
+					});
+				}
+
+				document.addEventListener(
+					'click',
+					function (e) {
+						var el = e.target.closest && e.target.closest('.js-open-cal-modal');
+						if (!el) return;
+						if (e.button !== 0) return;
+						if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+						e.preventDefault();
+						e.stopPropagation();
+						openDialog();
+					},
+					true
+				);
+
+				if (closeBtn && dialog) {
+					closeBtn.addEventListener('click', function () {
+						dialog.close();
+					});
+				}
+				if (dialog) {
+					dialog.addEventListener('click', function (e) {
+						if (e.target === dialog) dialog.close();
+					});
+				}
+			})();
+		</script>
+	</body>
+</html>

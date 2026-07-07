@@ -1,0 +1,94 @@
+---
+import { pricingPlans, callToAction } from '../../data/landing';
+
+const plan = pricingPlans[0];
+const { primaryBtn } = callToAction;
+---
+
+<section class="relative border-b border-hero/12 py-24 sm:py-32 mesh-accent-band text-hero" id="pricing">
+	<div
+		class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-hero/12 to-transparent"
+		aria-hidden="true"
+	/>
+	<div class="pointer-events-none absolute inset-0 grid-fine-accent opacity-[0.45]" aria-hidden="true" />
+
+	<div class="relative mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+		<div
+			class="reveal-ready mx-auto flex max-w-2xl flex-col items-center gap-2 text-center sm:gap-2.5"
+			data-reveal-delay="40ms"
+		>
+			<p
+				class="font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-hero/50 sm:text-[12px] sm:tracking-[0.24em]"
+			>
+				PRICING
+			</p>
+			<h2
+				class="text-balance font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-hero"
+			>
+				One subscription. Pause anytime.
+			</h2>
+		</div>
+
+		{
+			plan && (
+				<div class="mx-auto mt-14 w-full max-w-[min(100%,28rem)] sm:mt-16 sm:max-w-[30rem]">
+					<div
+						class:list={[
+							'reveal-ready relative overflow-hidden p-9 text-white sm:p-12',
+							plan.highlight
+								? 'card-studio-dark ring-2 ring-white/20'
+								: 'rounded-[var(--radius-studio-lg)] border border-white/12 bg-hero shadow-[0_28px_56px_-28px_rgba(0,0,0,0.45)]',
+						]}
+						data-reveal-delay="100ms"
+					>
+						{plan.highlight && (
+							<div
+								class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-3xl"
+								aria-hidden="true"
+							/>
+						)}
+						<div class="relative">
+							<p class="text-center font-display text-xl font-semibold tracking-[-0.02em] text-white">
+								{plan.name}
+							</p>
+							<p class="mt-2 text-pretty text-center text-base text-white/55">{plan.tagline}</p>
+							<p class="mt-10 text-center font-display text-5xl font-semibold tabular-nums tracking-tight text-white sm:text-6xl lg:text-7xl">
+								{plan.price}
+								<span class="text-xl font-body font-normal tabular-nums text-white/45">{plan.period}</span>
+							</p>
+							<ul class="mt-10 space-y-4 text-base leading-snug text-white/75">
+								{plan.features.map((line) => (
+									<li class="flex gap-3">
+										<span class="mt-0.5 shrink-0 text-accent" aria-hidden="true">
+											<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none">
+												<path
+													d="M3.5 8.5 6.2 11 12.5 4.5"
+													stroke="currentColor"
+													stroke-width="1.75"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+												/>
+											</svg>
+										</span>
+										{line}
+									</li>
+								))}
+							</ul>
+							<a
+								href={primaryBtn.link}
+								class:list={[
+									'js-open-cal-modal btn-glow mt-10 flex w-full min-h-[3.25rem] items-center justify-center rounded-lg py-4 text-base font-semibold transition-[filter,transform]',
+									plan.highlight
+										? 'bg-accent text-hero hover:brightness-105 active:scale-[0.99]'
+										: 'bg-white/92 text-hero hover:bg-white active:scale-[0.99]',
+								]}
+							>
+								{plan.cta}
+							</a>
+						</div>
+					</div>
+				</div>
+			)
+		}
+	</div>
+</section>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+	<rect width="32" height="32" rx="7" fill="#030304" />
+	<!-- Isometric diamond, rounded vertices -->
+	<path
+		d="M17.7678 8.7678 23.2322 14.2322A2.5 2.5 0 0 1 23.2322 17.7678L17.7678 23.2322A2.5 2.5 0 0 1 14.2322 23.2322L8.7678 17.7678A2.5 2.5 0 0 1 8.7678 14.2322L14.2322 8.7678A2.5 2.5 0 0 1 17.7678 8.7678Z"
+		fill="#dfff00"
+	/>
+</svg>

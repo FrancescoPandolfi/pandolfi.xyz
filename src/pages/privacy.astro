@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+	title={`Privacy Policy — ${site.brand}`}
+	description="Privacy Policy for LAYER7 subscription-based Angular engineering and how we handle your data."
+>
+	<SiteHeader />
+	<main class="min-h-[60vh] bg-surface text-ink">
+		<article
+			class="mx-auto max-w-3xl px-4 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+		>
+			<p
+				class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted sm:text-[12px]"
+			>
+				Legal
+			</p>
+			<h1 class="mt-3 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]">
+				LAYER7 // Privacy Policy
+			</h1>
+			<p class="mt-2 text-sm text-ink-muted">Last updated: April 2026</p>
+
+			<p class="mt-10 text-base leading-relaxed text-ink/90">
+				At LAYER7, we respect your privacy and your intellectual property. This policy outlines how we handle
+				data for our architectural subscription services.
+			</p>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					1. Data We Collect
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					We only collect the minimum information necessary to provide our services:
+				</p>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					<strong class="font-semibold text-ink">Contact Information:</strong> Name and email address when you
+					book a call or subscribe.
+				</p>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					<strong class="font-semibold text-ink">Payment Data:</strong> Handled securely via Stripe. We never
+					store or see your full credit card details.
+				</p>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					<strong class="font-semibold text-ink">Project Metadata:</strong> Any technical documentation,
+					repository access, or architectural context you provide via Slack or shared boards.
+				</p>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					2. How We Use Your Data
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">Your data is used exclusively to:</p>
+				<ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink/85 marker:text-accent-dim">
+					<li>Deliver high-velocity Angular engineering and architectural audits.</li>
+					<li>Manage your subscription, billing, and strategic syncs.</li>
+					<li>Communicate project updates and delivery milestones.</li>
+				</ul>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					We do not sell, rent, or trade your data to third parties. Ever.
+				</p>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					3. Third-Party Processors
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					To maintain a &quot;Principal-level&quot; workflow, we use industry-standard tools that comply with
+					high security and privacy standards:
+				</p>
+				<ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink/85 marker:text-accent-dim">
+					<li><strong class="font-semibold text-ink">Stripe:</strong> For secure payment processing.</li>
+					<li>
+						<strong class="font-semibold text-ink">Cal.com / Calendly:</strong> For scheduling strategic
+						syncs.
+					</li>
+					<li><strong class="font-semibold text-ink">Slack:</strong> For daily asynchronous communication.</li>
+					<li>
+						<strong class="font-semibold text-ink">GitHub / GitLab:</strong> For code delivery and
+						architectural reviews (as granted by you).
+					</li>
+				</ul>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					4. Intellectual Property &amp; Confidentiality
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					All proprietary information, business logic, and codebases shared with LAYER7 are treated as strictly
+					confidential. We do not showcase your proprietary work in our portfolio without your explicit written
+					consent.
+				</p>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					5. Data Retention
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					We retain your project data only as long as your subscription is active. Upon cancellation, you may
+					request the permanent deletion of any project-specific data stored in our communication channels.
+				</p>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+					6. Your Rights (GDPR &amp; CCPA)
+				</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					Whether you are based in the EU or the US, you have the right to:
+				</p>
+				<ul class="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink/85 marker:text-accent-dim">
+					<li>Access the personal data we hold about you.</li>
+					<li>Request corrections or deletion of your data.</li>
+					<li>Withdraw consent for communication at any time.</li>
+				</ul>
+			</section>
+
+			<section class="mt-12">
+				<h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">7. Contact</h2>
+				<p class="mt-4 text-base leading-relaxed text-ink/85">
+					For any privacy-related inquiries, please contact us directly via the email provided in your welcome
+					dashboard.
+				</p>
+			</section>
+		</article>
+	</main>
+	<SiteFooter />
+</Layout>

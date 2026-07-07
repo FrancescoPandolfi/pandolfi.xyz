@@ -1,0 +1,86 @@
+---
+import { faqs } from '../../data/landing';
+---
+
+<section class="relative border-t border-ink/6 bg-surface-muted py-24 sm:py-32" id="faq">
+	<div class="pointer-events-none absolute inset-0 grid-fine opacity-[0.35]" aria-hidden="true" />
+
+	<div class="relative mx-auto max-w-3xl px-4 sm:px-8 lg:px-12 lg:max-w-4xl">
+		<h2
+			class="reveal-ready font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink"
+			data-reveal-delay="40ms"
+		>
+			Common questions
+		</h2>
+
+		<div class="mt-12 divide-y divide-ink/10 border-t border-b border-ink/10">
+			{
+				faqs.map((item, i) => {
+					const triggerId = `faq-trigger-${i}`;
+					const panelId = `faq-panel-${i}`;
+					return (
+						<div
+							class="group faq-item reveal-ready"
+							data-state="closed"
+							data-faq-item
+							data-reveal-delay={`${60 + i * 55}ms`}
+						>
+							<button
+								type="button"
+								id={triggerId}
+								class="flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left font-display text-lg font-semibold tracking-[-0.02em] text-ink outline-none transition-colors hover:text-accent-dim sm:text-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+								aria-expanded="false"
+								aria-controls={panelId}
+							>
+								<span>{item.q}</span>
+								<span
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-[transform,border-color,color] duration-300 group-data-[state=open]:rotate-180 group-data-[state=open]:border-accent/30 group-data-[state=open]:text-accent-dim"
+									aria-hidden="true"
+								>
+									<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none">
+										<path
+											d="M4 6 8 10 12 6"
+											stroke="currentColor"
+											stroke-width="1.5"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+								</span>
+							</button>
+							<div
+								id={panelId}
+								role="region"
+								aria-labelledby={triggerId}
+								class="grid grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:grid-rows-[1fr] motion-reduce:transition-none"
+							>
+								<div class="min-h-0 overflow-hidden">
+									<p class="pb-8 pr-2 text-lg leading-relaxed text-ink-muted">{item.a}</p>
+								</div>
+							</div>
+						</div>
+					);
+				})
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	function bindFaqAccordion() {
+		document.querySelectorAll('[data-faq-item]').forEach((item) => {
+			const btn = item.querySelector('button[aria-expanded]');
+			if (!btn || btn.dataset.faqBound === '1') return;
+			btn.dataset.faqBound = '1';
+			btn.addEventListener('click', () => {
+				const open = item.getAttribute('data-state') === 'open';
+				const next = open ? 'closed' : 'open';
+				item.setAttribute('data-state', next);
+				btn.setAttribute('aria-expanded', String(!open));
+			});
+		});
+	}
+
+	bindFaqAccordion();
+	document.addEventListener('astro:page-load', bindFaqAccordion);
+</script>

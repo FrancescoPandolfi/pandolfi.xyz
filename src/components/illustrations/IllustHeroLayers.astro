@@ -1,0 +1,94 @@
+---
+/**
+ * Hero: three floating isometric rhombus layers (reference style).
+ * Dark hero variant: translucent ink-toned fills, noise grain, soft floor shadow,
+ * accent #dfff00 on the top slab only. Decorative (aria-hidden).
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const cx = 200;
+const hw = 78; // half-width (isometric “tile”)
+const hh = 46; // half-height
+
+/** Layer centers bottom → top (enough separation so rhombi don’t overlap) */
+const cy = [248, 148, 52] as const;
+
+function diamondPath(y: number): string {
+	const t = y - hh;
+	const r = cx + hw;
+	const b = y + hh;
+	const l = cx - hw;
+	return `M ${cx} ${t} L ${r} ${y} L ${cx} ${b} L ${l} ${y} Z`;
+}
+---
+
+<svg
+	class:list={['illust-hero illust-float max-w-full', className]}
+	viewBox="0 0 400 320"
+	fill="none"
+	xmlns="http://www.w3.org/2000/svg"
+	aria-hidden="true"
+>
+	<defs>
+		<!-- Fine grain inside layers (reference: speckled / paper) -->
+		<filter
+			id="hl-grain"
+			x="-35%"
+			y="-35%"
+			width="170%"
+			height="170%"
+			color-interpolation-filters="sRGB"
+		>
+			<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="n" />
+			<feColorMatrix
+				in="n"
+				type="matrix"
+				values="1 0 0 0 0
+				        0 1 0 0 0
+				        0 0 1 0 0
+				        0 0 0 0.22 0"
+				result="g"
+			/>
+			<feBlend in="SourceGraphic" in2="g" mode="overlay" />
+		</filter>
+
+		<filter id="hl-blur" x="-80%" y="-80%" width="260%" height="260%">
+			<feGaussianBlur in="SourceGraphic" stdDeviation="14" />
+		</filter>
+
+		<linearGradient id="hl-top-fill" x1="200" y1="6" x2="200" y2="98" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#f4f4f8" stop-opacity="0.14" />
+			<stop offset="1" stop-color="#dfff00" stop-opacity="0.1" />
+		</linearGradient>
+	</defs>
+
+	<!-- Soft “floor” shadow (bottom layer only, drawn first) -->
+	<ellipse cx="200" cy="292" rx="92" ry="12" fill="rgba(0,0,0,0.42)" filter="url(#hl-blur)" opacity="0.9" />
+
+	<!-- Bottom → top: draw bottom first for correct overlap -->
+	<path
+		d={diamondPath(cy[0]!)}
+		fill="rgba(244,244,248,0.1)"
+		stroke="rgba(244,244,248,0.14)"
+		stroke-width="1"
+		filter="url(#hl-grain)"
+	/>
+	<path
+		d={diamondPath(cy[1]!)}
+		fill="rgba(244,244,248,0.11)"
+		stroke="rgba(244,244,248,0.16)"
+		stroke-width="1"
+		filter="url(#hl-grain)"
+	/>
+	<path
+		d={diamondPath(cy[2]!)}
+		fill="url(#hl-top-fill)"
+		stroke="rgba(223,255,0,0.55)"
+		stroke-width="1.15"
+		filter="url(#hl-grain)"
+	/>
+</svg>

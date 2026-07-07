@@ -1,0 +1,86 @@
+---
+import { hero, callToAction } from '../../data/landing';
+import IllustHero from '../illustrations/IllustHero.astro';
+
+const { primaryBtn } = callToAction;
+---
+
+<section class="relative overflow-hidden">
+	<div class="mesh-hero grain relative min-h-[min(92vh,52rem)] text-white">
+		<div class="pointer-events-none absolute inset-0 grid-fine opacity-[0.35]" aria-hidden="true" />
+		<div
+			class="orb pointer-events-none absolute -right-32 top-[12%] h-[22rem] w-[22rem] bg-accent/30"
+			aria-hidden="true"
+		/>
+		<div
+			class="orb pointer-events-none absolute -left-24 bottom-[8%] h-[18rem] w-[18rem] bg-accent/10 opacity-80"
+			style="animation-direction: reverse; animation-duration: 24s; animation-delay: -5s;"
+			aria-hidden="true"
+		/>
+		<div
+			class="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,42rem)] w-[min(90vw,42rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06]"
+			aria-hidden="true"
+		/>
+
+		<div
+			class="relative z-[2] mx-auto flex min-h-[min(92vh,52rem)] max-w-7xl flex-col justify-center px-4 py-20 sm:px-8 lg:px-12 lg:py-24"
+		>
+			<div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+			<div class="relative p-0 sm:p-0 lg:col-span-7 lg:pr-6">
+				<h1
+					class="reveal-ready max-w-[20ch] font-display text-[clamp(2.25rem,7.5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white"
+					data-reveal-delay="40ms"
+				>
+					{hero.headline}
+				</h1>
+
+				<p
+					class="reveal-ready mt-8 max-w-2xl text-[clamp(1.125rem,2.4vw,1.5rem)] font-medium leading-snug text-white/75"
+					data-reveal-delay="90ms"
+				>
+					{hero.subheadline}
+				</p>
+
+				<div class="reveal-ready mt-12" data-reveal-delay="140ms">
+					<div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+						<a
+							href="#pricing"
+							class="btn-glow inline-flex min-h-[3.25rem] items-center justify-center rounded-lg bg-accent px-10 py-4 text-center text-base font-semibold text-hero shadow-[0_0_0_1px_rgba(0,0,0,0.12)_inset,0_24px_56px_-20px_var(--color-accent-glow)] transition-[transform,filter] hover:brightness-105 active:scale-[0.98]"
+						>
+							{hero.ctaPrimary}
+						</a>
+						<a
+							href={primaryBtn.link}
+							class="js-open-cal-modal inline-flex min-h-[3.25rem] items-center justify-center rounded-lg border border-white/18 bg-white/[0.06] px-10 py-4 text-center text-base font-semibold text-white backdrop-blur-md transition-[background-color,border-color,transform] hover:border-white/28 hover:bg-white/10 active:scale-[0.99]"
+						>
+							{hero.ctaSecondary}
+						</a>
+					</div>
+					<p
+						class="mt-3 max-w-xl text-[0.6875rem] leading-snug tracking-[-0.01em] text-white/32 sm:text-[0.75rem] sm:text-white/30"
+					>
+						{hero.ctaMicro}
+					</p>
+				</div>
+			</div>
+
+			<div
+				class="reveal-ready flex justify-center lg:col-span-5 lg:justify-end"
+				data-reveal-delay="120ms"
+				aria-hidden="true"
+			>
+				<IllustHero class="w-full max-w-[min(100%,34rem)] sm:max-w-[min(100%,38rem)] lg:max-w-[42rem]" />
+			</div>
+			</div>
+
+			<div
+				class="reveal-ready mt-16 flex flex-col items-center gap-2 sm:mt-20"
+				data-reveal-delay="220ms"
+				aria-hidden="true"
+			>
+				<span class="font-mono text-[10px] uppercase tracking-[0.32em] text-white/28">Scroll</span>
+				<span class="h-12 w-px rounded-full bg-gradient-to-b from-white/35 to-transparent animate-scroll-hint" />
+			</div>
+		</div>
+	</div>
+</section>

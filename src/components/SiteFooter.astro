@@ -1,0 +1,79 @@
+---
+import { site } from '../config/site';
+import { callToAction } from '../data/landing';
+
+const { headline, subheadline, primaryBtn, secondaryBtn } = callToAction;
+const year = new Date().getFullYear();
+---
+
+<footer
+	id="availability"
+	class="relative scroll-mt-[4.75rem] overflow-hidden border-t border-white/10 bg-hero text-white sm:scroll-mt-[5.5rem]"
+>
+	<div class="pointer-events-none grain absolute inset-0 opacity-40" aria-hidden="true" />
+	<div class="pointer-events-none absolute -right-40 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+
+	<div class="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:px-12">
+		<div class="reveal-ready flex flex-col items-center text-center">
+			<h2 class="max-w-2xl font-display text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-balance">
+				{headline}
+			</h2>
+			<p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
+				{subheadline}
+			</p>
+
+			<div
+				class="relative isolate z-20 mt-12 flex w-full max-w-2xl flex-col gap-10 md:flex-row md:items-stretch md:gap-0"
+			>
+				<div class="flex flex-1 flex-col items-center gap-4 text-center md:items-stretch md:pe-10">
+					<a
+						href={primaryBtn.link}
+						class="js-open-cal-modal btn-glow w-full rounded-lg bg-accent px-6 py-3.5 text-center text-base font-semibold text-hero shadow-[0_0_0_1px_rgba(0,0,0,0.12)_inset,0_16px_40px_-18px_var(--color-accent-glow)] transition-[transform,filter] hover:brightness-105 active:scale-[0.98] sm:py-4"
+					>
+						{primaryBtn.text}
+					</a>
+					<p class="text-sm text-white/45">{primaryBtn.subtext}</p>
+				</div>
+
+				<div
+					class="flex items-center gap-4 md:hidden"
+					aria-hidden="true"
+				>
+					<span class="h-px flex-1 bg-white/12" />
+					<span class="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/35">Or</span>
+					<span class="h-px flex-1 bg-white/12" />
+				</div>
+
+				<div
+					class="flex flex-1 flex-col items-center gap-4 border-white/12 text-center md:items-stretch md:justify-center md:border-l md:ps-10"
+				>
+					<a
+						href={secondaryBtn.link}
+						class="inline-flex w-full min-h-[3.25rem] cursor-pointer items-center justify-center rounded-lg border border-white/22 bg-transparent px-6 py-3.5 text-center font-display text-base font-medium text-white/90 no-underline transition-[border-color,background-color,color] hover:border-white/35 hover:bg-white/[0.06] active:scale-[0.99] sm:min-h-0 sm:py-4"
+					>
+						{secondaryBtn.text}
+					</a>
+					<p class="text-sm text-white/45">{secondaryBtn.subtext}</p>
+					<p class="max-w-xs text-[11px] leading-relaxed text-white/35">
+						No mail app?{' '}
+						<span class="select-all font-mono text-white/55">{secondaryBtn.emailDisplay}</span>
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div
+			class="mt-20 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-10 text-center text-sm text-white/38 sm:flex-row sm:text-left"
+		>
+			<p>© {year} {site.brand}. All rights reserved.</p>
+			<div class="flex gap-10 font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
+				<a href="/terms" class="link-studio text-white/50 transition-colors hover:text-white">
+					Terms
+				</a>
+				<a href="/privacy" class="link-studio text-white/50 transition-colors hover:text-white">
+					Privacy
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
