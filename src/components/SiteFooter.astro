@@ -1,9 +1,15 @@
 ---
-import { site } from '../config/site';
-import { callToAction } from '../data/landing';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
-const { headline, subheadline, primaryBtn, secondaryBtn } = callToAction;
+import { site } from '../config/site';
+import { getTranslations, isLocale } from '../i18n';
+
+const t = getTranslations(Astro.currentLocale);
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const { headline, subheadline, primaryBtn, secondaryBtn } = t.callToAction;
 const year = new Date().getFullYear();
+const termsHref = getRelativeLocaleUrl(locale, 'terms');
+const privacyHref = getRelativeLocaleUrl(locale, 'privacy');
 ---
 
 <footer
@@ -40,7 +46,7 @@ const year = new Date().getFullYear();
 					aria-hidden="true"
 				>
 					<span class="h-px flex-1 bg-white/12" />
-					<span class="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/35">Or</span>
+					<span class="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/35">{t.ui.or}</span>
 					<span class="h-px flex-1 bg-white/12" />
 				</div>
 
@@ -55,7 +61,7 @@ const year = new Date().getFullYear();
 					</a>
 					<p class="text-sm text-white/45">{secondaryBtn.subtext}</p>
 					<p class="max-w-xs text-[11px] leading-relaxed text-white/35">
-						No mail app?{' '}
+						{t.ui.noMailApp}{' '}
 						<span class="select-all font-mono text-white/55">{secondaryBtn.emailDisplay}</span>
 					</p>
 				</div>
@@ -65,13 +71,13 @@ const year = new Date().getFullYear();
 		<div
 			class="mt-20 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-10 text-center text-sm text-white/38 sm:flex-row sm:text-left"
 		>
-			<p>© {year} {site.brand}. All rights reserved.</p>
+			<p>© {year} {site.brand}. {t.ui.rightsReserved}</p>
 			<div class="flex gap-10 font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-				<a href="/terms" class="link-studio text-white/50 transition-colors hover:text-white">
-					Terms
+				<a href={termsHref} class="link-studio text-white/50 transition-colors hover:text-white">
+					{t.ui.terms}
 				</a>
-				<a href="/privacy" class="link-studio text-white/50 transition-colors hover:text-white">
-					Privacy
+				<a href={privacyHref} class="link-studio text-white/50 transition-colors hover:text-white">
+					{t.ui.privacy}
 				</a>
 			</div>
 		</div>

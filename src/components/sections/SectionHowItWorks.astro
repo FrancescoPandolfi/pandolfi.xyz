@@ -1,6 +1,9 @@
 ---
-import { howItWorks } from '../../data/landing';
+import { getTranslations } from '../../i18n';
 import IllustPipeline from '../illustrations/IllustPipeline.astro';
+
+const t = getTranslations(Astro.currentLocale);
+const { howItWorks } = t;
 ---
 
 <section class="relative overflow-x-clip border-b border-ink/6 bg-surface-elevated py-24 sm:py-32" id="how-it-works">

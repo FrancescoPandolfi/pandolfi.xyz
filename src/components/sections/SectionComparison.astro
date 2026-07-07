@@ -1,5 +1,8 @@
 ---
-import { comparison } from '../../data/landing';
+import { getTranslations } from '../../i18n';
+
+const t = getTranslations(Astro.currentLocale);
+const { comparison } = t;
 
 const [h0, h1, h2, h3] = comparison.headers;
 ---

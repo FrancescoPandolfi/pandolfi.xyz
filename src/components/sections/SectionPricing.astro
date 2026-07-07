@@ -1,6 +1,8 @@
 ---
-import { pricingPlans, callToAction } from '../../data/landing';
+import { getTranslations } from '../../i18n';
 
+const t = getTranslations(Astro.currentLocale);
+const { pricingPlans, callToAction } = t;
 const plan = pricingPlans[0];
 const { primaryBtn } = callToAction;
 ---
@@ -20,12 +22,12 @@ const { primaryBtn } = callToAction;
 			<p
 				class="font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.22em] text-hero/50 sm:text-[12px] sm:tracking-[0.24em]"
 			>
-				PRICING
+				{t.ui.pricingEyebrow}
 			</p>
 			<h2
 				class="text-balance font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-hero"
 			>
-				One subscription. Pause anytime.
+				{t.ui.pricingHeadline}
 			</h2>
 		</div>
 

@@ -1,6 +1,9 @@
 ---
-import { edge } from '../../data/landing';
+import { getTranslations } from '../../i18n';
 import PillarLineIcon from '../icons/PillarLineIcon.astro';
+
+const t = getTranslations(Astro.currentLocale);
+const { edge } = t;
 
 const pillarIconVariant = ['speed', 'shield', 'async'] as const;
 ---

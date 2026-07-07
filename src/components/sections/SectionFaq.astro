@@ -1,5 +1,8 @@
 ---
-import { faqs } from '../../data/landing';
+import { getTranslations } from '../../i18n';
+
+const t = getTranslations(Astro.currentLocale);
+const { faqs } = t;
 ---
 
 <section class="relative border-t border-ink/6 bg-surface-muted py-24 sm:py-32" id="faq">
@@ -10,7 +13,7 @@ import { faqs } from '../../data/landing';
 			class="reveal-ready font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink"
 			data-reveal-delay="40ms"
 		>
-			Common questions
+			{t.ui.faqHeadline}
 		</h2>
 
 		<div class="mt-12 divide-y divide-ink/10 border-t border-b border-ink/10">

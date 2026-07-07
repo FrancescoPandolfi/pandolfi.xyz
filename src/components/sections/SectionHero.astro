@@ -1,7 +1,9 @@
 ---
-import { hero, callToAction } from '../../data/landing';
+import { getTranslations } from '../../i18n';
 import IllustHero from '../illustrations/IllustHero.astro';
 
+const t = getTranslations(Astro.currentLocale);
+const { hero, callToAction } = t;
 const { primaryBtn } = callToAction;
 ---
 
@@ -78,7 +80,7 @@ const { primaryBtn } = callToAction;
 				data-reveal-delay="220ms"
 				aria-hidden="true"
 			>
-				<span class="font-mono text-[10px] uppercase tracking-[0.32em] text-white/28">Scroll</span>
+				<span class="font-mono text-[10px] uppercase tracking-[0.32em] text-white/28">{t.ui.scroll}</span>
 				<span class="h-12 w-px rounded-full bg-gradient-to-b from-white/35 to-transparent animate-scroll-hint" />
 			</div>
 		</div>

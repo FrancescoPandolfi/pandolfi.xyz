@@ -1,17 +1,18 @@
 ---
 import '../styles/global.css';
 import { site } from '../config/site';
-import { callToAction } from '../data/landing';
+import { getTranslations } from '../i18n';
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
+const t = getTranslations(Astro.currentLocale);
+
 const {
-	title = `${site.brand} — ${site.tagline}`,
-	description =
-		'Enterprise Angular on subscription. AI-accelerated builds, Principal-level review. Pause or cancel anytime.',
+	title = t.meta.title,
+	description = t.meta.description,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -25,33 +26,36 @@ const jsonLd = {
 	description,
 	url: canonicalURL.href,
 	image: ogImageURL,
-	serviceType: 'Enterprise Angular engineering',
+	serviceType: t.meta.serviceType,
 	areaServed: { '@type': 'Place', name: 'Worldwide' },
 };
 
 const calInline = {
-	calLink: callToAction.primaryBtn.calLink,
-	namespace: callToAction.primaryBtn.calNamespace,
-	config: callToAction.primaryBtn.calConfig,
-	fallbackUrl: callToAction.primaryBtn.link,
-	title: callToAction.primaryBtn.text,
+	calLink: t.callToAction.primaryBtn.calLink,
+	namespace: t.callToAction.primaryBtn.calNamespace,
+	config: t.callToAction.primaryBtn.calConfig,
+	fallbackUrl: t.callToAction.primaryBtn.link,
+	title: t.callToAction.primaryBtn.text,
+	calFallback: t.ui.calFallback,
+	calFallbackLink: t.ui.calFallbackLink,
 };
 
 /** Matches Cal element-click embed `ui` (used with our dialog + inline mount). */
 const calUi = {
 	cssVarsPerTheme: {
-		light: { 'cal-brand': callToAction.primaryBtn.calBrandColor },
-		dark: { 'cal-brand': callToAction.primaryBtn.calBrandColor },
+		light: { 'cal-brand': t.callToAction.primaryBtn.calBrandColor },
+		dark: { 'cal-brand': t.callToAction.primaryBtn.calBrandColor },
 	},
 	hideEventTypeDetails: false,
 	layout: 'month_view' as const,
 };
 
-const calNamespace = callToAction.primaryBtn.calNamespace;
+const calNamespace = t.callToAction.primaryBtn.calNamespace;
+const htmlLang = Astro.currentLocale === 'it' ? 'it' : 'en';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,12 +69,12 @@ const calNamespace = callToAction.primaryBtn.calNamespace;
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:locale" content="en_US" />
+		<meta property="og:locale" content={t.meta.ogLocale} />
 		<meta property="og:image" content={ogImageURL} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:type" content="image/svg+xml" />
-		<meta property="og:image:alt" content={`${site.brand} — social preview`} />
+		<meta property="og:image:alt" content={t.meta.ogImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -104,7 +108,7 @@ const calNamespace = callToAction.primaryBtn.calNamespace;
 					type="button"
 					id="cal-booking-dialog-close"
 					class="rounded-lg p-2 text-white/55 transition hover:bg-white/[0.08] hover:text-white"
-					aria-label="Close"
+					aria-label={t.ui.closeDialog}
 				>
 					<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 						<path
@@ -270,9 +274,13 @@ const calNamespace = callToAction.primaryBtn.calNamespace;
 							clearInterval(t);
 							if (!inlineDone && mount && cfg.fallbackUrl) {
 								mount.innerHTML =
-									'<p class="px-4 py-8 text-center text-sm leading-relaxed text-white/60">The calendar did not load. <a class="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="' +
+									'<p class="px-4 py-8 text-center text-sm leading-relaxed text-white/60">' +
+									cfg.calFallback +
+									' <a class="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent" href="' +
 									cfg.fallbackUrl +
-									'" target="_blank" rel="noopener noreferrer">Open Cal.com in a new tab</a>.</p>';
+									'" target="_blank" rel="noopener noreferrer">' +
+									cfg.calFallbackLink +
+									'</a>.</p>';
 							}
 						}
 					}, 50);

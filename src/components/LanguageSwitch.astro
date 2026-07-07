@@ -1,0 +1,43 @@
+---
+import { localeLabels } from '../i18n/config';
+import { getLocaleSwitchUrl, type Locale } from '../i18n';
+
+interface Props {
+	currentLocale: Locale;
+}
+
+const { currentLocale } = Astro.props;
+const otherLocale: Locale = currentLocale === 'en' ? 'it' : 'en';
+const switchUrl = getLocaleSwitchUrl(currentLocale, Astro.url.pathname, otherLocale);
+---
+
+<div
+	class="flex items-center rounded-xl border border-white/[0.08] bg-white/[0.04] p-0.5"
+	role="group"
+	aria-label="Language"
+>
+	<a
+		href={currentLocale === 'en' ? Astro.url.pathname : switchUrl}
+		class:list={[
+			'rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors',
+			currentLocale === 'en'
+				? 'bg-white/[0.1] text-ink'
+				: 'text-ink-muted hover:text-ink',
+		]}
+		aria-current={currentLocale === 'en' ? 'page' : undefined}
+	>
+		{localeLabels.en}
+	</a>
+	<a
+		href={currentLocale === 'it' ? Astro.url.pathname : switchUrl}
+		class:list={[
+			'rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors',
+			currentLocale === 'it'
+				? 'bg-white/[0.1] text-ink'
+				: 'text-ink-muted hover:text-ink',
+		]}
+		aria-current={currentLocale === 'it' ? 'page' : undefined}
+	>
+		{localeLabels.it}
+	</a>
+</div>

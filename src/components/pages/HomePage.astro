@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SectionHero from '../sections/SectionHero.astro';
+import SectionEdge from '../sections/SectionEdge.astro';
+import SectionHowItWorks from '../sections/SectionHowItWorks.astro';
+import SectionComparison from '../sections/SectionComparison.astro';
+import SectionPricing from '../sections/SectionPricing.astro';
+import SectionFaq from '../sections/SectionFaq.astro';
+import { getTranslations } from '../../i18n';
+
+const t = getTranslations(Astro.currentLocale);
+---
+
+<Layout title={t.meta.title} description={t.meta.description}>
+	<SiteHeader />
+	<main>
+		<SectionHero />
+		<SectionEdge />
+		<SectionHowItWorks />
+		<SectionComparison />
+		<SectionPricing />
+		<SectionFaq />
+	</main>
+	<SiteFooter />
+</Layout>
