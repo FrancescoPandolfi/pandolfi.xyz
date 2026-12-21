@@ -208,7 +208,7 @@ const jsonLd = {
     <main class="relative z-10">
       <!-- 1. HERO -->
       <section aria-label={t.hero.ariaLabel} class="relative overflow-hidden">
-        <div aria-hidden="true" data-parallax="0.22" class="hero-grid absolute inset-0 pointer-events-none will-change-transform"></div>
+        <div aria-hidden="true" data-parallax="0.32" class="hero-grid absolute inset-0 pointer-events-none will-change-transform"></div>
 
         <div class="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 min-h-[min(calc(100svh-68px),760px)] flex flex-col justify-between">
           <div class="relative z-10 my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
@@ -284,7 +284,7 @@ const jsonLd = {
             </div>
 
             <!-- Interactive Architectural Kinetic Gyroscope -->
-            <div data-parallax="0.12" class="lg:col-span-5 flex items-center justify-center reveal-fade will-change-transform" style="--delay: 260ms;">
+            <div data-parallax="0.24" class="lg:col-span-5 flex items-center justify-center reveal-fade will-change-transform" style="--delay: 260ms;">
               <div
                 id="gyro-stage"
                 class="relative w-full max-w-[440px] aspect-square cursor-grab active:cursor-grabbing select-none"
@@ -401,7 +401,7 @@ const jsonLd = {
             <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-5">
               {t.servicesSection.items.map((item, i) => (
                 <div
-                  data-parallax={i === 0 ? "-0.04" : i === 1 ? "0.03" : "0.08"}
+                  data-parallax={i === 0 ? "-0.08" : i === 1 ? "0.06" : "0.15"}
                   class="will-change-transform flex"
                 >
                 <article
@@ -522,13 +522,13 @@ const jsonLd = {
           <div class="relative overflow-hidden border border-rule bg-surface/85 px-6 sm:px-10 lg:px-12 py-12 sm:py-16">
             <div
               aria-hidden="true"
-              data-parallax="-0.1"
+              data-parallax="-0.22"
               class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 rounded-full will-change-transform"
               style="background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 65%);"
             ></div>
             <svg
               aria-hidden="true"
-              data-parallax="-0.14"
+              data-parallax="-0.28"
               viewBox="0 0 320 320"
               fill="none"
               class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 opacity-[0.18] spin-slower will-change-transform"
@@ -588,7 +588,7 @@ const jsonLd = {
               </h2>
 
               <!-- Circular stylized editorial medallion ringed by spinning typographic seal -->
-              <div data-parallax="-0.08" class="mt-7 relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center group will-change-transform">
+              <div data-parallax="-0.16" class="mt-7 relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center group will-change-transform">
                 <!-- Outer spinning typographic ring -->
                 <svg
                   viewBox="0 0 220 220"
@@ -745,37 +745,59 @@ const jsonLd = {
         } catch {}
       });
 
-      // 1. Scroll progress bar + scroll-linked rotating compass + subtle GPU scroll parallax
-      const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+      // 1. Scroll progress bar + scroll-linked rotating compass + silky inertial GPU parallax
+      const parallaxItems = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]")).map(
+        (el) => ({ el, speed: Number(el.dataset.parallax || 0), cur: 0, target: 0 })
+      );
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let scrollRaf = 0;
+      let parallaxRaf = 0;
 
-      const updateScroll = () => {
-        scrollRaf = 0;
+      const computeParallaxTargets = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         if (progress) progress.style.transform = `scaleX(${ratio})`;
-        root.style.setProperty("--scroll-deg", `${(ratio * 240).toFixed(1)}deg`);
+        root.style.setProperty("--scroll-deg", `${(ratio * 320).toFixed(1)}deg`);
 
-        if (!prefersReducedMotion && window.innerWidth >= 768) {
-          const vh = window.innerHeight;
-          for (let i = 0; i < parallaxEls.length; i++) {
-            const el = parallaxEls[i];
-            const speed = Number(el.dataset.parallax || 0);
-            const rect = el.getBoundingClientRect();
-            const centerOffset = rect.top + rect.height / 2 - vh / 2;
-            const shift = Math.max(-42, Math.min(42, centerOffset * speed));
-            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-          }
+        if (prefersReducedMotion || window.innerWidth < 768) {
+          parallaxItems.forEach((item) => {
+            item.cur = 0;
+            item.target = 0;
+            item.el.style.transform = "";
+          });
+          return;
         }
+
+        const vh = window.innerHeight;
+        for (let i = 0; i < parallaxItems.length; i++) {
+          const item = parallaxItems[i];
+          const rect = item.el.getBoundingClientRect();
+          const centerOffset = rect.top + rect.height / 2 - vh / 2;
+          item.target = Math.max(-96, Math.min(96, centerOffset * item.speed));
+        }
+
+        if (!parallaxRaf) parallaxRaf = requestAnimationFrame(stepParallax);
       };
 
-      const onScroll = () => {
-        if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+      const stepParallax = () => {
+        parallaxRaf = 0;
+        let moving = false;
+        for (let i = 0; i < parallaxItems.length; i++) {
+          const item = parallaxItems[i];
+          const diff = item.target - item.cur;
+          if (Math.abs(diff) > 0.12) {
+            item.cur += diff * 0.12;
+            moving = true;
+          } else {
+            item.cur = item.target;
+          }
+          item.el.style.transform = `translate3d(0, ${item.cur.toFixed(2)}px, 0)`;
+        }
+        if (moving) parallaxRaf = requestAnimationFrame(stepParallax);
       };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
-      updateScroll();
+
+      window.addEventListener("scroll", computeParallaxTargets, { passive: true });
+      window.addEventListener("resize", computeParallaxTargets, { passive: true });
+      computeParallaxTargets();
 
       // 2. Subtle ambient spotlight
       window.addEventListener(
