@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+/* Local Brand Fonts */
+@font-face {
+  font-family: "Moderat";
+  src: url("../fonts/Moderat-Extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Moderat Mono";
+  src: url("../fonts/Moderat-Mono-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("../fonts/AzeretMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosart";
+  src: url("../fonts/Rosart-RegularItalic-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --color-charcoal: #11100f;
+  --color-surface: #181715;
+  --color-surface-elevated: #201e1c;
+  --color-rule: #282623;
+  --color-rule-strong: #3d3a34;
+  --color-stone: #f0ece2;
+  --color-stone-muted: #a6a196;
+  --color-stone-dim: #6f6b63;
+  --color-coral: #e5645e;
+
+  --font-display: "Moderat", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Rosart", Georgia, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Moderat Mono", "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --mx: 50%;
+  --my: 20%;
+  --px: 0px;
+  --py: 0px;
+  --scroll-deg: 0deg;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-charcoal);
+    color: var(--color-stone);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-coral);
+    color: var(--color-charcoal);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+}
+
+/* Tactile film grain overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Architectural dot matrix backdrop for Hero */
+.hero-grid {
+  background-image: radial-gradient(rgba(240, 236, 226, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 15%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 15%, transparent 75%);
+}
+
+/* Soft ambient pointer glow */
+.ambient-glow {
+  background: radial-gradient(
+    700px circle at var(--mx) var(--my),
+    rgba(229, 100, 94, 0.085),
+    transparent 60%
+  );
+}
+
+/* Kinetic SVG orbital animations */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinSlow 34s linear infinite;
+}
+
+.spin-slower {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinSlow 52s linear infinite;
+}
+
+.spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinReverse 26s linear infinite;
+}
+
+.spin-badge {
+  animation: spinSlow 24s linear infinite;
+}
+
+.orbit-parallax {
+  transform: translate3d(var(--px), var(--py), 0);
+  transition: transform 0.6s var(--ease-expo);
+  will-change: transform;
+}
+
+.scroll-compass {
+  transform: rotate(var(--scroll-deg));
+  will-change: transform;
+}
+
+/* Editorial ticker marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Masked hero line reveal */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line {
+  display: block;
+  transform: translateY(108%);
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-expo) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.8s var(--ease-expo) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Scroll-triggered reveal (progressive enhancement: always visible without JS / for crawlers) */
+html.has-js .scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s var(--ease-expo),
+    transform 0.75s var(--ease-expo);
+  transition-delay: var(--stagger, 0ms);
+}
+
+html.has-js .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kinetic primary CTA with coral curtain fill */
+.cta-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-coral);
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-expo);
+  z-index: -1;
+}
+
+.cta-primary:hover::before,
+.cta-primary:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* Editorial underline link */
+.link-editorial {
+  position: relative;
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Sculptural service card with internal depth & hover glow */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(32, 30, 28, 0.85) 0%, rgba(20, 19, 18, 0.95) 100%);
+  transition:
+    transform 0.45s var(--ease-expo),
+    border-color 0.35s var(--ease-expo),
+    box-shadow 0.45s var(--ease-expo);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-coral), rgba(229, 100, 94, 0.15));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(229, 100, 94, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-expo);
+  pointer-events: none;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-rule-strong);
+  box-shadow: 0 22px 45px -28px rgba(0, 0, 0, 0.85);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+.service-card:hover .glyph-spin {
+  transform: rotate(90deg);
+}
+
+.glyph-spin {
+  transition: transform 0.7s var(--ease-expo);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* AI pipeline signal flow & node pulse */
+@keyframes signalFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.ai-signal {
+  stroke-dasharray: 4 8;
+  animation: signalFlow 2.6s linear infinite;
+}
+
+.service-card:hover .ai-signal {
+  animation-duration: 1.1s;
+}
+
+.ai-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.8s var(--ease-expo) infinite;
+}
+
+.ai-node {
+  transition: fill 0.35s var(--ease-expo), stroke 0.35s var(--ease-expo);
+}
+
+.service-card:hover .ai-node {
+  stroke: var(--color-coral);
+  fill: var(--color-coral);
+}
+
+/* Impact row animated hairline */
+.impact-row {
+  position: relative;
+  transition: background-color 0.35s var(--ease-expo);
+}
+
+.impact-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.impact-row:hover::after {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line,
+  .reveal-fade,
+  .scroll-reveal,
+  .spin-slow,
+  .spin-slower,
+  .spin-reverse,
+  .spin-badge,
+  .marquee-track,
+  .ai-signal,
+  .ai-ring {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

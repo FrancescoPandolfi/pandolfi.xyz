@@ -1,0 +1,23 @@
+# Francesco Pandolfi — Senior Software Engineer
+
+> Architettura Web Enterprise & Sistemi AI. Consulente freelance specializzato in piattaforme B2B complesse, data-intensive e automazione di processi in produzione.
+
+## Cosa faccio
+- **Architettura Frontend & Gestionali B2B**: Progettazione e messa in sicurezza di applicazioni web mission-critical, ordine in codebase complesse, performance reali e reti di test automatici.
+- **Sistemi AI & Automazione Processi**: Integrazione di pipeline AI deterministiche in produzione (estrazione dati da documenti, RAG, flussi multi-agente) pensate per risparmiare ore operative reali.
+- **Qualità, Performance & Delivery**: Riduzione del debito tecnico, osservabilità in produzione e velocizzazione delle pipeline di rilascio.
+
+## Impatto concreto
+- **Eventi sportivi internazionali (Enterprise B2B)**: Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.
+- **AI & Document Intelligence**: Sviluppo di interfacce e flussi per piattaforme di trasformazione di documenti complessi in dati strutturati.
+- **Oltre 40 gestionali ed ERP**: 6+ anni di lavoro su sistemi aziendali data-intensive, dalla progettazione architetturale al rilascio in produzione.
+
+## Stack Core
+Angular, TypeScript, Node.js, Python (FastAPI, pipeline AI/RAG), PostgreSQL, Docker, Playwright & CI/CD.
+
+## Contatti & Dati Legali
+- Sito web: https://www.pandolfi.xyz/
+- Email: francesco.pan@gmail.com
+- LinkedIn: https://www.linkedin.com/in/francesco-pandolfi-dev/
+- GitHub: https://github.com/FrancescoPandolfi
+- Partita IVA: IT01480410552

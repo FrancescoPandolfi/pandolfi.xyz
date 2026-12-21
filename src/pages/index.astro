@@ -1,0 +1,833 @@
+---
+import "../style/global.css";
+
+// Configurazione rapida — sostituisci qui i tuoi dati reali
+const site = {
+  url: "https://www.pandolfi.xyz",
+  name: "Francesco Pandolfi",
+  role: "Senior Software Engineer",
+  title:
+    "Francesco Pandolfi — Senior Software Engineer | Architettura Web Enterprise & Sistemi AI",
+  description:
+    "Consulente freelance Senior Software Engineer. Architettura Web Enterprise, gestionali B2B data-intensive (Angular, TypeScript, Node.js) e pipeline AI/RAG in produzione (Python, FastAPI).",
+  email: "francesco.pan@gmail.com",
+  linkedin: "https://www.linkedin.com/in/francesco-pandolfi-dev/",
+  github: "https://github.com/FrancescoPandolfi",
+  piva: "01480410552",
+  ogImage: "https://www.pandolfi.xyz/og-image.png",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      jobTitle: site.role,
+      description: site.description,
+      url: `${site.url}/`,
+      email: `mailto:${site.email}`,
+      taxID: `IT${site.piva}`,
+      sameAs: [site.linkedin, site.github],
+      knowsLanguage: ["it", "en"],
+      knowsAbout: [
+        "Architettura Web Enterprise",
+        "Gestionali B2B",
+        "ERP",
+        "Angular",
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "FastAPI",
+        "Sistemi AI",
+        "RAG",
+        "Document Intelligence",
+        "Automazione Processi",
+        "PostgreSQL",
+        "Docker",
+        "Playwright",
+        "CI/CD",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#service`,
+      name: `${site.name} — Consulenza Software & AI`,
+      url: `${site.url}/`,
+      email: site.email,
+      vatID: `IT${site.piva}`,
+      founder: { "@id": `${site.url}/#person` },
+      areaServed: ["IT", "EU"],
+      serviceType: [
+        "Architettura Frontend & Gestionali B2B",
+        "Sistemi AI & Automazione Processi",
+        "Qualità, Performance & Delivery",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: `${site.name} — ${site.role}`,
+      inLanguage: "it-IT",
+      publisher: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}/#webpage`,
+      url: `${site.url}/`,
+      name: site.title,
+      description: site.description,
+      inLanguage: "it-IT",
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": `${site.url}/#person` },
+    },
+  ],
+};
+
+const services = [
+  {
+    index: "01",
+    glyph: "grid",
+    title: "Architettura Frontend & Gestionali B2B",
+    description:
+      "Progetto e metto in sicurezza applicazioni web mission-critical, portando ordine in codebase complesse, performance reali e reti di test automatici.",
+  },
+  {
+    index: "02",
+    glyph: "orbit",
+    title: "Sistemi AI & Automazione Processi",
+    description:
+      "Integro pipeline AI deterministiche in produzione (estrazione dati da documenti, RAG, flussi multi-agente) slegate dall'hype e pensate per risparmiare ore operative vere.",
+  },
+  {
+    index: "03",
+    glyph: "pulse",
+    title: "Qualità, Performance & Delivery",
+    description:
+      "Riduco il debito tecnico, imposto osservabilità in produzione e velocizzo le pipeline di rilascio per sbloccare la produttività dei team.",
+  },
+];
+
+const impact = [
+  {
+    num: "01",
+    context: "Eventi sportivi internazionali",
+    tag: "Enterprise B2B",
+    result:
+      "Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.",
+  },
+  {
+    num: "02",
+    context: "AI & Document Intelligence",
+    tag: "AI in produzione",
+    result:
+      "Sviluppo di interfacce e flussi per piattaforme di trasformazione di documenti complessi in dati strutturati.",
+  },
+  {
+    num: "03",
+    context: "Oltre 40 gestionali ed ERP",
+    tag: "6+ anni · Data-intensive",
+    result:
+      "Lavoro su sistemi aziendali complessi, dalla progettazione architetturale al rilascio in produzione.",
+  },
+];
+
+const coreStack = [
+  "Angular",
+  "TypeScript",
+  "Node.js",
+  "Python (FastAPI, pipeline AI/RAG)",
+  "PostgreSQL",
+  "Docker",
+  "Playwright & CI/CD",
+];
+
+const tickerItems = [
+  "Architettura Web Enterprise",
+  "Gestionali B2B Data-Intensive",
+  "Pipeline AI & RAG in produzione",
+  "Performance & Osservabilità",
+  "Zero Over-Engineering",
+];
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11100f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary SEO -->
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="author" content={site.name} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href={`${site.url}/`} />
+    <link rel="alternate" hreflang="it" href={`${site.url}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={site.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Francesco Pandolfi — Senior Software Engineer, Architettura Web Enterprise & Sistemi AI"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:image" content={site.ogImage} />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Progressive enhancement flag for scroll reveals -->
+    <script is:inline>
+      document.documentElement.classList.add("has-js");
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-charcoal text-stone min-h-screen relative overflow-x-hidden">
+    <!-- Top 2px scroll progress bar -->
+    <div
+      id="scroll-progress"
+      aria-hidden="true"
+      class="fixed top-0 left-0 h-[2px] w-full bg-coral origin-left scale-x-0 z-50 pointer-events-none"
+    ></div>
+
+    <!-- Subtle atmosphere layers -->
+    <div aria-hidden="true" class="ambient-glow fixed inset-0 pointer-events-none z-0"></div>
+    <div aria-hidden="true" class="bg-grain fixed inset-0 pointer-events-none z-40"></div>
+
+    <!-- Top bar minimale -->
+    <div class="relative z-20 mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+      <header
+        class="flex items-center justify-between border-b border-rule py-5 text-[11px] sm:text-xs font-mono tracking-[0.12em] uppercase reveal-fade"
+        style="--delay: 40ms;"
+      >
+        <div class="flex items-center gap-3">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-coral"></span>
+          </span>
+          <span class="text-stone">{site.name}</span>
+        </div>
+
+        <nav aria-label="Navigazione rapida" class="hidden md:flex items-center gap-7 text-stone-dim">
+          <a href="#cosa-faccio" class="hover:text-stone transition-colors">Cosa faccio</a>
+          <a href="#impatto" class="hover:text-stone transition-colors">Impatto</a>
+          <a href="#stack" class="hover:text-stone transition-colors">Stack</a>
+          <a href="#contatti" class="hover:text-stone transition-colors">Contatti</a>
+        </nav>
+
+        <a
+          href={`mailto:${site.email}`}
+          class="text-coral hover:text-stone transition-colors"
+        >
+          {site.email}
+        </a>
+      </header>
+    </div>
+
+    <main class="relative z-10">
+      <!-- 1. HERO (Subito visibile, senza scrollare) + Kinetic Orbital Sculpture -->
+      <section
+        aria-label="Introduzione"
+        class="relative overflow-hidden"
+      >
+        <!-- Subtle architectural dot-grid backdrop -->
+        <div aria-hidden="true" class="hero-grid absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 min-h-[min(calc(100svh-68px),760px)] flex flex-col justify-between">
+          <!-- Abstract Awwwards Kinetic Gyroscope Sculpture (right side, non-obstructive) -->
+          <div
+            aria-hidden="true"
+            class="orbit-parallax pointer-events-none absolute -right-24 sm:-right-12 lg:-right-6 top-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] lg:w-[540px] lg:h-[540px] opacity-40 sm:opacity-65 lg:opacity-85 select-none"
+          >
+            <svg viewBox="0 0 520 520" fill="none" class="w-full h-full">
+              <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e5645e" stop-opacity="0.22" />
+                  <stop offset="65%" stop-color="#e5645e" stop-opacity="0.03" />
+                  <stop offset="100%" stop-color="#e5645e" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Ambient core aura -->
+              <circle cx="260" cy="260" r="210" fill="url(#coreGlow)" />
+
+              <!-- Outer dashed orbital ring -->
+              <g class="spin-slower">
+                <circle
+                  cx="260"
+                  cy="260"
+                  r="232"
+                  stroke="#3d3a34"
+                  stroke-width="1"
+                  stroke-dasharray="3 9"
+                />
+                <circle cx="260" cy="28" r="4" fill="#e5645e" />
+                <circle cx="260" cy="492" r="2.5" fill="#f0ece2" fill-opacity="0.6" />
+              </g>
+
+              <!-- Tilted elliptical orbit 1 -->
+              <g class="spin-slow">
+                <ellipse
+                  cx="260"
+                  cy="260"
+                  rx="200"
+                  ry="88"
+                  transform="rotate(-24 260 260)"
+                  stroke="#f0ece2"
+                  stroke-opacity="0.16"
+                  stroke-width="1"
+                />
+                <circle cx="442" cy="179" r="3.5" fill="#f0ece2" />
+              </g>
+
+              <!-- Tilted elliptical orbit 2 (reverse) -->
+              <g class="spin-reverse">
+                <ellipse
+                  cx="260"
+                  cy="260"
+                  rx="172"
+                  ry="74"
+                  transform="rotate(38 260 260)"
+                  stroke="#e5645e"
+                  stroke-opacity="0.38"
+                  stroke-width="1"
+                  stroke-dasharray="6 6"
+                />
+                <circle cx="124" cy="154" r="3" fill="#e5645e" />
+              </g>
+
+              <!-- Rotating geometric diamond wireframe -->
+              <g class="spin-slow">
+                <rect
+                  x="185"
+                  y="185"
+                  width="150"
+                  height="150"
+                  transform="rotate(45 260 260)"
+                  stroke="#f0ece2"
+                  stroke-opacity="0.22"
+                  stroke-width="1"
+                />
+                <rect
+                  x="208"
+                  y="208"
+                  width="104"
+                  height="104"
+                  stroke="#e5645e"
+                  stroke-opacity="0.45"
+                  stroke-width="1"
+                />
+              </g>
+
+              <!-- Precision crosshair axes -->
+              <line x1="260" y1="70" x2="260" y2="450" stroke="#282623" stroke-width="1" />
+              <line x1="70" y1="260" x2="450" y2="260" stroke="#282623" stroke-width="1" />
+
+              <!-- Center anchor -->
+              <circle cx="260" cy="260" r="14" stroke="#e5645e" stroke-width="1.2" />
+              <circle cx="260" cy="260" r="3.5" fill="#e5645e" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 my-auto py-4 max-w-3xl">
+            <div
+              class="reveal-fade flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-[13px] uppercase tracking-[0.14em] text-stone-muted mb-7"
+              style="--delay: 80ms;"
+            >
+              <span class="text-coral">{site.name}</span>
+              <span aria-hidden="true" class="text-rule-strong">—</span>
+              <span>{site.role}</span>
+            </div>
+
+            <h1 class="font-display text-[clamp(2.5rem,6.4vw,5.15rem)] leading-[0.98] tracking-[-0.035em] text-stone">
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 120ms;">
+                  Architettura Web
+                </span>
+              </span>
+              <span class="reveal-mask">
+                <span class="reveal-line" style="--delay: 200ms;">
+                  <span class="font-serif italic font-normal text-coral tracking-normal">Enterprise</span> &amp; Sistemi AI.
+                </span>
+              </span>
+            </h1>
+
+            <div class="mt-8 sm:mt-10 max-w-2xl reveal-fade" style="--delay: 300ms;">
+              <p class="text-lg sm:text-[1.35rem] leading-[1.45] text-stone/95 font-normal">
+                Aiuto aziende e team tecnici a costruire gestionali affidabili,
+                veloci e integrati con workflow AI in produzione.
+              </p>
+              <p class="mt-4 text-sm sm:text-base leading-relaxed text-stone-muted max-w-xl">
+                Consulente freelance. Specializzato in piattaforme B2B complesse,
+                data-intensive e automazione di processi.
+              </p>
+            </div>
+
+            <div
+              class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 font-mono text-sm reveal-fade"
+              style="--delay: 400ms;"
+            >
+              <a
+                href={`mailto:${site.email}`}
+                class="cta-primary group inline-flex items-center gap-3 bg-stone text-charcoal px-6 py-3.5 font-medium tracking-wide"
+              >
+                <span>Scrivimi</span>
+                <span
+                  aria-hidden="true"
+                  class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+
+              <div class="flex items-center gap-4 text-stone-muted text-xs uppercase tracking-[0.12em]">
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-editorial hover:text-stone transition-colors"
+                >
+                  LinkedIn
+                </a>
+                <span aria-hidden="true" class="text-rule-strong">·</span>
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-editorial hover:text-stone transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Micro footer bar inside hero -->
+          <div
+            class="relative z-10 pt-8 border-t border-rule/70 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim reveal-fade"
+            style="--delay: 500ms;"
+          >
+            <span>B2B · Gestionali · Pipeline AI</span>
+            <a
+              href="#cosa-faccio"
+              class="group inline-flex items-center gap-2 hover:text-stone transition-colors"
+            >
+              <span>Scorri</span>
+              <span
+                aria-hidden="true"
+                class="inline-block transition-transform duration-300 group-hover:translate-y-0.5"
+              >
+                ↓
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Marquee Divider (Visual Break) -->
+      <div
+        aria-hidden="true"
+        class="marquee-wrap border-y border-rule bg-surface/70 py-3.5 overflow-hidden select-none"
+      >
+        <div class="marquee-track items-center gap-10 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-muted">
+          {[...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems].map((label) => (
+            <span class="inline-flex items-center gap-10 shrink-0">
+              <span>{label}</span>
+              <svg viewBox="0 0 16 16" class="w-3 h-3 text-coral spin-slow" fill="currentColor">
+                <path d="M8 0L9.6 6.4L16 8L9.6 9.6L8 16L6.4 9.6L0 8L6.4 6.4L8 0Z" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- 2. COSA FACCIO (Elevated Sculptural Cards with Geometric Glyphs) -->
+      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <section id="cosa-faccio" aria-labelledby="cosa-faccio-title" class="border-b border-rule py-18 sm:py-26">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="lg:col-span-3 scroll-reveal">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">01</p>
+              <h2 id="cosa-faccio-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
+                Cosa faccio
+              </h2>
+              <p class="mt-4 text-xs leading-relaxed text-stone-dim max-w-[20ch]">
+                Tre aree verticali, zero dispersione.
+              </p>
+            </div>
+
+            <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {services.map((item, i) => (
+                <article
+                  class="service-card scroll-reveal border border-rule p-6 sm:p-7 flex flex-col justify-between"
+                  style={`--stagger: ${i * 100}ms;`}
+                >
+                  <div>
+                    <div class="flex items-center justify-between mb-8">
+                      <span class="font-mono text-xs text-coral">{item.index}</span>
+
+                      <!-- Abstract geometric SVG glyph per card -->
+                      {item.glyph === "grid" && (
+                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
+                          <rect x="4" y="4" width="14" height="14" stroke="currentColor" stroke-width="1.2" />
+                          <rect x="22" y="4" width="14" height="14" stroke="#e5645e" stroke-width="1.2" class="glyph-spin" />
+                          <rect x="4" y="22" width="14" height="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" />
+                          <circle cx="29" cy="29" r="5" stroke="currentColor" stroke-width="1.2" />
+                        </svg>
+                      )}
+                      {item.glyph === "orbit" && (
+                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
+                          <!-- Deterministic AI pipeline / multi-agent graph -->
+                          <path d="M8 20H18M22 18L31 10M22 22L31 30" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" />
+                          <path d="M8 20H18M22 18L31 10M22 22L31 30" stroke="#e5645e" stroke-width="1.2" class="ai-signal" />
+                          <!-- Input node -->
+                          <rect x="4" y="17" width="6" height="6" stroke="currentColor" stroke-width="1.2" />
+                          <!-- Central AI core with subtle pulse ring -->
+                          <circle cx="20" cy="20" r="6" stroke="#e5645e" stroke-width="1" class="ai-ring" />
+                          <circle cx="20" cy="20" r="4" fill="#181715" stroke="#e5645e" stroke-width="1.4" />
+                          <circle cx="20" cy="20" r="1.5" fill="#e5645e" />
+                          <!-- Structured output nodes -->
+                          <circle cx="33" cy="9" r="3" fill="#181715" stroke="currentColor" stroke-width="1.2" class="ai-node" />
+                          <circle cx="33" cy="31" r="3" fill="#181715" stroke="currentColor" stroke-width="1.2" class="ai-node" />
+                        </svg>
+                      )}
+                      {item.glyph === "pulse" && (
+                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
+                          <polygon points="20,4 36,20 20,36 4,20" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" class="glyph-spin" />
+                          <polygon points="20,10 30,20 20,30 10,20" stroke="#e5645e" stroke-width="1.2" />
+                          <circle cx="20" cy="20" r="2.2" fill="#f0ece2" />
+                        </svg>
+                      )}
+                    </div>
+
+                    <h3 class="font-display text-lg sm:text-[1.15rem] leading-snug text-stone mb-3">
+                      {item.title}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-stone-muted">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. IMPATTO CONCRETO (With Scroll-Linked Rotating Compass Emblem) -->
+        <section id="impatto" aria-labelledby="impatto-title" class="py-18 sm:py-26">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="lg:col-span-3 scroll-reveal">
+              <div class="lg:sticky lg:top-24">
+                <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">02</p>
+                <h2 id="impatto-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
+                  Impatto concreto
+                </h2>
+                <p class="mt-4 font-mono text-[11px] leading-relaxed text-stone-dim">
+                  Contesto → Risultato.<br />
+                  Progetti B2B sotto NDA.
+                </p>
+
+                <!-- Scroll-linked rotating geometric compass -->
+                <div aria-hidden="true" class="mt-8 hidden lg:block w-16 h-16 text-rule-strong">
+                  <svg viewBox="0 0 80 80" fill="none" class="w-full h-full scroll-compass">
+                    <circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" />
+                    <path d="M40 6L43.5 36.5L74 40L43.5 43.5L40 74L36.5 43.5L6 40L36.5 36.5L40 6Z" stroke="#e5645e" stroke-opacity="0.7" stroke-width="1" />
+                    <circle cx="40" cy="40" r="3" fill="#e5645e" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-9 divide-y divide-rule border-y border-rule">
+              {impact.map((row, i) => (
+                <div
+                  class="impact-row scroll-reveal group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 px-3 -mx-3 hover:bg-surface/70"
+                  style={`--stagger: ${i * 100}ms;`}
+                >
+                  <div class="md:col-span-5 flex items-start gap-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                    <span class="font-display text-2xl sm:text-3xl leading-none text-rule-strong group-hover:text-coral/80 transition-colors select-none">
+                      {row.num}
+                    </span>
+                    <div>
+                      <h3 class="font-display text-lg sm:text-xl text-stone leading-snug">
+                        {row.context}
+                      </h3>
+                      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-coral mt-1.5">
+                        {row.tag}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-7 flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-stone-dim group-hover:text-coral transition-all duration-300 group-hover:translate-x-1 mt-0.5 hidden md:inline"
+                    >
+                      →
+                    </span>
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-stone-muted group-hover:text-stone/95 transition-colors">
+                      {row.result}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. STACK & MODO DI LAVORARE (Elevated Dark Architectural Panel) -->
+      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <section
+          id="stack"
+          aria-labelledby="stack-title"
+          class="py-12 sm:py-16"
+        >
+          <div class="relative overflow-hidden border border-rule bg-surface/85 px-6 sm:px-10 lg:px-12 py-12 sm:py-16">
+            <!-- Subtle coral ambient corner glow + rotating wireframe rings -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 rounded-full"
+              style="background: radial-gradient(circle, rgba(229, 100, 94, 0.12), transparent 65%);"
+            ></div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 320 320"
+              fill="none"
+              class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 opacity-[0.18] spin-slower"
+            >
+              <circle cx="160" cy="160" r="140" stroke="#f0ece2" stroke-width="1" stroke-dasharray="4 8" />
+              <circle cx="160" cy="160" r="95" stroke="#e5645e" stroke-width="1" />
+              <rect x="92" y="92" width="136" height="136" transform="rotate(45 160 160)" stroke="#f0ece2" stroke-width="0.9" />
+            </svg>
+
+            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              <div class="lg:col-span-3 scroll-reveal">
+                <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">03</p>
+                <h2 id="stack-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
+                  Stack &amp; Approccio
+                </h2>
+              </div>
+
+              <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-10">
+                <div class="md:col-span-6 scroll-reveal" style="--stagger: 60ms;">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim mb-4">
+                    Core
+                  </p>
+                  <ul class="flex flex-wrap gap-2.5">
+                    {coreStack.map((tech) => (
+                      <li class="font-mono text-xs sm:text-[13px] text-stone bg-charcoal/90 border border-rule-strong px-3.5 py-2 hover:border-coral hover:text-coral transition-colors cursor-default">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="md:col-span-6 md:border-l md:border-rule md:pl-10 scroll-reveal" style="--stagger: 140ms;">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim mb-4">
+                    Approccio
+                  </p>
+                  <p class="font-display text-xl sm:text-2xl leading-snug text-stone mb-3">
+                    Zero <span class="font-serif italic font-normal text-coral tracking-normal">over-engineering</span>.
+                  </p>
+                  <p class="text-sm sm:text-base leading-relaxed text-stone-muted">
+                    Confini architetturali puliti, test reali e focus sul risultato
+                    di business. Niente sovrastrutture inutili.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 5. CONTATTI (Framed Closing Statement + Spinning Circular Typographic Stamp) -->
+      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <section id="contatti" aria-labelledby="contatti-title" class="py-18 sm:py-28">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-3 scroll-reveal">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">04</p>
+              <h2 id="contatti-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
+                Contatti
+              </h2>
+
+              <!-- Spinning circular typographic seal -->
+              <div aria-hidden="true" class="mt-8 hidden lg:flex items-center justify-center w-32 h-32 relative">
+                <svg viewBox="0 0 120 120" class="w-full h-full spin-badge">
+                  <defs>
+                    <path
+                      id="stampCircle"
+                      d="M 60, 60 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"
+                    />
+                  </defs>
+                  <text fill="#a6a196" font-family="Moderat Mono, monospace" font-size="7.2" letter-spacing="1.65">
+                    <textPath href="#stampCircle">
+                      CONSULENZA B2B · AI &amp; WEB · PANDOLFI.XYZ ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span class="absolute w-2.5 h-2.5 rounded-full bg-coral"></span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-9 scroll-reveal" style="--stagger: 80ms;">
+              <p class="font-display text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.06] tracking-[-0.025em] text-stone max-w-2xl">
+                Hai un gestionale da mettere in sicurezza o un processo da
+                <span class="font-serif italic font-normal text-coral tracking-normal">automatizzare</span>?
+              </p>
+              <p class="mt-4 text-base sm:text-lg text-stone-muted">
+                Scrivimi direttamente, rispondo sempre.
+              </p>
+
+              <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 font-mono">
+                <a
+                  href={`mailto:${site.email}`}
+                  class="cta-primary group inline-flex items-center gap-3 bg-stone text-charcoal px-6 py-3.5 text-sm font-medium"
+                >
+                  <span>{site.email}</span>
+                  <span
+                    aria-hidden="true"
+                    class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </a>
+
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  data-email={site.email}
+                  class="border border-rule hover:border-coral text-stone-muted hover:text-stone px-4 py-3.5 text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                >
+                  Copia email
+                </button>
+
+                <div class="flex items-center gap-4 text-xs uppercase tracking-[0.12em] text-stone-muted sm:ml-2">
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-editorial hover:text-stone transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                  <span aria-hidden="true" class="text-rule-strong">·</span>
+                  <a
+                    href={site.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-editorial hover:text-stone transition-colors"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer legale minimo -->
+        <footer class="border-t border-rule py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-stone-dim">
+          <p>{site.name} — P.IVA {site.piva}</p>
+          <p>pandolfi.xyz</p>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const progress = document.getElementById("scroll-progress");
+
+      // 1. Scroll progress bar + scroll-linked rotating compass
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (progress) progress.style.transform = `scaleX(${ratio})`;
+        root.style.setProperty("--scroll-deg", `${(ratio * 240).toFixed(1)}deg`);
+      };
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      updateScroll();
+
+      // 2. Subtle ambient spotlight + kinetic gyroscope mouse parallax
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          root.style.setProperty("--mx", `${e.clientX}px`);
+          root.style.setProperty("--my", `${e.clientY}px`);
+          const nx = (e.clientX / window.innerWidth - 0.5) * -22;
+          const ny = (e.clientY / window.innerHeight - 0.5) * -18;
+          root.style.setProperty("--px", `${nx.toFixed(1)}px`);
+          root.style.setProperty("--py", `${ny.toFixed(1)}px`);
+        },
+        { passive: true }
+      );
+
+      // 3. Scroll-triggered reveals
+      const revealEls = document.querySelectorAll(".scroll-reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // 4. One-click email copy
+      const copyBtn = document.getElementById("copy-email-btn");
+      copyBtn?.addEventListener("click", async () => {
+        const email = copyBtn.getAttribute("data-email");
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = copyBtn.textContent;
+          copyBtn.textContent = "Copiata ✓";
+          copyBtn.classList.add("border-coral", "text-coral");
+          setTimeout(() => {
+            copyBtn.textContent = original;
+            copyBtn.classList.remove("border-coral", "text-coral");
+          }, 2000);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    </script>
+  </body>
+</html>
