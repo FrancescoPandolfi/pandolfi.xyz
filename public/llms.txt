@@ -1,9 +1,9 @@
 # Francesco Pandolfi — Senior Software Engineer
 
-> Architettura Web Enterprise & Sistemi AI. Consulente freelance specializzato in piattaforme B2B complesse, data-intensive e automazione di processi in produzione.
+> Architettura Enterprise & Sistemi AI. Consulente freelance specializzato in piattaforme B2B complesse, data-intensive e automazione di processi in produzione.
 
 ## Cosa faccio
-- **Architettura Frontend & Gestionali B2B**: Progettazione e messa in sicurezza di applicazioni web mission-critical, ordine in codebase complesse, performance reali e reti di test automatici.
+- **Architettura Frontend & Gestionali B2B**: Progettazione e consolidamento di applicazioni mission-critical, ordine in codebase complesse, performance reali e reti di test automatici.
 - **Sistemi AI & Automazione Processi**: Integrazione di pipeline AI deterministiche in produzione (estrazione dati da documenti, RAG, flussi multi-agente) pensate per risparmiare ore operative reali.
 - **Qualità, Performance & Delivery**: Riduzione del debito tecnico, osservabilità in produzione e velocizzazione delle pipeline di rilascio.
 

@@ -57,6 +57,22 @@
   --px: 0px;
   --py: 0px;
   --scroll-deg: 0deg;
+  --accent-rgb: 229, 100, 94;
+}
+
+:root[data-accent="lime"] {
+  --color-coral: #c6f432;
+  --accent-rgb: 198, 244, 50;
+}
+
+:root[data-accent="cyan"] {
+  --color-coral: #38bdf8;
+  --accent-rgb: 56, 189, 248;
+}
+
+:root[data-accent="amber"] {
+  --color-coral: #f5a623;
+  --accent-rgb: 245, 166, 35;
 }
 
 @layer base {
@@ -100,7 +116,7 @@
 .ambient-glow {
   background: radial-gradient(
     700px circle at var(--mx) var(--my),
-    rgba(229, 100, 94, 0.085),
+    rgba(var(--accent-rgb), 0.085),
     transparent 60%
   );
 }
@@ -246,6 +262,11 @@ html.has-js .scroll-reveal.is-visible {
   isolation: isolate;
 }
 
+.magnetic-btn {
+  transition: transform 0.28s var(--ease-expo);
+  will-change: transform;
+}
+
 .cta-primary::before {
   content: "";
   position: absolute;
@@ -303,7 +324,7 @@ html.has-js .scroll-reveal.is-visible {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-coral), rgba(229, 100, 94, 0.15));
+  background: linear-gradient(90deg, var(--color-coral), rgba(var(--accent-rgb), 0.15));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.5s var(--ease-expo);
@@ -315,7 +336,7 @@ html.has-js .scroll-reveal.is-visible {
   inset: -40% -20% auto auto;
   width: 240px;
   height: 240px;
-  background: radial-gradient(circle, rgba(229, 100, 94, 0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14), transparent 70%);
   opacity: 0;
   transition: opacity 0.45s var(--ease-expo);
   pointer-events: none;
