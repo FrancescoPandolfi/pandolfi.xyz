@@ -58,21 +58,29 @@
   --py: 0px;
   --scroll-deg: 0deg;
   --accent-rgb: 229, 100, 94;
+  --portrait-hue: 0deg;
+  --portrait-sat: 1;
 }
 
 :root[data-accent="lime"] {
   --color-coral: #c6f432;
   --accent-rgb: 198, 244, 50;
+  --portrait-hue: 74deg;
+  --portrait-sat: 1.45;
 }
 
 :root[data-accent="cyan"] {
   --color-coral: #38bdf8;
   --accent-rgb: 56, 189, 248;
+  --portrait-hue: 196deg;
+  --portrait-sat: 1.3;
 }
 
 :root[data-accent="amber"] {
   --color-coral: #f5a623;
   --accent-rgb: 245, 166, 35;
+  --portrait-hue: 34deg;
+  --portrait-sat: 1.3;
 }
 
 @layer base {
@@ -433,6 +441,21 @@ html.has-js .scroll-reveal.is-visible {
 
 .impact-row:hover::after {
   transform: scaleX(1);
+}
+
+/* True monochrome ink stamp medallion (blacks fuse into #11100f, engraving lines take exact accent color) */
+.portrait-stamp {
+  filter: grayscale(100%) contrast(1.05) brightness(0.92);
+  object-position: 50% 24%;
+  transform: scale(1.24);
+  transition:
+    filter 0.55s var(--ease-expo),
+    transform 0.65s var(--ease-expo);
+}
+
+.group:hover .portrait-stamp {
+  filter: grayscale(100%) contrast(1.12) brightness(1);
+  transform: scale(1.3);
 }
 
 /* Respect reduced motion */
