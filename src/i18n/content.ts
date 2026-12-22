@@ -134,7 +134,7 @@ export const content: Record<Lang, SiteContent> = {
           glyph: "grid",
           title: "Architettura Frontend & Gestionali B2B",
           description:
-            "Progetto e metto in sicurezza applicazioni mission-critical, portando ordine in codebase complesse, performance reali e reti di test automatici.",
+            "Progetto e consolido applicazioni mission-critical, portando ordine in codebase complesse, performance reali e reti di test automatici.",
         },
         {
           index: "02",
@@ -202,7 +202,7 @@ export const content: Record<Lang, SiteContent> = {
       label: "Contatti",
       stamp: "CONSULENZA B2B · ENTERPRISE & AI · PANDOLFI.XYZ ·",
       headlineStart:
-        "Hai un gestionale da mettere in sicurezza o un processo da ",
+        "Hai un gestionale da ristrutturare o un processo da ",
       headlineItalic: "automatizzare",
       headlineEnd: "?",
       subline: "Scrivimi direttamente, rispondo sempre.",
@@ -282,7 +282,7 @@ export const content: Record<Lang, SiteContent> = {
           glyph: "grid",
           title: "Frontend Architecture & B2B Platforms",
           description:
-            "I architect and harden mission-critical applications, bringing order to complex codebases, real performance, and automated test suites.",
+            "I architect and refactor mission-critical applications, bringing order to complex codebases, real performance, and automated test suites.",
         },
         {
           index: "02",
@@ -350,7 +350,7 @@ export const content: Record<Lang, SiteContent> = {
       label: "Contact",
       stamp: "B2B CONSULTING · ENTERPRISE & AI · PANDOLFI.XYZ ·",
       headlineStart:
-        "Have an enterprise system to harden or a process to ",
+        "Have an enterprise system to modernize or a process to ",
       headlineItalic: "automate",
       headlineEnd: "?",
       subline: "Write to me directly — I always reply.",
