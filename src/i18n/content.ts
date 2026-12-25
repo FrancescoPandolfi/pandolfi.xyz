@@ -3,8 +3,9 @@ export type Lang = "it" | "en";
 export const shared = {
   baseUrl: "https://www.pandolfi.xyz",
   name: "Francesco Pandolfi",
-  role: "Senior Software Engineer",
+  role: "AI Engineer",
   email: "francesco.pan@gmail.com",
+  emailLines: ["FRANCESCO.PAN", "@GMAIL.", "COM"],
   linkedin: "https://www.linkedin.com/in/francesco-pandolfi-dev/",
   github: "https://github.com/FrancescoPandolfi",
   piva: "01480410552",
@@ -23,64 +24,69 @@ export interface SiteContent {
   ogAlt: string;
   nav: {
     ariaLabel: string;
-    services: string;
-    impact: string;
+    menuOpenLabel: string;
+    menuCloseLabel: string;
+    home: string;
+    capabilities: string;
     stack: string;
+    impact: string;
     contact: string;
+    backToTop: string;
   };
   hero: {
     ariaLabel: string;
-    headlineStart: string;
-    headlineItalic: string;
-    headlineLine2: string;
-    lead: string;
-    subtitle: string;
-    cta: string;
-    barLeft: string;
-    scroll: string;
+    jpLabel: string;
+    microLabel: string;
+    subline: string;
+    line1: string;
+    line2: string;
+    ctaLabel: string;
+    scrollLabel: string;
+    portraitAlt: string;
   };
-  ticker: string[];
-  servicesSection: {
-    label: string;
-    note: string;
-    items: {
-      index: string;
-      glyph: "grid" | "orbit" | "pulse";
-      title: string;
-      description: string;
+  manifesto: {
+    lines: string[];
+    lead: string;
+    pillars: {
+      code: string;
+      label: string;
+      text: string;
     }[];
+    ctaInline: string;
+    bioInlineNote: string;
+  };
+  triptych: {
+    captions: string[];
+  };
+  capabilitiesSection: {
+    jpLabel: string;
+    marqueeText: string;
+    areasLabel: string;
+    areasList: string[];
+    stackLabel: string;
+    stackList: string[];
+    approachLabel: string;
+    approachHeadline: string;
+    approachBody: string;
   };
   impactSection: {
-    label: string;
-    noteLine1: string;
-    noteLine2: string;
-    items: {
-      num: string;
-      context: string;
-      tag: string;
-      result: string;
+    jpLabel: string;
+    marqueeText: string;
+    note: string;
+    rows: {
+      title: string;
+      meta: string;
+      detail: string;
     }[];
   };
-  stackSection: {
-    label: string;
-    coreLabel: string;
-    approachLabel: string;
-    approachStart: string;
-    approachItalic: string;
-    approachBody: string;
-    coreStack: string[];
-  };
   contactSection: {
-    label: string;
-    stamp: string;
-    headlineStart: string;
-    headlineItalic: string;
-    headlineEnd: string;
+    marqueeText: string;
+    kicker: string;
     subline: string;
     copyLabel: string;
     copiedLabel: string;
+    colophon: string;
   };
-  footerLegal: string;
   serviceTypes: string[];
   knowsAbout: string[];
 }
@@ -94,140 +100,173 @@ export const content: Record<Lang, SiteContent> = {
     path: "/",
     altPath: "/en/",
     title:
-      "Francesco Pandolfi — Senior Software Engineer | Architettura Enterprise & Sistemi AI",
+      "Francesco Pandolfi — AI Engineer | Sistemi AI in Produzione & Integrazione Enterprise",
     description:
-      "Consulente freelance Senior Software Engineer. Architettura Enterprise, gestionali B2B data-intensive (Angular, TypeScript, Node.js) e pipeline AI/RAG in produzione (Python, FastAPI).",
+      "Consulente freelance AI Engineer. Sistemi LLM & RAG, Document Intelligence, output strutturati, interfacce Human-in-the-Loop e integrazione in gestionali ed ERP (Python, FastAPI, TypeScript, Angular). 6+ anni su software enterprise.",
     ogAlt:
-      "Francesco Pandolfi — Senior Software Engineer, Architettura Enterprise & Sistemi AI",
+      "Francesco Pandolfi — AI Engineer, Sistemi AI in Produzione & Integrazione Enterprise",
     nav: {
-      ariaLabel: "Navigazione rapida",
-      services: "Cosa faccio",
-      impact: "Impatto",
-      stack: "Stack",
+      ariaLabel: "Navigazione principale",
+      menuOpenLabel: "Apri menu",
+      menuCloseLabel: "Chiudi menu",
+      home: "Home",
+      capabilities: "AI Engineering",
+      stack: "AI & Stack",
+      impact: "Servizi & Impatto",
       contact: "Contatti",
+      backToTop: "Torna su",
     },
     hero: {
-      ariaLabel: "Introduzione",
-      headlineStart: "Architettura ",
-      headlineItalic: "Enterprise",
-      headlineLine2: "& Sistemi AI.",
-      lead: "Aiuto aziende e team tecnici a costruire gestionali affidabili, veloci e integrati con workflow AI in produzione.",
-      subtitle:
-        "Consulente freelance. Specializzato in piattaforme B2B complesse, data-intensive e automazione di processi.",
-      cta: "Scrivimi",
-      barLeft: "B2B · Gestionali · Pipeline AI",
-      scroll: "Scorri",
+      ariaLabel: "Presentazione",
+      jpLabel: "AIエンジニアリング",
+      microLabel: "FRANCESCO PANDOLFI — AI ENGINEER",
+      subline:
+        "SISTEMI LLM & RAG · DOCUMENT INTELLIGENCE · OUTPUT STRUTTURATI & INTEGRAZIONE ERP",
+      line1: "AI SYSTEMS",
+      line2: "IN PRODUZIONE",
+      ctaLabel: "→ SCRIVIMI",
+      scrollLabel: "SCORRI ↓",
+      portraitAlt: "Ritratto di Francesco Pandolfi — AI Engineer",
     },
-    ticker: [
-      "Architettura Enterprise",
-      "Gestionali B2B Data-Intensive",
-      "Pipeline AI & RAG in produzione",
-      "Performance & Osservabilità",
-      "Zero Over-Engineering",
-    ],
-    servicesSection: {
-      label: "Cosa faccio",
-      note: "Tre aree verticali, zero dispersione.",
-      items: [
+    manifesto: {
+      lines: [
+        "> AI ENGINEERING IN PRODUZIONE",
+        "> OUTPUT STRUTTURATI & EVALS",
+        "> ARCHITETTURA ENTERPRISE :›",
+      ],
+      lead: "Progetto sistemi AI per aziende B2B — Document Intelligence, RAG ed estrazione dati — integrati direttamente nei gestionali e nei processi operativi reali.",
+      pillars: [
         {
-          index: "01",
-          glyph: "grid",
-          title: "Architettura Frontend & Gestionali B2B",
-          description:
-            "Progetto e consolido applicazioni mission-critical, portando ordine in codebase complesse, performance reali e reti di test automatici.",
+          code: "01",
+          label: "Base Enterprise",
+          text: "6+ anni da Senior Software Engineer e oltre 40 gestionali ed ERP data-intensive portati in produzione.",
         },
         {
-          index: "02",
-          glyph: "orbit",
-          title: "Sistemi AI & Automazione Processi",
-          description:
-            "Integro pipeline AI deterministiche in produzione (estrazione dati da documenti, RAG, flussi multi-agente) slegate dall'hype e pensate per risparmiare ore operative vere.",
+          code: "02",
+          label: "End-to-End & HITL",
+          text: "Dalle pipeline Python/FastAPI fino alle interfacce operative Human-in-the-Loop sui tuoi database.",
         },
         {
-          index: "03",
-          glyph: "pulse",
-          title: "Qualità, Performance & Delivery",
-          description:
-            "Riduco il debito tecnico, imposto osservabilità in produzione e velocizzo le pipeline di rilascio per sbloccare la produttività dei team.",
+          code: "03",
+          label: "Rigore in Produzione",
+          text: "Schemi validati, eval automatici e osservabilità: AI dove crea valore, codice deterministico dove serve controllo.",
         },
       ],
+      ctaInline: "→ PORTA L'AI IN PRODUZIONE →",
+      bioInlineNote:
+        "[ AI ENGINEERING B2B · DOCUMENT INTELLIGENCE · HUMAN-IN-THE-LOOP & INTEGRAZIONE ERP ]",
     },
-    impactSection: {
-      label: "Impatto concreto",
-      noteLine1: "Contesto → Risultato.",
-      noteLine2: "Progetti B2B sotto NDA.",
-      items: [
-        {
-          num: "01",
-          context: "Eventi sportivi internazionali",
-          tag: "Enterprise B2B",
-          result:
-            "Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.",
-        },
-        {
-          num: "02",
-          context: "AI & Document Intelligence",
-          tag: "AI in produzione",
-          result:
-            "Sviluppo di interfacce e flussi per piattaforme di trasformazione di documenti complessi in dati strutturati.",
-        },
-        {
-          num: "03",
-          context: "Oltre 40 gestionali ed ERP",
-          tag: "6+ anni · Data-intensive",
-          result:
-            "Lavoro su sistemi aziendali complessi, dalla progettazione architetturale al rilascio in produzione.",
-        },
+    triptych: {
+      captions: ["01 / INTEGRAZIONE ERP", "02 / RAG & DOC AI", "03 / EVALS & OPS"],
+    },
+    capabilitiesSection: {
+      jpLabel: "アーキテクチャ",
+      marqueeText: "AI & SYSTEMS STACK",
+      areasLabel: "COSA PORTO IN PRODUZIONE:",
+      areasList: [
+        "Document Intelligence & Estrazione Strutturata",
+        "Sistemi RAG Enterprise",
+        "Interfacce Operative Human-in-the-Loop",
+        "Workflow Multi-Agente & Guardrail",
+        "Integrazione AI in ERP & Database",
+        "Eval Suite & Regression Testing LLM",
+        "Osservabilità, Latenza & Controllo Costi",
+        "Architettura Frontend & Backend Enterprise",
+        "Test Automatici & CI/CD",
       ],
-    },
-    stackSection: {
-      label: "Stack & Approccio",
-      coreLabel: "Core",
-      approachLabel: "Approccio",
-      approachStart: "Zero ",
-      approachItalic: "over-engineering",
-      approachBody:
-        "Confini architetturali puliti, test reali e focus sul risultato di business. Niente sovrastrutture inutili.",
-      coreStack: [
-        "Angular",
+      stackLabel: "CORE STACK AI & ENGINEERING:",
+      stackList: [
+        "Python",
+        "FastAPI",
+        "LLM / RAG Pipelines",
+        "Structured Outputs & Evals",
         "TypeScript",
+        "Angular",
         "Node.js",
-        "Python (FastAPI, pipeline AI/RAG)",
         "PostgreSQL",
         "Docker",
         "Playwright & CI/CD",
       ],
+      approachLabel: "APPROCCIO INGEGNERISTICO:",
+      approachHeadline:
+        "Modelli probabilistici incapsulati in architetture deterministiche: schemi validati, eval continui e software che regge in produzione.",
+      approachBody:
+        "UNISCO AI ENGINEERING A SOLIDITÀ DA SENIOR SOFTWARE ENGINEER ENTERPRISE: INTERFACCE USABILI PER I TEAM OPERATIVI, LATENZA E COSTI SOTTO CONTROLLO, CONFINI PULITI E ZERO DEBITO TECNICO.",
+    },
+    impactSection: {
+      jpLabel: "実績",
+      marqueeText: "SERVIZI & IMPATTO",
+      note: "AI ENGINEERING IN PRODUZIONE & TRACK RECORD B2B (NDA) · CLICCA PER ESPANDERE",
+      rows: [
+        {
+          title: "Document Intelligence & Estrazione Strutturata",
+          meta: "AI · Servizio 01",
+          detail:
+            "Pipeline di estrazione con validazione schemi, retry e controllo qualità che trasformano PDF, contratti e ordini complessi in dati strutturati pronti per il tuo ERP o database.",
+        },
+        {
+          title: "Sistemi RAG, Agenti & Eval Suite",
+          meta: "AI · Servizio 02",
+          detail:
+            "Architetture RAG su basi documentali interne e workflow multi-agente protetti da guardrail, citazioni, test di regressione (evals) e osservabilità su latenza e costi.",
+        },
+        {
+          title: "Human-in-the-Loop & Integrazione in Gestionali",
+          meta: "Enterprise · Servizio 03",
+          detail:
+            "Integro l'AI direttamente nei gestionali B2B esistenti costruendo interfacce operative veloci per verifica e approvazione umana, insieme a consolidamento architetturale e test E2E.",
+        },
+        {
+          title: "AI & Document Intelligence",
+          meta: "Impatto · Produzione",
+          detail:
+            "Progettazione di pipeline di estrazione strutturata e interfacce operative Human-in-the-Loop per trasformare documenti aziendali complessi in dati validati e pronti per i sistemi interni.",
+        },
+        {
+          title: "Oltre 40 gestionali ed ERP",
+          meta: "Impatto · 6+ anni",
+          detail:
+            "6+ anni di sviluppo end-to-end su sistemi B2B data-intensive: la solidità architetturale per integrare oggi l'AI dentro software aziendali reali senza introdurre debito tecnico.",
+        },
+        {
+          title: "Eventi sportivi internazionali",
+          meta: "Impatto · Alta criticità",
+          detail:
+            "Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità dove affidabilità e performance non sono negoziabili.",
+        },
+      ],
     },
     contactSection: {
-      label: "Contatti",
-      stamp: "CONSULENZA B2B · ENTERPRISE & AI · PANDOLFI.XYZ ·",
-      headlineStart:
-        "Hai un gestionale da ristrutturare o un processo da ",
-      headlineItalic: "automatizzare",
-      headlineEnd: "?",
-      subline: "Scrivimi direttamente, rispondo sempre.",
-      copyLabel: "Copia email",
-      copiedLabel: "Copiata ✓",
+      marqueeText: "CONTATTI",
+      kicker: "CONSULENZA AI ENGINEERING · B2B & ENTERPRISE ☟",
+      subline:
+        "VUOI PORTARE UN SISTEMA AI IN PRODUZIONE O INTEGRARE AUTOMAZIONE INTELLIGENTE NEL TUO GESTIONALE? SCRIVIMI DIRETTAMENTE, RISPONDO SEMPRE.",
+      copyLabel: "[ COPIA EMAIL ]",
+      copiedLabel: "[ COPIATA ✓ ]",
+      colophon: `${shared.name.toUpperCase()} — P.IVA ${shared.piva} — PANDOLFI.XYZ`,
     },
-    footerLegal: `${shared.name} — P.IVA ${shared.piva}`,
     serviceTypes: [
-      "Architettura Frontend & Gestionali B2B",
-      "Sistemi AI & Automazione Processi",
-      "Qualità, Performance & Delivery",
+      "Document Intelligence & Estrazione Strutturata",
+      "Sistemi RAG, Agenti & Eval Suite",
+      "Human-in-the-Loop & Integrazione AI in Gestionali Enterprise",
     ],
     knowsAbout: [
-      "Architettura Enterprise",
-      "Gestionali B2B",
+      "AI Engineering",
+      "Production AI Systems",
+      "RAG",
+      "Document Intelligence",
+      "Structured Outputs",
+      "LLM Evals",
+      "Human-in-the-Loop UI",
+      "Multi-Agent Workflows",
+      "Python",
+      "FastAPI",
+      "Enterprise Architecture",
+      "B2B Platforms",
       "ERP",
       "Angular",
       "TypeScript",
       "Node.js",
-      "Python",
-      "FastAPI",
-      "Sistemi AI",
-      "RAG",
-      "Document Intelligence",
-      "Automazione Processi",
       "PostgreSQL",
       "Docker",
       "Playwright",
@@ -242,140 +281,173 @@ export const content: Record<Lang, SiteContent> = {
     path: "/en/",
     altPath: "/",
     title:
-      "Francesco Pandolfi — Senior Software Engineer | Enterprise Architecture & AI Systems",
+      "Francesco Pandolfi — AI Engineer | Production AI & Enterprise Integration",
     description:
-      "Freelance Senior Software Engineer. Enterprise architecture, data-intensive B2B platforms (Angular, TypeScript, Node.js), and production AI/RAG pipelines (Python, FastAPI).",
+      "Freelance AI Engineer. Production LLM & RAG systems, Document Intelligence, structured outputs, Human-in-the-Loop operator UIs, and deep ERP/B2B integration (Python, FastAPI, TypeScript, Angular). 6+ years in enterprise software.",
     ogAlt:
-      "Francesco Pandolfi — Senior Software Engineer, Enterprise Architecture & AI Systems",
+      "Francesco Pandolfi — AI Engineer, Production AI & Enterprise Integration",
     nav: {
-      ariaLabel: "Quick navigation",
-      services: "What I do",
-      impact: "Impact",
-      stack: "Stack",
+      ariaLabel: "Primary navigation",
+      menuOpenLabel: "Open menu",
+      menuCloseLabel: "Close menu",
+      home: "Home",
+      capabilities: "AI Engineering",
+      stack: "AI & Stack",
+      impact: "Services & Impact",
       contact: "Contact",
+      backToTop: "Back to top",
     },
     hero: {
       ariaLabel: "Introduction",
-      headlineStart: "",
-      headlineItalic: "Enterprise",
-      headlineLine2: "Architecture & AI Systems.",
-      lead: "I help companies and engineering teams build reliable, fast enterprise software integrated with production AI workflows.",
-      subtitle:
-        "Freelance consultant. Specialized in complex, data-intensive B2B platforms and process automation.",
-      cta: "Email me",
-      barLeft: "B2B · Enterprise Systems · AI Pipelines",
-      scroll: "Scroll",
+      jpLabel: "AIエンジニアリング",
+      microLabel: "FRANCESCO PANDOLFI — AI ENGINEER",
+      subline:
+        "LLM & RAG SYSTEMS · DOCUMENT INTELLIGENCE · STRUCTURED OUTPUTS & ERP INTEGRATION",
+      line1: "AI SYSTEMS",
+      line2: "IN PRODUCTION",
+      ctaLabel: "→ EMAIL ME",
+      scrollLabel: "SCROLL ↓",
+      portraitAlt: "Portrait of Francesco Pandolfi — AI Engineer",
     },
-    ticker: [
-      "Enterprise Architecture",
-      "Data-Intensive B2B Platforms",
-      "Production AI & RAG Pipelines",
-      "Performance & Observability",
-      "Zero Over-Engineering",
-    ],
-    servicesSection: {
-      label: "What I do",
-      note: "Three vertical areas, zero noise.",
-      items: [
+    manifesto: {
+      lines: [
+        "> PRODUCTION AI ENGINEERING",
+        "> STRUCTURED OUTPUTS & EVALS",
+        "> ENTERPRISE ARCHITECTURE :›",
+      ],
+      lead: "I architect production AI systems for B2B companies — Document Intelligence, RAG, and structured extraction — embedded directly into real business software.",
+      pillars: [
         {
-          index: "01",
-          glyph: "grid",
-          title: "Frontend Architecture & B2B Platforms",
-          description:
-            "I architect and refactor mission-critical applications, bringing order to complex codebases, real performance, and automated test suites.",
+          code: "01",
+          label: "Enterprise Roots",
+          text: "6+ years as a Senior Software Engineer and 40+ data-intensive ERPs and B2B platforms shipped to production.",
         },
         {
-          index: "02",
-          glyph: "orbit",
-          title: "AI Systems & Process Automation",
-          description:
-            "I integrate deterministic AI pipelines in production (document extraction, RAG, multi-agent workflows) built to save real operational hours — zero hype.",
+          code: "02",
+          label: "End-to-End & HITL",
+          text: "From Python/FastAPI pipelines to fast Human-in-the-Loop operator UIs integrated into your databases.",
         },
         {
-          index: "03",
-          glyph: "pulse",
-          title: "Quality, Performance & Delivery",
-          description:
-            "I cut technical debt, establish production observability, and streamline release pipelines to unlock engineering team velocity.",
+          code: "03",
+          label: "Production Rigor",
+          text: "Validated schemas, automated evals, and cost control — AI for leverage, deterministic code for reliability.",
         },
       ],
+      ctaInline: "→ SHIP AI TO PRODUCTION →",
+      bioInlineNote:
+        "[ B2B AI ENGINEERING · DOCUMENT INTELLIGENCE · HUMAN-IN-THE-LOOP & ERP INTEGRATION ]",
     },
-    impactSection: {
-      label: "Concrete impact",
-      noteLine1: "Context → Outcome.",
-      noteLine2: "B2B projects under NDA.",
-      items: [
-        {
-          num: "01",
-          context: "International Sports Events",
-          tag: "Enterprise B2B",
-          result:
-            "Frontend architecture, shared UI libraries, and automated test suites for high-criticality operations platforms.",
-        },
-        {
-          num: "02",
-          context: "AI & Document Intelligence",
-          tag: "Production AI",
-          result:
-            "Interfaces and workflows for platforms turning complex documents into structured, actionable data.",
-        },
-        {
-          num: "03",
-          context: "40+ Enterprise Systems & ERPs",
-          tag: "6+ years · Data-intensive",
-          result:
-            "End-to-end delivery on complex business systems, from architectural design to production rollout.",
-        },
+    triptych: {
+      captions: ["01 / ERP INTEGRATION", "02 / RAG & DOC AI", "03 / EVALS & OPS"],
+    },
+    capabilitiesSection: {
+      jpLabel: "アーキテクチャ",
+      marqueeText: "AI & SYSTEMS STACK",
+      areasLabel: "WHAT I SHIP TO PRODUCTION:",
+      areasList: [
+        "Document Intelligence & Structured Extraction",
+        "Enterprise RAG Systems",
+        "Human-in-the-Loop Operator UIs",
+        "Multi-Agent Workflows & Guardrails",
+        "ERP & Database AI Integration",
+        "LLM Eval Suites & Regression Testing",
+        "Observability, Latency & Cost Control",
+        "Enterprise Frontend & Backend Architecture",
+        "Automated Testing & CI/CD",
       ],
-    },
-    stackSection: {
-      label: "Stack & Approach",
-      coreLabel: "Core",
-      approachLabel: "Approach",
-      approachStart: "Zero ",
-      approachItalic: "over-engineering",
-      approachBody:
-        "Clean architectural boundaries, real tests, and relentless focus on business outcomes. No unnecessary abstractions.",
-      coreStack: [
-        "Angular",
+      stackLabel: "CORE AI & ENGINEERING STACK:",
+      stackList: [
+        "Python",
+        "FastAPI",
+        "LLM / RAG Pipelines",
+        "Structured Outputs & Evals",
         "TypeScript",
+        "Angular",
         "Node.js",
-        "Python (FastAPI, AI/RAG pipelines)",
         "PostgreSQL",
         "Docker",
         "Playwright & CI/CD",
       ],
+      approachLabel: "ENGINEERING APPROACH:",
+      approachHeadline:
+        "Probabilistic models wrapped in deterministic architectures: validated schemas, continuous evals, and software built for daily production load.",
+      approachBody:
+        "I PAIR AI ENGINEERING WITH SENIOR ENTERPRISE SOFTWARE DISCIPLINE: FAST OPERATOR INTERFACES, CONTROLLED LATENCY AND TOKEN COSTS, CLEAN BOUNDARIES, AND ZERO TECHNICAL DEBT.",
+    },
+    impactSection: {
+      jpLabel: "実績",
+      marqueeText: "SERVICES & IMPACT",
+      note: "PRODUCTION AI ENGINEERING & B2B TRACK RECORD (NDA) · CLICK TO EXPAND",
+      rows: [
+        {
+          title: "Document Intelligence & Structured Extraction",
+          meta: "AI · Service 01",
+          detail:
+            "Extraction pipelines with schema validation, retries, and quality gates turning complex PDFs, contracts, and orders into structured data ready for your ERP or database.",
+        },
+        {
+          title: "RAG Systems, Agents & Eval Suites",
+          meta: "AI · Service 02",
+          detail:
+            "Enterprise RAG over internal knowledge bases and multi-agent workflows hardened with guardrails, source citations, automated regression evals, and latency/cost observability.",
+        },
+        {
+          title: "Human-in-the-Loop & ERP Integration",
+          meta: "Enterprise · Service 03",
+          detail:
+            "Deep integration of AI into existing B2B platforms — building fast operator interfaces for human review and approval alongside architectural consolidation and E2E testing.",
+        },
+        {
+          title: "AI & Document Intelligence",
+          meta: "Impact · Production",
+          detail:
+            "Structured extraction pipelines and Human-in-the-Loop operator interfaces for platforms turning complex business documents into validated, downstream-ready data.",
+        },
+        {
+          title: "40+ Enterprise Systems & ERPs",
+          meta: "Impact · 6+ yrs",
+          detail:
+            "6+ years of end-to-end delivery on complex, data-intensive B2B software — the architectural foundation to embed AI cleanly into real enterprise stacks without technical debt.",
+        },
+        {
+          title: "International Sports Events",
+          meta: "Impact · Mission-critical",
+          detail:
+            "Frontend architecture, shared UI libraries, and automated test suites for high-criticality operations platforms where reliability and performance are non-negotiable.",
+        },
+      ],
     },
     contactSection: {
-      label: "Contact",
-      stamp: "B2B CONSULTING · ENTERPRISE & AI · PANDOLFI.XYZ ·",
-      headlineStart:
-        "Have an enterprise system to modernize or a process to ",
-      headlineItalic: "automate",
-      headlineEnd: "?",
-      subline: "Write to me directly — I always reply.",
-      copyLabel: "Copy email",
-      copiedLabel: "Copied ✓",
+      marqueeText: "CONTACT",
+      kicker: "AI ENGINEERING CONSULTING · B2B & ENTERPRISE ☟",
+      subline:
+        "WANT TO SHIP AN AI SYSTEM TO PRODUCTION OR EMBED INTELLIGENT AUTOMATION INTO YOUR ERP? WRITE DIRECTLY — I ALWAYS REPLY.",
+      copyLabel: "[ COPY EMAIL ]",
+      copiedLabel: "[ COPIED ✓ ]",
+      colophon: `${shared.name.toUpperCase()} — VAT IT${shared.piva} — PANDOLFI.XYZ`,
     },
-    footerLegal: `${shared.name} — VAT IT${shared.piva}`,
     serviceTypes: [
-      "Frontend Architecture & B2B Platforms",
-      "AI Systems & Process Automation",
-      "Quality, Performance & Delivery",
+      "Document Intelligence & Structured Extraction",
+      "RAG Systems, Agents & Eval Suites",
+      "Human-in-the-Loop & Enterprise ERP AI Integration",
     ],
     knowsAbout: [
+      "AI Engineering",
+      "Production AI Systems",
+      "RAG",
+      "Document Intelligence",
+      "Structured Outputs",
+      "LLM Evals",
+      "Human-in-the-Loop UI",
+      "Multi-Agent Workflows",
+      "Python",
+      "FastAPI",
       "Enterprise Architecture",
       "B2B Platforms",
-      "ERP Systems",
+      "ERP",
       "Angular",
       "TypeScript",
       "Node.js",
-      "Python",
-      "FastAPI",
-      "AI Systems",
-      "RAG",
-      "Document Intelligence",
-      "Process Automation",
       "PostgreSQL",
       "Docker",
       "Playwright",

@@ -32,8 +32,8 @@ const jsonLd = {
       "@id": `${shared.baseUrl}/#service`,
       name:
         lang === "it"
-          ? `${shared.name} — Consulenza Software & AI`
-          : `${shared.name} — Enterprise Software & AI Consulting`,
+          ? `${shared.name} — Consulenza AI Engineering & Enterprise`
+          : `${shared.name} — AI Engineering & Enterprise Consulting`,
       url: canonicalUrl,
       email: shared.email,
       vatID: `IT${shared.piva}`,
@@ -61,6 +61,9 @@ const jsonLd = {
     },
   ],
 };
+
+const starburstAngles = Array.from({ length: 24 }, (_, i) => i * 15);
+const marqueeCopies = [0, 1, 2, 3, 4, 5];
 ---
 
 <!doctype html>
@@ -68,7 +71,7 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#11100f" />
+    <meta name="theme-color" content="#121110" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
@@ -112,647 +115,1120 @@ const jsonLd = {
     <!-- Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Progressive enhancement flag + saved accent restoration (zero flash) -->
+    <!-- Progressive enhancement flag (zero flash) -->
     <script is:inline>
       document.documentElement.classList.add("has-js");
-      try {
-        const savedAccent = localStorage.getItem("fp-accent");
-        if (savedAccent && ["coral", "lime", "cyan", "amber"].includes(savedAccent)) {
-          document.documentElement.setAttribute("data-accent", savedAccent);
-        }
-      } catch {}
     </script>
 
-    <!-- Fonts -->
+    <!-- Fonts: Agentic Serif (Instrument Serif) + JetBrains Mono + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
 
-  <body class="bg-charcoal text-stone min-h-screen relative overflow-x-hidden">
-    <!-- Top 2px scroll progress bar -->
-    <div
-      id="scroll-progress"
-      aria-hidden="true"
-      class="fixed top-0 left-0 h-[2px] w-full bg-coral origin-left scale-x-0 z-50 pointer-events-none"
-    ></div>
+  <body class="bg-canvas pixel-bg text-ink min-h-screen relative">
+    <!-- Coral Duotone SVG Filter (charcoal #121110 shadows -> glowing coral #f06962 highlights) -->
+    <svg width="0" height="0" aria-hidden="true" class="absolute pointer-events-none">
+      <defs>
+        <filter id="coral-duotone" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="
+              0.2126 0.7152 0.0722 0 0
+              0.2126 0.7152 0.0722 0 0
+              0.2126 0.7152 0.0722 0 0
+              0      0      0      1 0"
+          />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.071 0.14 0.64 0.941" />
+            <feFuncG type="table" tableValues="0.067 0.09 0.29 0.412" />
+            <feFuncB type="table" tableValues="0.063 0.08 0.27 0.384" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
 
-    <!-- Subtle atmosphere layers -->
-    <div aria-hidden="true" class="ambient-glow fixed inset-0 pointer-events-none z-0"></div>
-    <div aria-hidden="true" class="bg-grain fixed inset-0 pointer-events-none z-40"></div>
-
-    <!-- Top bar minimale -->
-    <div class="relative z-20 mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-      <header
-        class="flex items-center justify-between gap-4 border-b border-rule py-5 text-[11px] sm:text-xs font-mono tracking-[0.12em] uppercase reveal-fade"
-        style="--delay: 40ms;"
-      >
-        <div class="flex items-center gap-3">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-60"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-coral"></span>
-          </span>
-          <span class="text-stone">{shared.name}</span>
-        </div>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-          <!-- Accent color switcher -->
-          <button
-            id="accent-toggle"
-            type="button"
-            aria-label={lang === "it" ? "Cambia colore accento" : "Switch accent color"}
-            title={lang === "it" ? "Cambia colore" : "Switch color"}
-            class="group inline-flex items-center gap-2 border border-rule hover:border-coral px-2.5 py-1 text-[10px] tracking-[0.14em] text-stone-muted hover:text-stone transition-colors cursor-pointer"
-          >
-            <span
-              aria-hidden="true"
-              class="h-2.5 w-2.5 rounded-full bg-coral transition-transform duration-300 group-hover:scale-125 group-active:scale-90"
-            ></span>
-            <span id="accent-name" class="hidden sm:inline">CORAL</span>
-          </button>
-
-          <!-- Language switcher IT / EN -->
-          <div class="flex items-center gap-1.5 border border-rule px-2 py-1 text-[10px] tracking-[0.14em]" aria-label="Language">
-            <a
-              href="/"
-              hreflang="it"
-              aria-current={lang === "it" ? "page" : undefined}
-              class={lang === "it" ? "text-coral font-medium" : "text-stone-dim hover:text-stone transition-colors"}
-            >
-              IT
-            </a>
-            <span aria-hidden="true" class="text-rule-strong">/</span>
-            <a
-              href="/en/"
-              hreflang="en"
-              aria-current={lang === "en" ? "page" : undefined}
-              class={lang === "en" ? "text-coral font-medium" : "text-stone-dim hover:text-stone transition-colors"}
-            >
-              EN
-            </a>
-          </div>
-        </div>
-      </header>
+    <!-- Initial load sweep + live scroll progress hairline -->
+    <div class="load-progress" aria-hidden="true"></div>
+    <div class="progress-rail" aria-hidden="true">
+      <div id="scroll-progress" class="progress-bar"></div>
     </div>
 
-    <main class="relative z-10">
-      <!-- 1. HERO -->
-      <section aria-label={t.hero.ariaLabel} class="relative overflow-hidden">
-        <div aria-hidden="true" data-parallax="0.32" class="hero-grid absolute inset-0 pointer-events-none will-change-transform"></div>
+    <!-- Custom Cursor -->
+    <div id="paix-cursor" class="paix-cursor" aria-hidden="true"></div>
 
-        <div class="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 min-h-[min(calc(100svh-68px),760px)] flex flex-col justify-between">
-          <div class="relative z-10 my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-            <div class="lg:col-span-7">
-              <div
-                class="reveal-fade flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-[13px] uppercase tracking-[0.14em] text-stone-muted mb-7"
-                style="--delay: 80ms;"
+    <!-- Fixed Minimal Headroom Header -->
+    <header id="site-header" class="site-header">
+      <a
+        href="#top"
+        aria-label={`${shared.name} — ${t.nav.backToTop}`}
+        class="inline-flex items-center justify-center w-7 h-7 text-ink hover:rotate-90 transition-transform duration-500 ease-out"
+      >
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true">
+          <path
+            d="M4.5 4.5L19.5 19.5M19.5 4.5L4.5 19.5"
+            stroke="currentColor"
+            stroke-width="3.4"
+            stroke-linecap="square"
+          />
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-5 sm:gap-7">
+        <a
+          href={`mailto:${shared.email}`}
+          class="hidden sm:inline-flex paix-social-link cursor-lens font-semibold"
+        >
+          {t.hero.ctaLabel}
+        </a>
+
+        <nav aria-label="Language" class="flex items-center gap-1.5 text-[11px] font-mono font-semibold tracking-[0.08em] uppercase text-ink">
+          <a
+            href="/"
+            hreflang="it"
+            aria-current={lang === "it" ? "page" : undefined}
+            class={lang === "it" ? "underline underline-offset-4 decoration-[1.2px]" : "opacity-45 hover:opacity-100 transition-opacity"}
+          >
+            IT
+          </a>
+          <span aria-hidden="true" class="opacity-45">/</span>
+          <a
+            href="/en/"
+            hreflang="en"
+            aria-current={lang === "en" ? "page" : undefined}
+            class={lang === "en" ? "underline underline-offset-4 decoration-[1.2px]" : "opacity-45 hover:opacity-100 transition-opacity"}
+          >
+            EN
+          </a>
+        </nav>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          class="hamburger-btn"
+          aria-expanded="false"
+          aria-controls="overlay-menu"
+          aria-label={t.nav.menuOpenLabel}
+          data-open-label={t.nav.menuOpenLabel}
+          data-close-label={t.nav.menuCloseLabel}
+        >
+          <span class="hamburger-bar hamburger-bar-top"></span>
+          <span class="hamburger-bar hamburger-bar-mid"></span>
+          <span class="hamburger-bar hamburger-bar-bot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Screen Overlay Menu -->
+    <div
+      id="overlay-menu"
+      class="overlay-menu pixel-bg"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.nav.ariaLabel}
+      aria-hidden="true"
+    >
+      <nav aria-label={t.nav.ariaLabel}>
+        <ul class="flex flex-col items-center gap-1.5 sm:gap-2 text-center">
+          <li class="overlay-menu-item" style="--i: 0;">
+            <a href="#top" class="overlay-menu-link is-active" data-menu-link>
+              × {t.nav.home} ×
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 1;">
+            <a href="#manifesto" class="overlay-menu-link" data-menu-link>
+              _ {t.nav.capabilities}
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 2;">
+            <a href="#stack" class="overlay-menu-link" data-menu-link>
+              _ {t.nav.stack}
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 3;">
+            <a href="#impact" class="overlay-menu-link" data-menu-link>
+              _ {t.nav.impact}
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 4;">
+            <a
+              href={shared.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="overlay-menu-link inline-flex items-center gap-3"
+              data-menu-link
+            >
+              <span>_</span>
+              <svg viewBox="0 0 24 24" class="w-[0.58em] h-[0.58em] shrink-0" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LINKEDIN <span class="font-sans text-[0.55em] align-middle">↗</span></span>
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 5;">
+            <a
+              href={shared.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="overlay-menu-link inline-flex items-center gap-3"
+              data-menu-link
+            >
+              <span>_</span>
+              <svg viewBox="0 0 24 24" class="w-[0.58em] h-[0.58em] shrink-0" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+              </svg>
+              <span>GITHUB <span class="font-sans text-[0.55em] align-middle">↗</span></span>
+            </a>
+          </li>
+          <li class="overlay-menu-item" style="--i: 6;">
+            <a href="#contact" class="overlay-menu-link" data-menu-link>
+              × {t.nav.contact} ×
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="top" class="relative">
+      <!-- =====================================================
+           ACT I: FULL-SPAN PINNED HERO RUNWAY
+           ===================================================== -->
+      <div id="act-hero-pin" class="relative bg-canvas pixel-bg">
+        <!-- PINNED HERO LAYER -->
+        <section
+          aria-label={t.hero.ariaLabel}
+          id="hero-pinned"
+          class="sticky top-0 h-[100svh] flex flex-col items-center justify-between pt-16 sm:pt-[70px] pb-16 px-4 sm:px-[30px] pointer-events-none z-10 will-change-transform"
+        >
+          <div class="text-center anim-micro-load">
+            <p class="micro-copy font-semibold tracking-[0.06em] text-ink">
+              {t.hero.jpLabel}
+            </p>
+            <p class="micro-copy font-semibold tracking-[0.03em] text-ink mt-0.5">
+              {t.hero.microLabel}
+            </p>
+          </div>
+
+          <div class="my-auto w-full max-w-[1440px] flex flex-col items-center">
+            <h1 class="display-hero anim-hero-blur w-full">
+              <span class="block">{t.hero.line1}</span>
+              <span class="display-hero-line-2">{t.hero.line2}</span>
+            </h1>
+
+            <p class="micro-copy font-medium text-center tracking-[0.06em] opacity-85 mt-5 sm:mt-6 px-4 anim-micro-load">
+              <span>{t.hero.subline}</span><span class="agent-caret" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <div class="h-10 sm:h-16" aria-hidden="true"></div>
+        </section>
+
+        <!-- LAYER 2: Foreground Scrolling Portrait (sits cleanly below headline at y=0, glides over it on scroll) -->
+        <div class="relative z-20 -mt-[26svh] sm:-mt-[28svh] pb-[24svh] sm:pb-[30svh] flex justify-center px-6">
+          <div data-parallax="0.06" class="will-change-transform">
+            <div
+              id="hero-portrait-wrap"
+              class="portrait-frame anim-portrait-load w-[280px] sm:w-[360px] lg:w-[420px] aspect-[420/560] overflow-hidden will-change-[clip-path]"
+            >
+              <img
+                src="/francesco-pandolfi.jpg"
+                alt={t.hero.portraitAlt}
+                width="640"
+                height="640"
+                fetchpriority="high"
+                decoding="async"
+                class="duotone-img w-full h-full object-cover object-[50%_18%]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 3: OPAQUE CURTAIN #1 — Manifesto, Starburst & Scannable Pillars -->
+        <section
+          id="manifesto"
+          class="curtain-section z-30 bg-canvas pixel-bg border-y border-ink-alt pt-28 sm:pt-44 pb-24 sm:pb-36 px-6 sm:px-[30px]"
+        >
+          <div class="mx-auto max-w-[780px] flex flex-col items-center text-center">
+            <div
+              data-parallax="0.14"
+              class="w-[180px] h-[180px] sm:w-[238px] sm:h-[238px] mb-10 sm:mb-12 text-ink will-change-transform"
+              aria-hidden="true"
+            >
+              <svg
+                id="scroll-starburst"
+                viewBox="0 0 240 240"
+                class="w-full h-full will-change-transform"
+                fill="none"
               >
-                <span class="text-coral">{shared.name}</span>
-                <span aria-hidden="true" class="text-rule-strong">—</span>
-                <span>{shared.role}</span>
-              </div>
+                <defs>
+                  <radialGradient id="starCore" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color: var(--color-ink); stop-opacity: 0.95" />
+                    <stop offset="18%" style="stop-color: var(--color-ink); stop-opacity: 0.35" />
+                    <stop offset="100%" style="stop-color: var(--color-ink); stop-opacity: 0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="120" cy="120" r="24" fill="url(#starCore)" />
+                {starburstAngles.map((deg) => (
+                  <line
+                    x1="120"
+                    y1="120"
+                    x2="120"
+                    y2="8"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-opacity="0.72"
+                    transform={`rotate(${deg} 120 120)`}
+                  />
+                ))}
+                <circle cx="120" cy="120" r="3.5" fill="currentColor" />
+              </svg>
+            </div>
 
-              <h1 class="font-display text-[clamp(2.45rem,5.6vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-stone">
-                <span class="reveal-mask">
-                  <span class="reveal-line" style="--delay: 120ms;">
-                    {t.hero.headlineStart}<span class="font-serif italic font-normal text-coral tracking-normal">{t.hero.headlineItalic}</span>
-                  </span>
-                </span>
-                <span class="reveal-mask">
-                  <span class="reveal-line" style="--delay: 200ms;">
-                    {t.hero.headlineLine2}
-                  </span>
-                </span>
-              </h1>
-
-              <div class="mt-8 sm:mt-10 max-w-2xl reveal-fade" style="--delay: 300ms;">
-                <p class="text-lg sm:text-[1.3rem] leading-[1.45] text-stone/95 font-normal">
-                  {t.hero.lead}
+            <div data-parallax="0.06" class="w-full will-change-transform">
+              <div class="reveal-up w-full">
+                <p class="display-manifesto">
+                  {t.manifesto.lines.map((line) => (
+                    <span class="block">{line}</span>
+                  ))}
                 </p>
-                <p class="mt-4 text-sm sm:text-base leading-relaxed text-stone-muted max-w-xl">
-                  {t.hero.subtitle}
-                </p>
               </div>
+            </div>
 
-              <div
-                class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 font-mono text-sm reveal-fade"
-                style="--delay: 400ms;"
-              >
-                <a
-                  href={`mailto:${shared.email}`}
-                  class="cta-primary magnetic-btn group inline-flex items-center gap-3 bg-stone text-charcoal px-6 py-3.5 font-medium tracking-wide"
-                >
-                  <span>{t.hero.cta}</span>
-                  <span
-                    aria-hidden="true"
-                    class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+            <div data-parallax="0.12" class="w-full will-change-transform">
+              <div class="reveal-up mt-10 sm:mt-12 w-full flex flex-col items-center" style="--delay: 90ms;">
+                <p class="font-sans text-[15px] sm:text-[17px] leading-[1.6] text-ink max-w-[56ch] text-center font-normal">
+                  {t.manifesto.lead}
+                </p>
+
+                <div class="mt-10 sm:mt-12 w-full border-y border-ink/40 py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8 text-left">
+                  {t.manifesto.pillars.map((pillar) => (
+                    <div class="flex flex-col gap-2">
+                      <p class="micro-copy font-semibold tracking-[0.06em] flex items-center gap-2 text-ink">
+                        <span class="opacity-65">{pillar.code}</span>
+                        <span aria-hidden="true" class="opacity-45">/</span>
+                        <span>{pillar.label}</span>
+                      </p>
+                      <p class="font-sans text-[13.5px] leading-[1.6] text-ink/95 font-normal">
+                        {pillar.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <p class="micro-copy font-medium mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                  <a
+                    href={`mailto:${shared.email}`}
+                    class="paix-inline-link cursor-lens font-semibold"
                   >
-                    →
-                  </span>
-                </a>
-
-                <div class="flex items-center gap-4 text-stone-muted text-xs uppercase tracking-[0.12em]">
+                    {t.manifesto.ctaInline}
+                  </a>
+                  <span aria-hidden="true" class="opacity-45">·</span>
                   <a
                     href={shared.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="link-editorial hover:text-stone transition-colors"
+                    class="paix-inline-link cursor-lens inline-flex items-center gap-1.5"
                   >
-                    LinkedIn
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                    </svg>
+                    <span>LINKEDIN →</span>
                   </a>
-                  <span aria-hidden="true" class="text-rule-strong">·</span>
+                  <span aria-hidden="true" class="opacity-45">·</span>
                   <a
                     href={shared.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="link-editorial hover:text-stone transition-colors"
+                    class="paix-inline-link cursor-lens inline-flex items-center gap-1.5"
                   >
-                    GitHub
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                    </svg>
+                    <span>GITHUB →</span>
                   </a>
-                </div>
-              </div>
-            </div>
+                </p>
 
-            <!-- Interactive Architectural Kinetic Gyroscope -->
-            <div data-parallax="0.24" class="lg:col-span-5 flex items-center justify-center reveal-fade will-change-transform" style="--delay: 260ms;">
-              <div
-                id="gyro-stage"
-                class="relative w-full max-w-[440px] aspect-square cursor-grab active:cursor-grabbing select-none"
-                style="perspective: 900px;"
-              >
-                <canvas
-                  id="gyro-fx"
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-0 w-full h-full z-10"
-                ></canvas>
-
-                <div
-                  id="gyro-rig"
-                  class="relative z-0 w-full h-full will-change-transform"
-                  style="transform-style: preserve-3d;"
-                >
-                  <svg id="gyro-svg" viewBox="0 0 520 520" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
-                    <defs>
-                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" style="stop-color: var(--color-coral); stop-opacity: 0.34" />
-                        <stop offset="55%" style="stop-color: var(--color-coral); stop-opacity: 0.06" />
-                        <stop offset="100%" style="stop-color: var(--color-coral); stop-opacity: 0" />
-                      </radialGradient>
-                    </defs>
-
-                    <circle id="gyro-aura" cx="260" cy="260" r="215" fill="url(#coreGlow)" />
-
-                    <g id="gyro-axes">
-                      <line x1="260" y1="45" x2="260" y2="475" stroke="#282623" stroke-width="1" />
-                      <line x1="45" y1="260" x2="475" y2="260" stroke="#282623" stroke-width="1" />
-                    </g>
-
-                    <g id="gyro-outer">
-                      <circle cx="260" cy="260" r="228" stroke="#3d3a34" stroke-width="1" stroke-dasharray="3 9" />
-                      <circle cx="260" cy="32" r="4.5" fill="var(--color-coral)" />
-                      <circle cx="260" cy="488" r="2.8" fill="#f0ece2" fill-opacity="0.7" />
-                    </g>
-
-                    <g id="gyro-orbit-1">
-                      <ellipse cx="260" cy="260" rx="200" ry="86" transform="rotate(-24 260 260)" stroke="#f0ece2" stroke-opacity="0.22" stroke-width="1.1" />
-                      <circle cx="442" cy="179" r="3.8" fill="#f0ece2" />
-                    </g>
-
-                    <g id="gyro-orbit-2">
-                      <ellipse cx="260" cy="260" rx="172" ry="72" transform="rotate(38 260 260)" stroke="var(--color-coral)" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="6 6" />
-                      <circle cx="124" cy="154" r="3.5" fill="var(--color-coral)" />
-                    </g>
-
-                    <g id="gyro-diamond">
-                      <rect x="185" y="185" width="150" height="150" transform="rotate(45 260 260)" stroke="#f0ece2" stroke-opacity="0.28" stroke-width="1.1" />
-                    </g>
-
-                    <g id="gyro-square">
-                      <rect x="208" y="208" width="104" height="104" stroke="var(--color-coral)" stroke-opacity="0.6" stroke-width="1.2" />
-                    </g>
-
-                    <g id="gyro-core">
-                      <circle id="gyro-core-ring" cx="260" cy="260" r="15" stroke="var(--color-coral)" stroke-width="1.4" />
-                      <circle cx="260" cy="260" r="4.2" fill="var(--color-coral)" />
-                    </g>
-                  </svg>
-                </div>
+                <p class="micro-copy font-medium mt-4 opacity-75">
+                  {t.manifesto.bioInlineNote}
+                </p>
               </div>
             </div>
           </div>
+        </section>
 
-          <div
-            class="relative z-10 pt-8 border-t border-rule/70 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim reveal-fade"
-            style="--delay: 500ms;"
-          >
-            <span>{t.hero.barLeft}</span>
-            <a
-              href="#services"
-              class="group inline-flex items-center gap-2 hover:text-stone transition-colors"
-            >
-              <span>{t.hero.scroll}</span>
-              <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-            </a>
+        <!-- LAYER 4: TRANSPARENT OVERLAY WINDOW — 3 Animated Software Engineering Schematics -->
+        <section
+          id="triptych"
+          aria-label={lang === "it" ? "Schemi animati di ingegneria del software" : "Animated software engineering schematics"}
+          class="relative z-20 bg-transparent py-32 sm:py-52 overflow-x-clip"
+        >
+          <div class="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-[30px] grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-14 items-center">
+            <!-- PLATE 01: ENTERPRISE ARCHITECTURE / DISTRIBUTED DOMAIN TOPOLOGY -->
+            <div data-parallax="-0.18" class="flex flex-col items-center will-change-transform">
+              <div class="eng-plate cursor-lens w-full max-w-[380px] aspect-[16/10] p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>SYS.01 // ERP + AI</span>
+                  <span>MODULAR BUS</span>
+                </div>
+
+                <svg viewBox="0 0 320 140" class="w-full h-full my-1" fill="none" aria-hidden="true">
+                  <g stroke="currentColor" stroke-opacity="0.14" stroke-width="0.75">
+                    <line x1="0" y1="35" x2="320" y2="35" />
+                    <line x1="0" y1="70" x2="320" y2="70" />
+                    <line x1="0" y1="105" x2="320" y2="105" />
+                    <line x1="80" y1="0" x2="80" y2="140" />
+                    <line x1="160" y1="0" x2="160" y2="140" />
+                    <line x1="240" y1="0" x2="240" y2="140" />
+                  </g>
+
+                  <path
+                    d="M54 36 H112 L134 70 M54 104 H112 L134 70 M186 70 L208 36 H266 M186 70 L208 104 H266"
+                    stroke="currentColor"
+                    stroke-opacity="0.24"
+                    stroke-width="1.2"
+                  />
+
+                  <path
+                    d="M54 36 H112 L134 70 M186 70 L208 36 H266"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    class="arch-wire"
+                  />
+                  <path
+                    d="M54 104 H112 L134 70 M186 70 L208 104 H266"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    class="arch-wire-rev"
+                  />
+
+                  <g>
+                    <rect x="14" y="22" width="40" height="28" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.06" />
+                    <text x="34" y="39" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">UI</text>
+
+                    <rect x="14" y="90" width="40" height="28" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.06" />
+                    <text x="34" y="107" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">ERP</text>
+                  </g>
+
+                  <g>
+                    <circle cx="160" cy="70" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" class="arch-orbit" />
+                    <rect x="139" y="49" width="42" height="42" transform="rotate(45 160 70)" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.08" />
+                    <circle cx="160" cy="70" r="8" stroke="currentColor" stroke-width="1.3" class="arch-node-pulse" />
+                    <circle cx="160" cy="70" r="3" fill="currentColor" />
+                  </g>
+
+                  <g>
+                    <rect x="266" y="22" width="40" height="28" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.06" />
+                    <text x="286" y="39" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">API</text>
+
+                    <rect x="266" y="90" width="40" height="28" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.06" />
+                    <text x="286" y="107" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">SQL</text>
+                  </g>
+                </svg>
+
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>BOUNDARIES: CLEAN</span>
+                  <span>SLA 99.98%</span>
+                </div>
+              </div>
+              <span class="micro-copy font-semibold mt-3 tracking-[0.06em] bg-canvas/90 px-2.5 py-0.5">
+                {t.triptych.captions[0]}
+              </span>
+            </div>
+
+            <!-- PLATE 02: AI & RAG PIPELINE / DOCUMENT INTELLIGENCE ENGINE -->
+            <div data-parallax="0.06" class="flex flex-col items-center will-change-transform">
+              <div class="eng-plate cursor-lens w-full max-w-[380px] aspect-[16/10] p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>AI.02 // RAG ENGINE</span>
+                  <span>VALIDATED SCHEMA</span>
+                </div>
+
+                <svg viewBox="0 0 320 140" class="w-full h-full my-1" fill="none" aria-hidden="true">
+                  <g>
+                    <rect x="14" y="20" width="56" height="96" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.04" />
+                    <g stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3">
+                      <line x1="22" y1="34" x2="60" y2="34" />
+                      <line x1="22" y1="45" x2="54" y2="45" />
+                      <line x1="22" y1="56" x2="62" y2="56" />
+                      <line x1="22" y1="67" x2="48" y2="67" />
+                      <line x1="22" y1="78" x2="60" y2="78" />
+                      <line x1="22" y1="89" x2="52" y2="89" />
+                      <line x1="22" y1="100" x2="58" y2="100" />
+                    </g>
+                    <g class="ai-scanline">
+                      <rect x="14" y="26" width="56" height="10" fill="currentColor" fill-opacity="0.16" />
+                      <line x1="11" y1="31" x2="73" y2="31" stroke="currentColor" stroke-width="1.8" />
+                    </g>
+                  </g>
+
+                  <g>
+                    <path
+                      d="M70 68 C100 68, 108 32, 140 32 M70 68 C100 68, 108 70, 140 70 M70 68 C100 68, 108 108, 140 108
+                         M140 32 L188 50 M140 32 L188 90 M140 70 L188 50 M140 70 L188 90 M140 108 L188 50 M140 108 L188 90
+                         M188 50 C214 50, 218 68, 244 68 M188 90 C214 90, 218 68, 244 68"
+                      stroke="currentColor"
+                      stroke-opacity="0.2"
+                      stroke-width="1"
+                    />
+                    <path
+                      d="M70 68 C100 68, 108 32, 140 32 L188 50 C214 50, 218 68, 244 68"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      class="ai-edge"
+                    />
+                    <path
+                      d="M70 68 C100 68, 108 108, 140 108 L188 90 C214 90, 218 68, 244 68"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      class="ai-edge-slow"
+                    />
+                    <path
+                      d="M70 68 L140 70 L188 50"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      class="ai-edge"
+                    />
+
+                    <circle cx="140" cy="32" r="4.5" fill="var(--theme-plate-bg)" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="140" cy="70" r="5.5" fill="var(--theme-plate-bg)" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="140" cy="70" r="2.2" fill="currentColor" />
+                    <circle cx="140" cy="108" r="4.5" fill="var(--theme-plate-bg)" stroke="currentColor" stroke-width="1.4" />
+
+                    <circle cx="188" cy="50" r="5" fill="var(--theme-plate-bg)" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="188" cy="50" r="2" fill="currentColor" />
+                    <circle cx="188" cy="90" r="5" fill="var(--theme-plate-bg)" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="188" cy="90" r="2" fill="currentColor" />
+                  </g>
+
+                  <g>
+                    <rect x="244" y="24" width="62" height="90" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.05" />
+                    <text x="275" y="42" text-anchor="middle" fill="currentColor" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.04em">{"{ JSON }"}</text>
+                    <rect x="253" y="52" width="44" height="12" fill="currentColor" class="ai-json-1" />
+                    <rect x="253" y="70" width="36" height="12" fill="currentColor" class="ai-json-2" />
+                    <rect x="253" y="88" width="44" height="12" fill="currentColor" class="ai-json-3" />
+                  </g>
+                </svg>
+
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>DOC → VECTOR → SCHEMA</span>
+                  <span>FASTAPI</span>
+                </div>
+              </div>
+              <span class="micro-copy font-semibold mt-3 tracking-[0.06em] bg-canvas/90 px-2.5 py-0.5">
+                {t.triptych.captions[1]}
+              </span>
+            </div>
+
+            <!-- PLATE 03: DELIVERY, OBSERVABILITY & AI EVALS -->
+            <div data-parallax="0.22" class="flex flex-col items-center will-change-transform">
+              <div class="eng-plate cursor-lens w-full max-w-[380px] aspect-[16/10] p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>OPS.03 // AI EVALS</span>
+                  <span>P99 &lt; 42MS</span>
+                </div>
+
+                <svg viewBox="0 0 320 140" class="w-full h-full my-1" fill="none" aria-hidden="true">
+                  <defs>
+                    <clipPath id="oscClip">
+                      <rect x="14" y="14" width="292" height="68" />
+                    </clipPath>
+                  </defs>
+
+                  <rect x="14" y="14" width="292" height="68" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+                  <line x1="14" y1="48" x2="306" y2="48" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 4" />
+
+                  <g clip-path="url(#oscClip)">
+                    <path
+                      class="deliv-wave"
+                      d="M14 48 L34 48 L44 26 L54 68 L64 40 L74 52 L94 48 L114 48 L124 22 L136 72 L146 38 L156 50 L174 48 L194 48 L204 26 L214 68 L224 40 L234 52 L254 48 L274 48 L284 22 L296 72 L306 38 L316 50 L334 48 L354 48 L364 26 L374 68 L384 40 L394 52 L414 48 L434 48 L444 22 L456 72 L466 38 L476 50 L494 48"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="miter"
+                    />
+                  </g>
+
+                  <circle cx="294" cy="24" r="3" fill="currentColor" />
+                  <circle cx="294" cy="24" r="3" stroke="currentColor" stroke-width="1.2" class="deliv-ping" />
+
+                  <g>
+                    <line x1="50" y1="112" x2="270" y2="112" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" />
+
+                    <rect x="14" y="98" width="60" height="28" stroke="currentColor" stroke-width="1.1" fill="currentColor" class="gate-1" />
+                    <text x="44" y="115" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">EVALS</text>
+
+                    <rect x="91" y="98" width="60" height="28" stroke="currentColor" stroke-width="1.1" fill="currentColor" class="gate-2" />
+                    <text x="121" y="115" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">UNIT</text>
+
+                    <rect x="169" y="98" width="60" height="28" stroke="currentColor" stroke-width="1.1" fill="currentColor" class="gate-3" />
+                    <text x="199" y="115" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">E2E</text>
+
+                    <rect x="246" y="98" width="60" height="28" stroke="currentColor" stroke-width="1.1" fill="currentColor" class="gate-4" />
+                    <text x="276" y="115" text-anchor="middle" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">PROD</text>
+                  </g>
+                </svg>
+
+                <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.14em] uppercase opacity-75">
+                  <span>LLM EVALS // CI/CD</span>
+                  <span>GUARDRAILS</span>
+                </div>
+              </div>
+              <span class="micro-copy font-semibold mt-3 tracking-[0.06em] bg-canvas/90 px-2.5 py-0.5">
+                {t.triptych.captions[2]}
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================================
+           4. OPAQUE CURTAIN #2: CAPABILITIES & STACK MARQUEE + LISTS
+           ===================================================== -->
+      <section id="stack" aria-labelledby="stack-heading" class="curtain-section z-40 bg-canvas pixel-bg border-t border-ink-alt pt-12 sm:pt-20">
+        <h2 id="stack-heading" class="sr-only">
+          {t.capabilitiesSection.marqueeText}
+        </h2>
+
+        <div class="mx-auto max-w-[1860px] px-6 sm:px-[30px] flex items-center justify-between mb-6 sm:mb-8">
+          <span class="micro-copy font-semibold reveal-x">{t.capabilitiesSection.jpLabel}</span>
+          <span class="micro-copy font-semibold reveal-x" style="--delay: 80ms;">
+            {t.capabilitiesSection.jpLabel}
+          </span>
+        </div>
+
+        <div class="marquee-shell py-2" aria-hidden="true">
+          <div class="marquee-parallax-layer" data-marquee-parallax="-0.22">
+            <div class="marquee-rail" style="--marquee-duration: 28s;">
+              {marqueeCopies.map(() => (
+                <span class="display-marquee inline-flex items-center shrink-0 pr-8 sm:pr-12">
+                  <span>{t.capabilitiesSection.marqueeText}</span>
+                  <svg
+                    viewBox="0 0 64 64"
+                    class="w-[0.62em] h-[0.62em] ml-8 sm:ml-12 shrink-0"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M32 3C34.5 21 43 29.5 61 32C43 34.5 34.5 43 32 61C29.5 43 21 34.5 3 32C21 29.5 29.5 21 32 3Z"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linejoin="miter"
+                    />
+                  </svg>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="mx-auto max-w-[1860px] px-6 sm:px-[30px] flex items-center justify-between mt-6 sm:mt-8">
+          <span class="micro-copy font-semibold reveal-x">{t.capabilitiesSection.jpLabel}</span>
+          <span class="micro-copy font-semibold reveal-x" style="--delay: 80ms;">
+            {t.capabilitiesSection.jpLabel}
+          </span>
+        </div>
+
+        <div class="mx-auto max-w-[684px] px-6 pt-20 sm:pt-28 pb-24 sm:pb-36">
+          <div data-parallax="-0.05" class="will-change-transform">
+            <p class="micro-copy font-semibold mb-4 reveal-x">
+              {t.capabilitiesSection.areasLabel}
+            </p>
+            <p class="display-list reveal-blur">
+              {t.capabilitiesSection.areasList.map((item, idx) => (
+                <>
+                  <span>{item}</span>
+                  {idx < t.capabilitiesSection.areasList.length - 1 && (
+                    <span class="mx-1.5 opacity-80" aria-hidden="true">.</span>
+                  )}
+                </>
+              ))}
+            </p>
+          </div>
+
+          <div data-parallax="0.06" class="mt-16 sm:mt-20 will-change-transform">
+            <p class="micro-copy font-semibold mb-4 reveal-x">
+              {t.capabilitiesSection.stackLabel}
+            </p>
+            <p class="display-list reveal-blur">
+              {t.capabilitiesSection.stackList.map((tech, idx) => (
+                <>
+                  <span>{tech}</span>
+                  {idx < t.capabilitiesSection.stackList.length - 1 && (
+                    <span class="mx-1.5 opacity-80" aria-hidden="true">.</span>
+                  )}
+                </>
+              ))}
+            </p>
+          </div>
+
+          <div data-parallax="0.12" class="mt-16 sm:mt-20 will-change-transform">
+            <p class="micro-copy font-semibold mb-4 reveal-x">
+              {t.capabilitiesSection.approachLabel}
+            </p>
+            <p class="display-list reveal-blur">
+              {t.capabilitiesSection.approachHeadline}
+            </p>
+            <p class="micro-copy font-medium mt-5 max-w-[52ch] reveal-x">
+              {t.capabilitiesSection.approachBody}
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- Kinetic Marquee Divider -->
-      <div
-        aria-hidden="true"
-        class="marquee-wrap border-y border-rule bg-surface/70 py-3.5 overflow-hidden select-none"
-      >
-        <div class="marquee-track items-center gap-10 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-muted">
-          {[...t.ticker, ...t.ticker, ...t.ticker, ...t.ticker].map((label) => (
-            <span class="inline-flex items-center gap-10 shrink-0">
-              <span>{label}</span>
-              <svg viewBox="0 0 16 16" class="w-3 h-3 text-coral spin-slow" fill="currentColor">
-                <path d="M8 0L9.6 6.4L16 8L9.6 9.6L8 16L6.4 9.6L0 8L6.4 6.4L8 0Z" />
-              </svg>
+      <!-- =====================================================
+           ACT II: IMPACT MARQUEE + PINNED ACCORDION STAGE
+           + OPAQUE CONTACT CURTAIN RISING OVER IT
+           ===================================================== -->
+      <div class="relative z-40 bg-surface pixel-bg">
+        <section id="impact" aria-labelledby="impact-heading" class="relative bg-surface pixel-bg pt-14 sm:pt-20">
+          <h2 id="impact-heading" class="sr-only">
+            {t.impactSection.marqueeText}
+          </h2>
+
+          <div class="mx-auto max-w-[1860px] px-6 sm:px-[30px] flex items-center justify-between mb-6 sm:mb-8">
+            <span class="micro-copy font-semibold reveal-x">{t.impactSection.jpLabel}</span>
+            <span class="micro-copy font-semibold reveal-x" style="--delay: 80ms;">
+              {t.impactSection.jpLabel}
             </span>
-          ))}
-        </div>
-      </div>
+          </div>
 
-      <!-- 2. SERVICES & 3. IMPACT -->
-      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <section id="services" aria-labelledby="services-title" class="border-b border-rule py-18 sm:py-26">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            <div class="lg:col-span-3 scroll-reveal">
-              <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">01</p>
-              <h2 id="services-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
-                {t.servicesSection.label}
-              </h2>
-              <p class="mt-4 text-xs leading-relaxed text-stone-dim max-w-[20ch]">
-                {t.servicesSection.note}
-              </p>
-            </div>
-
-            <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {t.servicesSection.items.map((item, i) => (
-                <div
-                  data-parallax={i === 0 ? "-0.08" : i === 1 ? "0.06" : "0.15"}
-                  class="will-change-transform flex"
-                >
-                <article
-                  class="service-card scroll-reveal border border-rule p-6 sm:p-7 flex flex-col justify-between w-full"
-                  style={`--stagger: ${i * 100}ms;`}
-                >
-                  <div>
-                    <div class="flex items-center justify-between mb-8">
-                      <span class="font-mono text-xs text-coral">{item.index}</span>
-
-                      {item.glyph === "grid" && (
-                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
-                          <rect x="4" y="4" width="14" height="14" stroke="currentColor" stroke-width="1.2" />
-                          <rect x="22" y="4" width="14" height="14" stroke="var(--color-coral)" stroke-width="1.2" class="glyph-spin" />
-                          <rect x="4" y="22" width="14" height="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" />
-                          <circle cx="29" cy="29" r="5" stroke="currentColor" stroke-width="1.2" />
-                        </svg>
-                      )}
-                      {item.glyph === "orbit" && (
-                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
-                          <path d="M8 20H18M22 18L31 10M22 22L31 30" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" />
-                          <path d="M8 20H18M22 18L31 10M22 22L31 30" stroke="var(--color-coral)" stroke-width="1.2" class="ai-signal" />
-                          <rect x="4" y="17" width="6" height="6" stroke="currentColor" stroke-width="1.2" />
-                          <circle cx="20" cy="20" r="6" stroke="var(--color-coral)" stroke-width="1" class="ai-ring" />
-                          <circle cx="20" cy="20" r="4" fill="#181715" stroke="var(--color-coral)" stroke-width="1.4" />
-                          <circle cx="20" cy="20" r="1.5" fill="var(--color-coral)" />
-                          <circle cx="33" cy="9" r="3" fill="#181715" stroke="currentColor" stroke-width="1.2" class="ai-node" />
-                          <circle cx="33" cy="31" r="3" fill="#181715" stroke="currentColor" stroke-width="1.2" class="ai-node" />
-                        </svg>
-                      )}
-                      {item.glyph === "pulse" && (
-                        <svg viewBox="0 0 40 40" fill="none" class="w-9 h-9 text-stone-muted" aria-hidden="true">
-                          <polygon points="20,4 36,20 20,36 4,20" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" class="glyph-spin" />
-                          <polygon points="20,10 30,20 20,30 10,20" stroke="var(--color-coral)" stroke-width="1.2" />
-                          <circle cx="20" cy="20" r="2.2" fill="#f0ece2" />
-                        </svg>
-                      )}
-                    </div>
-
-                    <h3 class="font-display text-lg sm:text-[1.15rem] leading-snug text-stone mb-3">
-                      {item.title}
-                    </h3>
-                    <p class="text-sm leading-relaxed text-stone-muted">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-                </div>
-              ))}
+          <div class="marquee-shell py-2" aria-hidden="true">
+            <div class="marquee-parallax-layer" data-marquee-parallax="0.24">
+              <div class="marquee-rail is-reverse" style="--marquee-duration: 24s;">
+                {marqueeCopies.map(() => (
+                  <span class="display-marquee inline-flex items-center shrink-0 pr-8 sm:pr-12">
+                    <span>{t.impactSection.marqueeText}</span>
+                    <svg
+                      viewBox="0 0 64 64"
+                      class="w-[0.62em] h-[0.62em] ml-8 sm:ml-12 shrink-0"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M32 3C34.5 21 43 29.5 61 32C43 34.5 34.5 43 32 61C29.5 43 21 34.5 3 32C21 29.5 29.5 21 32 3Z"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linejoin="miter"
+                      />
+                    </svg>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
-        </section>
 
-        <section id="impact" aria-labelledby="impact-title" class="py-18 sm:py-26">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            <div class="lg:col-span-3 scroll-reveal">
-              <div class="lg:sticky lg:top-24">
-                <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">02</p>
-                <h2 id="impact-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
-                  {t.impactSection.label}
-                </h2>
-                <p class="mt-4 font-mono text-[11px] leading-relaxed text-stone-dim">
-                  {t.impactSection.noteLine1}<br />
-                  {t.impactSection.noteLine2}
+          <div class="mx-auto max-w-[1860px] px-6 sm:px-[30px] flex items-center justify-between mt-6 sm:mt-8">
+            <span class="micro-copy font-semibold reveal-x">{t.impactSection.jpLabel}</span>
+            <span class="micro-copy font-semibold reveal-x" style="--delay: 80ms;">
+              {t.impactSection.jpLabel}
+            </span>
+          </div>
+
+          <!-- PINNED RULED ACCORDION RUNWAY -->
+          <div id="impact-pin-runway" class="relative md:pb-[26svh]">
+            <div
+              id="impact-sticky-stage"
+              class="md:sticky md:top-0 md:min-h-[88svh] flex flex-col justify-center py-20 sm:py-24 z-10 will-change-transform"
+            >
+              <div class="mx-auto w-full max-w-[684px] px-6">
+                <p class="micro-copy font-semibold mb-5 reveal-x">
+                  {t.impactSection.note}
                 </p>
 
-                <div aria-hidden="true" class="mt-8 hidden lg:block w-16 h-16 text-rule-strong">
-                  <svg viewBox="0 0 80 80" fill="none" class="w-full h-full scroll-compass">
-                    <circle cx="40" cy="40" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" />
-                    <path d="M40 6L43.5 36.5L74 40L43.5 43.5L40 74L36.5 43.5L6 40L36.5 36.5L40 6Z" stroke="var(--color-coral)" stroke-opacity="0.7" stroke-width="1" />
-                    <circle cx="40" cy="40" r="3" fill="var(--color-coral)" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-9 divide-y divide-rule border-y border-rule">
-              {t.impactSection.items.map((row, i) => (
-                <div
-                  class="impact-row scroll-reveal group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 px-3 -mx-3 hover:bg-surface/70"
-                  style={`--stagger: ${i * 100}ms;`}
-                >
-                  <div class="md:col-span-5 flex items-start gap-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5">
-                    <span class="font-display text-2xl sm:text-3xl leading-none text-rule-strong group-hover:text-coral/80 transition-colors select-none">
-                      {row.num}
-                    </span>
-                    <div>
-                      <h3 class="font-display text-lg sm:text-xl text-stone leading-snug">
-                        {row.context}
-                      </h3>
-                      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-coral mt-1.5">
-                        {row.tag}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="md:col-span-7 flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      class="font-mono text-stone-dim group-hover:text-coral transition-all duration-300 group-hover:translate-x-1 mt-0.5 hidden md:inline"
-                    >
-                      →
-                    </span>
-                    <p class="text-sm sm:text-[15px] leading-relaxed text-stone-muted group-hover:text-stone/95 transition-colors">
-                      {row.result}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 4. STACK & APPROACH -->
-      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <section id="stack" aria-labelledby="stack-title" class="py-12 sm:py-16">
-          <div class="relative overflow-hidden border border-rule bg-surface/85 px-6 sm:px-10 lg:px-12 py-12 sm:py-16">
-            <div
-              aria-hidden="true"
-              data-parallax="-0.22"
-              class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 rounded-full will-change-transform"
-              style="background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 65%);"
-            ></div>
-            <svg
-              aria-hidden="true"
-              data-parallax="-0.28"
-              viewBox="0 0 320 320"
-              fill="none"
-              class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 opacity-[0.18] spin-slower will-change-transform"
-            >
-              <circle cx="160" cy="160" r="140" stroke="#f0ece2" stroke-width="1" stroke-dasharray="4 8" />
-              <circle cx="160" cy="160" r="95" stroke="var(--color-coral)" stroke-width="1" />
-              <rect x="92" y="92" width="136" height="136" transform="rotate(45 160 160)" stroke="#f0ece2" stroke-width="0.9" />
-            </svg>
-
-            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              <div class="lg:col-span-3 scroll-reveal">
-                <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">03</p>
-                <h2 id="stack-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
-                  {t.stackSection.label}
-                </h2>
-              </div>
-
-              <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-10">
-                <div class="md:col-span-6 scroll-reveal" style="--stagger: 60ms;">
-                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim mb-4">
-                    {t.stackSection.coreLabel}
-                  </p>
-                  <ul class="flex flex-wrap gap-2.5">
-                    {t.stackSection.coreStack.map((tech) => (
-                      <li class="font-mono text-xs sm:text-[13px] text-stone bg-charcoal/90 border border-rule-strong px-3.5 py-2 hover:border-coral hover:text-coral transition-colors cursor-default">
-                        {tech}
-                      </li>
+                <div class="reveal-clip" id="impact-accordion">
+                  <div class="ruled-list reveal-clip-inner">
+                    {t.impactSection.rows.map((row, idx) => (
+                      <div class="ruled-row" data-accordion-row>
+                        <button
+                          type="button"
+                          class="ruled-trigger cursor-lens"
+                          aria-expanded="false"
+                          aria-controls={`impact-panel-${idx}`}
+                        >
+                          <span class="display-list leading-[1.1] pr-4">{row.title}</span>
+                          <span class="inline-flex items-center gap-3 shrink-0">
+                            <span class="micro-copy font-semibold hidden sm:inline">
+                              {row.meta}
+                            </span>
+                            <span class="ruled-plus font-sans text-xl leading-none font-light text-ink" aria-hidden="true">
+                              +
+                            </span>
+                          </span>
+                        </button>
+                        <div id={`impact-panel-${idx}`} class="ruled-panel">
+                          <div class="ruled-panel-inner">
+                            <div class="pb-5 pt-1 pr-6 flex flex-col gap-1.5">
+                              <span class="micro-copy font-semibold sm:hidden">{row.meta}</span>
+                              <p class="font-sans text-[13.5px] leading-relaxed text-ink/95 font-normal">
+                                {row.detail}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     ))}
-                  </ul>
-                </div>
-
-                <div class="md:col-span-6 md:border-l md:border-rule md:pl-10 scroll-reveal" style="--stagger: 140ms;">
-                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-dim mb-4">
-                    {t.stackSection.approachLabel}
-                  </p>
-                  <p class="font-display text-xl sm:text-2xl leading-snug text-stone mb-3">
-                    {t.stackSection.approachStart}<span class="font-serif italic font-normal text-coral tracking-normal">{t.stackSection.approachItalic}</span>.
-                  </p>
-                  <p class="text-sm sm:text-base leading-relaxed text-stone-muted">
-                    {t.stackSection.approachBody}
-                  </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-      </div>
 
-      <!-- 5. CONTACT -->
-      <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <section id="contact" aria-labelledby="contact-title" class="py-18 sm:py-28">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-4 scroll-reveal">
-              <p class="font-mono text-xs uppercase tracking-[0.16em] text-coral mb-2">04</p>
-              <h2 id="contact-title" class="font-mono text-xs uppercase tracking-[0.16em] text-stone-muted">
-                {t.contactSection.label}
-              </h2>
+        <!-- OPAQUE CURTAIN #3: CONTACT ↓↓ MARQUEE + FOOTER -->
+        <section id="contact" aria-labelledby="contact-heading" class="curtain-section z-30 bg-canvas pixel-bg">
+          <h2 id="contact-heading" class="sr-only">
+            {t.contactSection.marqueeText}
+          </h2>
 
-              <!-- Circular stylized editorial medallion ringed by spinning typographic seal -->
-              <div data-parallax="-0.16" class="mt-7 relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center group will-change-transform">
-                <!-- Outer spinning typographic ring -->
-                <svg
-                  viewBox="0 0 220 220"
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-0 w-full h-full spin-badge"
-                >
-                  <defs>
-                    <path
-                      id="stampCircle"
-                      d="M 110, 110 m -95, 0 a 95,95 0 1,1 190,0 a 95,95 0 1,1 -190,0"
-                    />
-                  </defs>
-                  <circle
-                    cx="110"
-                    cy="110"
-                    r="82"
-                    fill="none"
-                    stroke="var(--color-coral)"
-                    stroke-opacity="0.35"
-                    stroke-width="1"
-                    stroke-dasharray="3 7"
-                  />
-                  <text
-                    fill="#a6a196"
-                    font-family="Moderat Mono, monospace"
-                    font-size="8.4"
-                    letter-spacing="4.25"
-                  >
-                    <textPath href="#stampCircle">
-                      {t.contactSection.stamp}
-                    </textPath>
-                  </text>
-                </svg>
-
-                <!-- Inner circular monochrome ink stamp medallion -->
-                <div class="relative w-[154px] h-[154px] sm:w-[176px] sm:h-[176px] rounded-full overflow-hidden border border-coral/40 group-hover:border-coral transition-colors duration-500 bg-charcoal">
-                  <div class="relative w-full h-full bg-black mix-blend-lighten">
-                    <img
-                      src="/francesco-pandolfi.jpg"
-                      alt={`${shared.name} — ${shared.role}`}
-                      width="640"
-                      height="640"
-                      loading="lazy"
-                      decoding="async"
-                      class="portrait-stamp w-full h-full object-cover object-[50%_24%] block"
-                    />
-                    <!-- True duotone multiply ink layer in exact active accent color -->
-                    <div
-                      aria-hidden="true"
-                      class="pointer-events-none absolute inset-0 mix-blend-multiply"
-                      style="background-color: var(--color-coral);"
-                    ></div>
-                  </div>
-                  <!-- Soft edge feather into exact #11100f charcoal -->
-                  <div
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-0 rounded-full"
-                    style="background: radial-gradient(circle, transparent 58%, #11100f 100%);"
-                  ></div>
-                </div>
+          <div class="border-y border-ink-alt py-2 marquee-shell" aria-hidden="true">
+            <div class="marquee-parallax-layer" data-marquee-parallax="-0.2">
+              <div class="marquee-rail" style="--marquee-duration: 22s;">
+                {marqueeCopies.map(() => (
+                  <span class="display-marquee inline-flex items-center shrink-0 pr-8 sm:pr-12">
+                    <span>{t.contactSection.marqueeText}</span>
+                    <span class="inline-flex items-center gap-1 ml-6 sm:ml-10">
+                      <svg viewBox="0 0 36 72" class="h-[0.72em] w-auto" fill="none">
+                        <path
+                          d="M18 4V66M18 66L5 52M18 66L31 52"
+                          stroke="currentColor"
+                          stroke-width="3.2"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <svg viewBox="0 0 36 72" class="h-[0.72em] w-auto" fill="none">
+                        <path
+                          d="M18 4V66M18 66L5 52M18 66L31 52"
+                          stroke="currentColor"
+                          stroke-width="3.2"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                ))}
               </div>
             </div>
+          </div>
 
-            <div class="lg:col-span-8 scroll-reveal" style="--stagger: 80ms;">
-              <p class="font-display text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.06] tracking-[-0.025em] text-stone max-w-2xl">
-                {t.contactSection.headlineStart}<span class="font-serif italic font-normal text-coral tracking-normal">{t.contactSection.headlineItalic}</span>{t.contactSection.headlineEnd}
+          <footer class="min-h-[84svh] flex flex-col items-center justify-between py-14 sm:py-20 px-6 text-center">
+            <div class="flex flex-col items-center gap-3 reveal-x">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 text-ink" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 4.5L19.5 19.5M19.5 4.5L4.5 19.5"
+                  stroke="currentColor"
+                  stroke-width="3.6"
+                  stroke-linecap="square"
+                />
+              </svg>
+              <p class="micro-copy font-semibold tracking-[0.03em]">
+                {t.contactSection.kicker}
               </p>
-              <p class="mt-4 text-base sm:text-lg text-stone-muted">
+            </div>
+
+            <div data-parallax="-0.08" class="my-auto py-12 flex flex-col items-center will-change-transform">
+              <a
+                href={`mailto:${shared.email}`}
+                class="display-email reveal-blur cursor-lens block hover:opacity-90 transition-opacity"
+              >
+                {shared.emailLines.map((line) => (
+                  <span class="block">{line}</span>
+                ))}
+              </a>
+
+              <p class="micro-copy font-medium max-w-[44ch] mt-7 reveal-x">
                 {t.contactSection.subline}
               </p>
 
-              <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 font-mono">
-                <a
-                  href={`mailto:${shared.email}`}
-                  class="cta-primary magnetic-btn group inline-flex items-center gap-3 bg-stone text-charcoal px-6 py-3.5 text-sm font-medium"
-                >
-                  <span>{shared.email}</span>
-                  <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                </a>
-
-                <button
-                  id="copy-email-btn"
-                  type="button"
-                  data-email={shared.email}
-                  data-copied={t.contactSection.copiedLabel}
-                  class="border border-rule hover:border-coral text-stone-muted hover:text-stone px-4 py-3.5 text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer"
-                >
-                  {t.contactSection.copyLabel}
-                </button>
-
-                <div class="flex items-center gap-4 text-xs uppercase tracking-[0.12em] text-stone-muted sm:ml-2">
-                  <a
-                    href={shared.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-editorial hover:text-stone transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                  <span aria-hidden="true" class="text-rule-strong">·</span>
-                  <a
-                    href={shared.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-editorial hover:text-stone transition-colors"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
+              <button
+                id="copy-email-btn"
+                type="button"
+                data-email={shared.email}
+                data-copy={t.contactSection.copyLabel}
+                data-copied={t.contactSection.copiedLabel}
+                class="paix-social-link cursor-lens mt-5 cursor-pointer"
+              >
+                {t.contactSection.copyLabel}
+              </button>
             </div>
-          </div>
-        </section>
 
-        <footer class="border-t border-rule py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-stone-dim">
-          <p>{t.footerLegal}</p>
-          <p>pandolfi.xyz</p>
-        </footer>
+            <div class="flex flex-col items-center gap-1.5 reveal-x">
+              <p class="micro-copy font-semibold">
+                {t.contactSection.colophon}
+              </p>
+              <a
+                href={shared.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="paix-social-link cursor-lens mt-1.5 inline-flex items-center gap-1.5"
+              >
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                <span>LINKEDIN →</span>
+              </a>
+              <a
+                href={shared.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="paix-social-link cursor-lens inline-flex items-center gap-1.5"
+              >
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                </svg>
+                <span>GITHUB →</span>
+              </a>
+            </div>
+          </footer>
+        </section>
       </div>
     </main>
 
+    <!-- Fixed Bottom-Right Back-to-Top Arrow -->
+    <button
+      id="back-to-top"
+      type="button"
+      class="back-to-top cursor-lens"
+      aria-label={t.nav.backToTop}
+    >
+      <svg viewBox="0 0 48 54" class="w-11 h-12" fill="none" aria-hidden="true">
+        <line x1="8" y1="6" x2="40" y2="6" stroke="currentColor" stroke-width="1.8" />
+        <path
+          d="M24 50V14M24 14L11 27M24 14L37 27"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="square"
+        />
+      </svg>
+    </button>
+
     <script>
-      const root = document.documentElement;
-      const progress = document.getElementById("scroll-progress");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      // 0. Accent color switcher (Coral -> Lime -> Cyan -> Amber, persisted in localStorage)
-      const ACCENTS = [
-        { id: "coral", label: "CORAL", rgb: "229, 100, 94" },
-        { id: "lime", label: "LIME", rgb: "198, 244, 50" },
-        { id: "cyan", label: "CYAN", rgb: "56, 189, 248" },
-        { id: "amber", label: "AMBER", rgb: "245, 166, 35" },
-      ];
-      const accentToggle = document.getElementById("accent-toggle");
-      const accentName = document.getElementById("accent-name");
-      let accentIndex = Math.max(
-        0,
-        ACCENTS.findIndex((a) => a.id === root.getAttribute("data-accent"))
-      );
-      let accentRgb = ACCENTS[accentIndex].rgb;
-      if (accentName) accentName.textContent = ACCENTS[accentIndex].label;
+      // ---------------------------------------------------------
+      // 1. Custom Cursor
+      // ---------------------------------------------------------
+      const cursorEl = document.getElementById("paix-cursor");
+      if (cursorEl && isFinePointer && !prefersReduced) {
+        let targetX = -100;
+        let targetY = -100;
+        let curX = -100;
+        let curY = -100;
+        let visible = false;
 
-      accentToggle?.addEventListener("click", () => {
-        accentIndex = (accentIndex + 1) % ACCENTS.length;
-        const next = ACCENTS[accentIndex];
-        accentRgb = next.rgb;
-        if (next.id === "coral") {
-          root.removeAttribute("data-accent");
-        } else {
-          root.setAttribute("data-accent", next.id);
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!visible) {
+              curX = targetX;
+              curY = targetY;
+              visible = true;
+              cursorEl.classList.add("is-active");
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("pointerleave", () => {
+          visible = false;
+          cursorEl.classList.remove("is-active");
+        });
+
+        const interactiveSelector = "a, button, .cursor-lens";
+        document.addEventListener(
+          "pointerover",
+          (e) => {
+            const target = e.target as HTMLElement | null;
+            if (!target) return;
+            const inOverlay = target.closest("#overlay-menu");
+            if (target.closest(interactiveSelector)) {
+              cursorEl.classList.toggle("is-menu-hover", Boolean(inOverlay));
+              cursorEl.classList.toggle("is-hovering", !inOverlay);
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener(
+          "pointerout",
+          (e) => {
+            const target = e.target as HTMLElement | null;
+            if (!target) return;
+            if (target.closest(interactiveSelector)) {
+              cursorEl.classList.remove("is-hovering", "is-menu-hover");
+            }
+          },
+          { passive: true }
+        );
+
+        const renderCursor = () => {
+          curX += (targetX - curX) * 0.22;
+          curY += (targetY - curY) * 0.22;
+          cursorEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(renderCursor);
+        };
+        requestAnimationFrame(renderCursor);
+      }
+
+      // ---------------------------------------------------------
+      // 2. Full-Screen Overlay Menu
+      // ---------------------------------------------------------
+      const menuToggle = document.getElementById("menu-toggle");
+      const overlayMenu = document.getElementById("overlay-menu");
+      const siteHeader = document.getElementById("site-header");
+      let menuOpen = false;
+
+      const setMenuState = (open: boolean) => {
+        menuOpen = open;
+        overlayMenu?.classList.toggle("is-open", open);
+        overlayMenu?.setAttribute("aria-hidden", String(!open));
+        menuToggle?.setAttribute("aria-expanded", String(open));
+        if (menuToggle) {
+          const openLabel = menuToggle.getAttribute("data-open-label") || "Open menu";
+          const closeLabel = menuToggle.getAttribute("data-close-label") || "Close menu";
+          menuToggle.setAttribute("aria-label", open ? closeLabel : openLabel);
         }
-        if (accentName) accentName.textContent = next.label;
-        try {
-          localStorage.setItem("fp-accent", next.id);
-        } catch {}
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) siteHeader?.classList.remove("is-hidden");
+      };
+
+      menuToggle?.addEventListener("click", () => setMenuState(!menuOpen));
+
+      overlayMenu?.querySelectorAll("[data-menu-link]").forEach((link) => {
+        link.addEventListener("click", () => setMenuState(false));
       });
 
-      // 1. Scroll progress bar + scroll-linked rotating compass + silky inertial GPU parallax
-      const parallaxItems = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]")).map(
-        (el) => ({ el, speed: Number(el.dataset.parallax || 0), cur: 0, target: 0 })
-      );
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuOpen) setMenuState(false);
+      });
+
+      // ---------------------------------------------------------
+      // 3. Multi-Layer Curtain Overlays + Inertial Scroll Parallax
+      // ---------------------------------------------------------
+      const progressBar = document.getElementById("scroll-progress");
+      const portraitWrap = document.getElementById("hero-portrait-wrap");
+      const starburst = document.getElementById("scroll-starburst");
+      const impactStickyStage = document.getElementById("impact-sticky-stage");
+      const contactCurtain = document.getElementById("contact");
+      const backToTop = document.getElementById("back-to-top");
+
+      const parallaxItems = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-parallax]")
+      ).map((el) => ({
+        el,
+        speed: Number(el.dataset.parallax || 0),
+        cur: 0,
+        target: 0,
+      }));
+
+      const marqueeParallaxItems = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-marquee-parallax]")
+      ).map((el) => ({
+        el,
+        speed: Number(el.dataset.marqueeParallax || 0),
+        cur: 0,
+        target: 0,
+      }));
+
+      let lastScrollY = window.scrollY;
       let parallaxRaf = 0;
 
-      const computeParallaxTargets = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        if (progress) progress.style.transform = `scaleX(${ratio})`;
-        root.style.setProperty("--scroll-deg", `${(ratio * 320).toFixed(1)}deg`);
+      const stepInertialParallax = () => {
+        parallaxRaf = 0;
+        let moving = false;
 
-        if (prefersReducedMotion || window.innerWidth < 768) {
+        for (let i = 0; i < parallaxItems.length; i++) {
+          const item = parallaxItems[i];
+          const diff = item.target - item.cur;
+          if (Math.abs(diff) > 0.12) {
+            item.cur += diff * 0.11;
+            moving = true;
+          } else {
+            item.cur = item.target;
+          }
+          item.el.style.transform = `translate3d(0, ${item.cur.toFixed(2)}px, 0)`;
+        }
+
+        for (let i = 0; i < marqueeParallaxItems.length; i++) {
+          const item = marqueeParallaxItems[i];
+          const diff = item.target - item.cur;
+          if (Math.abs(diff) > 0.15) {
+            item.cur += diff * 0.1;
+            moving = true;
+          } else {
+            item.cur = item.target;
+          }
+          item.el.style.transform = `translate3d(${item.cur.toFixed(2)}px, 0, 0)`;
+        }
+
+        if (moving) parallaxRaf = requestAnimationFrame(stepInertialParallax);
+      };
+
+      const updateOnScroll = () => {
+        const y = window.scrollY;
+        const vh = window.innerHeight || 900;
+        const vw = window.innerWidth || 1440;
+        const maxScroll = document.documentElement.scrollHeight - vh;
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+
+        if (siteHeader && !menuOpen) {
+          const delta = y - lastScrollY;
+          if (y > 140 && delta > 6) {
+            siteHeader.classList.add("is-hidden");
+          } else if (delta < -4 || y <= 80) {
+            siteHeader.classList.remove("is-hidden");
+          }
+        }
+        lastScrollY = y;
+
+        if (backToTop) {
+          backToTop.classList.toggle("is-visible", y > vh * 0.55);
+        }
+
+        if (prefersReduced) return;
+
+        if (portraitWrap) {
+          const rect = portraitWrap.getBoundingClientRect();
+          const startY = vh * 0.28;
+          const endY = -rect.height * 0.55;
+          const progress = Math.min(1, Math.max(0, (startY - rect.top) / (startY - endY)));
+          const rightEdge = Math.max(0, 100 - progress * 100);
+          portraitWrap.style.clipPath = `polygon(0% 0%, ${rightEdge.toFixed(1)}% 0%, ${rightEdge.toFixed(1)}% 100%, 0% 100%)`;
+        }
+
+        if (starburst) {
+          const deg = (y * 0.095) % 360;
+          starburst.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+        }
+
+        if (impactStickyStage && contactCurtain && vw >= 768) {
+          const contactTop = contactCurtain.getBoundingClientRect().top;
+          const overlap = Math.min(1, Math.max(0, (vh - contactTop) / (vh * 0.85)));
+          const scale = 1 - overlap * 0.045;
+          const shiftY = -overlap * 28;
+          const opacity = 1 - overlap * 0.65;
+          impactStickyStage.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+          impactStickyStage.style.opacity = opacity.toFixed(3);
+        } else if (impactStickyStage) {
+          impactStickyStage.style.transform = "";
+          impactStickyStage.style.opacity = "";
+        }
+
+        if (vw < 768) {
           parallaxItems.forEach((item) => {
+            item.cur = 0;
+            item.target = 0;
+            item.el.style.transform = "";
+          });
+          marqueeParallaxItems.forEach((item) => {
             item.cur = 0;
             item.target = 0;
             item.el.style.transform = "";
@@ -760,51 +1236,38 @@ const jsonLd = {
           return;
         }
 
-        const vh = window.innerHeight;
         for (let i = 0; i < parallaxItems.length; i++) {
           const item = parallaxItems[i];
           const rect = item.el.getBoundingClientRect();
           const centerOffset = rect.top + rect.height / 2 - vh / 2;
-          item.target = Math.max(-96, Math.min(96, centerOffset * item.speed));
+          item.target = Math.max(-110, Math.min(110, centerOffset * item.speed));
         }
 
-        if (!parallaxRaf) parallaxRaf = requestAnimationFrame(stepParallax);
-      };
-
-      const stepParallax = () => {
-        parallaxRaf = 0;
-        let moving = false;
-        for (let i = 0; i < parallaxItems.length; i++) {
-          const item = parallaxItems[i];
-          const diff = item.target - item.cur;
-          if (Math.abs(diff) > 0.12) {
-            item.cur += diff * 0.12;
-            moving = true;
-          } else {
-            item.cur = item.target;
-          }
-          item.el.style.transform = `translate3d(0, ${item.cur.toFixed(2)}px, 0)`;
+        for (let i = 0; i < marqueeParallaxItems.length; i++) {
+          const item = marqueeParallaxItems[i];
+          const rect = item.el.getBoundingClientRect();
+          const centerOffset = rect.top + rect.height / 2 - vh / 2;
+          item.target = Math.max(-180, Math.min(180, centerOffset * item.speed));
         }
-        if (moving) parallaxRaf = requestAnimationFrame(stepParallax);
+
+        if (!parallaxRaf) parallaxRaf = requestAnimationFrame(stepInertialParallax);
       };
 
-      window.addEventListener("scroll", computeParallaxTargets, { passive: true });
-      window.addEventListener("resize", computeParallaxTargets, { passive: true });
-      computeParallaxTargets();
+      window.addEventListener("scroll", updateOnScroll, { passive: true });
+      window.addEventListener("resize", updateOnScroll, { passive: true });
+      updateOnScroll();
 
-      // 2. Subtle ambient spotlight
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          root.style.setProperty("--mx", `${e.clientX}px`);
-          root.style.setProperty("--my", `${e.clientY}px`);
-        },
-        { passive: true }
+      backToTop?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      });
+
+      // ---------------------------------------------------------
+      // 4. IntersectionObserver Scroll Reveals
+      // ---------------------------------------------------------
+      const revealEls = document.querySelectorAll(
+        ".reveal-up, .reveal-blur, .reveal-x, .reveal-clip"
       );
-
-      // 3. Scroll-triggered reveals
-      const revealEls = document.querySelectorAll(".scroll-reveal");
-      if ("IntersectionObserver" in window) {
+      if ("IntersectionObserver" in window && !prefersReduced) {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -814,301 +1277,51 @@ const jsonLd = {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+          { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
         );
         revealEls.forEach((el) => io.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // 4. One-click email copy
+      // ---------------------------------------------------------
+      // 5. Interactive Ruled Accordion
+      // ---------------------------------------------------------
+      const accordionRows = document.querySelectorAll("[data-accordion-row]");
+      accordionRows.forEach((row) => {
+        const trigger = row.querySelector("button");
+        trigger?.addEventListener("click", () => {
+          const isOpen = row.classList.contains("is-expanded");
+          accordionRows.forEach((other) => {
+            if (other !== row) {
+              other.classList.remove("is-expanded");
+              other.querySelector("button")?.setAttribute("aria-expanded", "false");
+            }
+          });
+          row.classList.toggle("is-expanded", !isOpen);
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. One-Click Email Copy
+      // ---------------------------------------------------------
       const copyBtn = document.getElementById("copy-email-btn");
       copyBtn?.addEventListener("click", async () => {
         const email = copyBtn.getAttribute("data-email");
-        const copiedText = copyBtn.getAttribute("data-copied") || "Copied ✓";
+        const copyText = copyBtn.getAttribute("data-copy") || "[ COPY EMAIL ]";
+        const copiedText = copyBtn.getAttribute("data-copied") || "[ COPIED ✓ ]";
         if (!email) return;
         try {
           await navigator.clipboard.writeText(email);
-          const original = copyBtn.textContent;
           copyBtn.textContent = copiedText;
-          copyBtn.classList.add("border-coral", "text-coral");
           setTimeout(() => {
-            copyBtn.textContent = original;
-            copyBtn.classList.remove("border-coral", "text-coral");
+            copyBtn.textContent = copyText;
           }, 2000);
         } catch {
           window.location.href = `mailto:${email}`;
         }
       });
-
-      // 5. Magnetic pull on primary CTA buttons
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!prefersReduced) {
-        document.querySelectorAll(".magnetic-btn").forEach((el) => {
-          const btn = el as HTMLElement;
-          btn.addEventListener("pointermove", (e) => {
-            const rect = btn.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
-            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-          });
-          btn.addEventListener("pointerleave", () => {
-            btn.style.transform = "translate3d(0, 0, 0)";
-          });
-        });
-      }
-
-      // 6. Interactive Kinetic Gyroscope (spring physics, flick-to-spin, magnetic tether & charge/release pulse)
-      const gyroStage = document.getElementById("gyro-stage");
-      const gyroRig = document.getElementById("gyro-rig");
-      const gyroFx = document.getElementById("gyro-fx") as HTMLCanvasElement | null;
-      const gOuter = document.getElementById("gyro-outer");
-      const gOrbit1 = document.getElementById("gyro-orbit-1");
-      const gOrbit2 = document.getElementById("gyro-orbit-2");
-      const gDiamond = document.getElementById("gyro-diamond");
-      const gSquare = document.getElementById("gyro-square");
-      const gCore = document.getElementById("gyro-core");
-      const gCoreRing = document.getElementById("gyro-core-ring");
-      const gAura = document.getElementById("gyro-aura");
-
-      if (gyroStage && gyroRig && gyroFx && !prefersReduced) {
-        const ctx = gyroFx.getContext("2d");
-        let w = 440;
-        let h = 440;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        const resizeFx = () => {
-          const rect = gyroStage.getBoundingClientRect();
-          w = rect.width || 440;
-          h = rect.height || 440;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          gyroFx.width = Math.round(w * dpr);
-          gyroFx.height = Math.round(h * dpr);
-          ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-        resizeFx();
-        window.addEventListener("resize", resizeFx, { passive: true });
-
-        let hovered = false;
-        let pressing = false;
-        let charge = 0;
-        let nx = 0;
-        let ny = 0;
-        let mx = w / 2;
-        let my = h / 2;
-        let lastMx = w / 2;
-        let lastMy = h / 2;
-
-        let sNx = 0, vNx = 0;
-        let sNy = 0, vNy = 0;
-        let sScale = 1, vScale = 0;
-        let coreX = 0, vCoreX = 0;
-        let coreY = 0, vCoreY = 0;
-
-        let aOuter = 0;
-        let aOrbit1 = 0;
-        let aOrbit2 = 0;
-        let aDiamond = 0;
-        let aSquare = 0;
-        let spinVel = 0;
-        let hoverEnergy = 0;
-
-        type Wave = { r: number; maxR: number; alpha: number; width: number };
-        const waves: Wave[] = [];
-        const trail: { x: number; y: number; alpha: number }[] = [];
-
-        const triggerBurst = (power = 1) => {
-          spinVel += 7.5 * power;
-          vScale += 0.045 * power;
-          waves.push({ r: 14, maxR: w * 0.48, alpha: 0.78, width: 1.5 });
-          waves.push({ r: 6, maxR: w * 0.34, alpha: 0.45, width: 1 });
-        };
-
-        gyroStage.addEventListener("pointermove", (e) => {
-          const rect = gyroStage.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const dx = x - lastMx;
-          const dy = y - lastMy;
-
-          const rx = x - w / 2;
-          const ry = y - h / 2;
-          const cross = (rx * dy - ry * dx) / (w * 2.4);
-          spinVel += Math.max(-1.6, Math.min(1.6, cross * 0.45));
-
-          trail.push({ x, y, alpha: 0.65 });
-          if (trail.length > 16) trail.shift();
-
-          lastMx = mx = x;
-          lastMy = my = y;
-          hovered = true;
-          nx = (x / w - 0.5) * 2;
-          ny = (y / h - 0.5) * 2;
-        });
-
-        gyroStage.addEventListener("pointerleave", () => {
-          hovered = false;
-          pressing = false;
-          nx = 0;
-          ny = 0;
-        });
-
-        gyroStage.addEventListener("pointerdown", (e) => {
-          const rect = gyroStage.getBoundingClientRect();
-          mx = e.clientX - rect.left;
-          my = e.clientY - rect.top;
-          pressing = true;
-        });
-
-        window.addEventListener("pointerup", () => {
-          if (pressing) {
-            const power = 0.85 + charge * 1.25;
-            triggerBurst(power);
-            pressing = false;
-            charge = 0;
-          }
-        });
-
-        let inView = true;
-        if ("IntersectionObserver" in window) {
-          const visIo = new IntersectionObserver(
-            ([entry]) => {
-              inView = entry.isIntersecting;
-            },
-            { threshold: 0.05 }
-          );
-          visIo.observe(gyroStage);
-        }
-
-        const tick = () => {
-          if (inView) {
-            hoverEnergy += ((hovered ? 1 : 0) - hoverEnergy) * 0.09;
-            if (pressing) {
-              charge = Math.min(1, charge + 0.035);
-            } else {
-              charge *= 0.88;
-            }
-
-            const k = 0.11;
-            const damp = 0.8;
-            vNx = (vNx + (nx - sNx) * k) * damp;
-            sNx += vNx;
-            vNy = (vNy + (ny - sNy) * k) * damp;
-            sNy += vNy;
-
-            const targetScale = 1 + hoverEnergy * 0.045 - charge * 0.095;
-            vScale = (vScale + (targetScale - sScale) * 0.16) * 0.74;
-            sScale += vScale;
-
-            const targetCoreX = hovered ? nx * 30 : 0;
-            const targetCoreY = hovered ? ny * 30 : 0;
-            vCoreX = (vCoreX + (targetCoreX - coreX) * 0.14) * 0.76;
-            coreX += vCoreX;
-            vCoreY = (vCoreY + (targetCoreY - coreY) * 0.14) * 0.76;
-            coreY += vCoreY;
-
-            spinVel *= 0.962;
-            const chargeSpin = charge * 3.8;
-            const dir = spinVel >= 0 ? 1 : -1;
-            const mag = Math.abs(spinVel);
-            const boost = 1 + hoverEnergy * 1.4 + mag + chargeSpin;
-
-            aOuter += 0.12 + mag * 0.22 * dir + chargeSpin * 0.25;
-            aOrbit1 += 0.24 * boost * (mag > 0.35 ? dir : 1);
-            aOrbit2 -= 0.36 * boost * (mag > 0.35 ? dir : 1);
-            aDiamond += 0.2 * boost;
-            aSquare -= 0.34 * boost;
-
-            const tiltX = (-sNy * 20).toFixed(2);
-            const tiltY = (sNx * 20).toFixed(2);
-            gyroRig.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${sScale.toFixed(4)})`;
-
-            const compress = 1 - charge * 0.14;
-            const sh1X = sNx * 10;
-            const sh1Y = sNy * 10;
-            const sh2X = sNx * 19;
-            const sh2Y = sNy * 19;
-
-            gOuter?.setAttribute("transform", `rotate(${aOuter.toFixed(2)} 260 260)`);
-            gOrbit1?.setAttribute(
-              "transform",
-              `translate(${(sh1X * 0.6).toFixed(1)} ${(sh1Y * 0.6).toFixed(1)}) rotate(${aOrbit1.toFixed(2)} 260 260)`
-            );
-            gOrbit2?.setAttribute(
-              "transform",
-              `translate(${sh1X.toFixed(1)} ${sh1Y.toFixed(1)}) rotate(${aOrbit2.toFixed(2)} 260 260)`
-            );
-            gDiamond?.setAttribute(
-              "transform",
-              `translate(260 260) scale(${compress.toFixed(3)}) translate(${(-260 + sh2X * 0.7).toFixed(1)} ${(-260 + sh2Y * 0.7).toFixed(1)}) rotate(${aDiamond.toFixed(2)} 260 260)`
-            );
-            gSquare?.setAttribute(
-              "transform",
-              `translate(260 260) scale(${(1 - charge * 0.22).toFixed(3)}) translate(${(-260 + sh2X).toFixed(1)} ${(-260 + sh2Y).toFixed(1)}) rotate(${aSquare.toFixed(2)} 260 260)`
-            );
-            gCore?.setAttribute("transform", `translate(${coreX.toFixed(1)} ${coreY.toFixed(1)})`);
-            gCoreRing?.setAttribute("r", (15 + hoverEnergy * 4 + charge * 10 + Math.min(8, mag * 1.4)).toFixed(1));
-            gAura?.setAttribute("r", (215 + hoverEnergy * 25 + charge * 45 + Math.min(35, mag * 6)).toFixed(1));
-
-            if (ctx) {
-              ctx.clearRect(0, 0, w, h);
-              const corePxX = w / 2 + (coreX / 520) * w;
-              const corePxY = h / 2 + (coreY / 520) * h;
-
-              if (hoverEnergy > 0.02) {
-                const midX = (corePxX + mx) / 2 - sNy * 24;
-                const midY = (corePxY + my) / 2 + sNx * 24;
-                ctx.save();
-                ctx.strokeStyle = `rgba(${accentRgb}, ${(hoverEnergy * (0.45 + charge * 0.45)).toFixed(3)})`;
-                ctx.lineWidth = 1.1 + charge * 1.2;
-                ctx.setLineDash([3, 5]);
-                ctx.beginPath();
-                ctx.moveTo(corePxX, corePxY);
-                ctx.quadraticCurveTo(midX, midY, mx, my);
-                ctx.stroke();
-
-                ctx.setLineDash([]);
-                ctx.beginPath();
-                ctx.arc(mx, my, 8 + charge * 9, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-              }
-
-              if (trail.length > 2) {
-                for (let i = 1; i < trail.length; i++) {
-                  const p0 = trail[i - 1];
-                  const p1 = trail[i];
-                  p0.alpha *= 0.9;
-                  ctx.strokeStyle = `rgba(${accentRgb}, ${(p0.alpha * 0.35).toFixed(3)})`;
-                  ctx.lineWidth = (i / trail.length) * 2.2;
-                  ctx.beginPath();
-                  ctx.moveTo(p0.x, p0.y);
-                  ctx.lineTo(p1.x, p1.y);
-                  ctx.stroke();
-                }
-                while (trail.length > 0 && trail[0].alpha < 0.03) trail.shift();
-              }
-
-              for (let i = waves.length - 1; i >= 0; i--) {
-                const wv = waves[i];
-                wv.r += (wv.maxR - wv.r) * 0.14;
-                wv.alpha *= 0.91;
-                if (wv.alpha < 0.02) {
-                  waves.splice(i, 1);
-                  continue;
-                }
-                ctx.strokeStyle = `rgba(${accentRgb}, ${wv.alpha.toFixed(3)})`;
-                ctx.lineWidth = wv.width;
-                ctx.beginPath();
-                ctx.arc(corePxX, corePxY, wv.r, 0, Math.PI * 2);
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(tick);
-        };
-        tick();
-      }
     </script>
   </body>
 </html>

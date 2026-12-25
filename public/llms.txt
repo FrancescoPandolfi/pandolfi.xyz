@@ -1,22 +1,22 @@
-# Francesco Pandolfi — Senior Software Engineer
+# Francesco Pandolfi — AI Engineer
 
-> Architettura Enterprise & Sistemi AI. Consulente freelance specializzato in piattaforme B2B complesse, data-intensive e automazione di processi in produzione.
+> AI Systems in Produzione & Integrazione Enterprise. Consulente freelance AI Engineer con 6+ anni da Senior Software Engineer su oltre 40 gestionali ed ERP data-intensive.
 
-## Cosa faccio
-- **Architettura Frontend & Gestionali B2B**: Progettazione e consolidamento di applicazioni mission-critical, ordine in codebase complesse, performance reali e reti di test automatici.
-- **Sistemi AI & Automazione Processi**: Integrazione di pipeline AI deterministiche in produzione (estrazione dati da documenti, RAG, flussi multi-agente) pensate per risparmiare ore operative reali.
-- **Qualità, Performance & Delivery**: Riduzione del debito tecnico, osservabilità in produzione e velocizzazione delle pipeline di rilascio.
+## Cosa porto in produzione
+- **Document Intelligence & Estrazione Strutturata**: Pipeline con validazione schemi, retry e controlli di qualità che trasformano PDF, contratti e ordini complessi in dati strutturati pronti per ERP e database.
+- **Sistemi RAG, Agenti & Eval Suite**: Architetture RAG enterprise su basi documentali interne e workflow multi-agente protetti da guardrail, citazioni, test di regressione (evals) e osservabilità su latenza e costi.
+- **Human-in-the-Loop & Integrazione in Gestionali**: Integrazione di workflow AI dentro piattaforme B2B esistenti con interfacce operative veloci per verifica e approvazione umana, consolidamento architetturale e test E2E.
 
-## Impatto concreto
-- **Eventi sportivi internazionali (Enterprise B2B)**: Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.
-- **AI & Document Intelligence**: Sviluppo di interfacce e flussi per piattaforme di trasformazione di documenti complessi in dati strutturati.
-- **Oltre 40 gestionali ed ERP**: 6+ anni di lavoro su sistemi aziendali data-intensive, dalla progettazione architetturale al rilascio in produzione.
+## Impatto concreto (progetti B2B sotto NDA)
+- **AI & Document Intelligence**: Pipeline di estrazione strutturata e interfacce operative Human-in-the-Loop per trasformare documenti aziendali complessi in dati validati.
+- **Oltre 40 gestionali ed ERP (6+ anni)**: Sviluppo end-to-end su sistemi B2B data-intensive, base architetturale per integrare l'AI dentro software enterprise reali.
+- **Eventi sportivi internazionali**: Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.
 
-## Stack Core
-Angular, TypeScript, Node.js, Python (FastAPI, pipeline AI/RAG), PostgreSQL, Docker, Playwright & CI/CD.
+## Stack Core AI & Engineering
+Python, FastAPI, LLM / RAG Pipelines, Structured Outputs & Evals, TypeScript, Angular, Node.js, PostgreSQL, Docker, Playwright & CI/CD.
 
 ## Contatti & Dati Legali
-- Sito web: https://www.pandolfi.xyz/
+- Sito web: https://www.pandolfi.xyz/ (EN: https://www.pandolfi.xyz/en/)
 - Email: francesco.pan@gmail.com
 - LinkedIn: https://www.linkedin.com/in/francesco-pandolfi-dev/
 - GitHub: https://github.com/FrancescoPandolfi
