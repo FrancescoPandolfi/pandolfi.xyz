@@ -1,19 +1,19 @@
-# Francesco Pandolfi — AI Engineer
+# Francesco Pandolfi — Software Engineer & AI, freelance
 
-> AI Systems in Produzione & Integrazione Enterprise. Consulente freelance AI Engineer con 6+ anni da Senior Software Engineer su oltre 40 gestionali ed ERP data-intensive.
+> Software B2B, con l'AI dentro. Aiuto aziende e software house a portare l'AI nei gestionali che usano già. Sviluppo software B2B da 7 anni. Disponibile per progetti e consulenze.
 
-## Cosa porto in produzione
-- **Document Intelligence & Estrazione Strutturata**: Pipeline con validazione schemi, retry e controlli di qualità che trasformano PDF, contratti e ordini complessi in dati strutturati pronti per ERP e database.
-- **Sistemi RAG, Agenti & Eval Suite**: Architetture RAG enterprise su basi documentali interne e workflow multi-agente protetti da guardrail, citazioni, test di regressione (evals) e osservabilità su latenza e costi.
-- **Human-in-the-Loop & Integrazione in Gestionali**: Integrazione di workflow AI dentro piattaforme B2B esistenti con interfacce operative veloci per verifica e approvazione umana, consolidamento architetturale e test E2E.
+## Servizi
+- **Dati dai documenti**: L'AI legge gli ordini e prepara i dati per il gestionale. Una persona controlla e conferma.
+- **AI collegata al gestionale**: Integrazione dell'AI con i dati e i programmi già in uso, senza copia e incolla.
+- **Meno passaggi inutili**: Analisi e semplificazione dei gestionali esistenti.
 
-## Impatto concreto (progetti B2B sotto NDA)
-- **AI & Document Intelligence**: Pipeline di estrazione strutturata e interfacce operative Human-in-the-Loop per trasformare documenti aziendali complessi in dati validati.
-- **Oltre 40 gestionali ed ERP (6+ anni)**: Sviluppo end-to-end su sistemi B2B data-intensive, base architetturale per integrare l'AI dentro software enterprise reali.
-- **Eventi sportivi internazionali**: Architettura frontend, librerie UI condivise e suite di test automatici per piattaforme gestionali ad alta criticità.
+## Esperienza (in team)
+- **Oltre 40 gestionali e piattaforme B2B**: Contributo in team, in 7 anni.
+- **Eventi sportivi internazionali**: Interfaccia, componenti condivisi e backend per i sistemi che organizzano gli eventi.
+- **Garanzie, ordini e riparazioni**: Piattaforma gestionale con negozio online per i rivenditori: buona parte dell'interfaccia Angular, test end-to-end e parti del backend Java.
 
-## Stack Core AI & Engineering
-Python, FastAPI, LLM / RAG Pipelines, Structured Outputs & Evals, TypeScript, Angular, Node.js, PostgreSQL, Docker, Playwright & CI/CD.
+## Tecnologie
+TypeScript, Angular, Node.js, Python, FastAPI, PostgreSQL, Docker, Playwright & CI/CD.
 
 ## Contatti & Dati Legali
 - Sito web: https://www.pandolfi.xyz/ (EN: https://www.pandolfi.xyz/en/)
