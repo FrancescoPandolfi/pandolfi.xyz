@@ -78,9 +78,12 @@ export interface SiteContent {
       solution: string;
     }[];
     worksLabel: string;
+    workLinkLabel: string;
     works: {
       title: string;
+      meta: string;
       detail: string;
+      url?: string;
     }[];
   };
   contactSection: {
@@ -212,17 +215,27 @@ export const content: Record<Lang, SiteContent> = {
             "Trovo i passaggi inutili e li tolgo.",
         },
       ],
-      worksLabel: "LAVORI · IN TEAM, FRONTEND E BACKEND",
+      worksLabel: "LAVORI",
+      workLinkLabel: "VEDI SU GITHUB →",
       works: [
         {
           title: "Eventi sportivi internazionali",
+          meta: "In team",
           detail:
             "Interfaccia, componenti condivisi e backend per i sistemi che organizzano gli eventi.",
         },
         {
           title: "Garanzie, ordini e riparazioni",
+          meta: "In team",
           detail:
             "Una piattaforma con negozio online per i rivenditori. Curo buona parte dell'interfaccia Angular, i test end-to-end e parti del backend Java.",
+        },
+        {
+          title: "Rebasilisk",
+          meta: "Progetto mio · Open source",
+          detail:
+            "Un programma veloce per lavorare con Git dal browser. Un file Python, uno HTML e nessuna dipendenza.",
+          url: `${shared.github}/rebasilisk`,
         },
       ],
     },
@@ -371,17 +384,27 @@ export const content: Record<Lang, SiteContent> = {
           solution: "I find the pointless steps and remove them.",
         },
       ],
-      worksLabel: "WORK · IN A TEAM, FRONTEND AND BACKEND",
+      worksLabel: "WORK",
+      workLinkLabel: "SEE IT ON GITHUB →",
       works: [
         {
           title: "International sports events",
+          meta: "In a team",
           detail:
             "Interface, shared components and backend for the systems that run the events.",
         },
         {
           title: "Warranties, orders and repairs",
+          meta: "In a team",
           detail:
             "A platform with an online shop for resellers. I build much of the Angular interface, the end-to-end tests and parts of the Java backend.",
+        },
+        {
+          title: "Rebasilisk",
+          meta: "My own project · Open source",
+          detail:
+            "A fast Git client that runs in your browser. One Python file, one HTML file, no dependencies.",
+          url: `${shared.github}/rebasilisk`,
         },
       ],
     },

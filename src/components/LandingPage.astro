@@ -825,8 +825,20 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
                 <div class="works-grid">
                   {t.impactSection.works.map((work) => (
                     <article class="work-item">
-                      <h3 class="display-list">{work.title}</h3>
+                      <p class="micro-copy font-semibold opacity-65">{work.meta}</p>
+                      <h3 class="display-list mt-2">{work.title}</h3>
                       <p class="font-sans text-[14px] leading-[1.6] mt-3">{work.detail}</p>
+                      {work.url && (
+                        <a
+                          href={work.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="paix-social-link cursor-lens mt-4"
+                          aria-label={`${work.title}: ${t.impactSection.workLinkLabel}`}
+                        >
+                          {t.impactSection.workLinkLabel}
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>

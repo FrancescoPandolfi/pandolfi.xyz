@@ -12,6 +12,9 @@
 - **Eventi sportivi internazionali**: Interfaccia, componenti condivisi e backend per i sistemi che organizzano gli eventi.
 - **Garanzie, ordini e riparazioni**: Piattaforma gestionale con negozio online per i rivenditori: buona parte dell'interfaccia Angular, test end-to-end e parti del backend Java.
 
+## Progetti personali
+- **Rebasilisk** (open source, MIT): Client Git veloce che gira nel browser. Un file Python, uno HTML, nessuna dipendenza. https://github.com/FrancescoPandolfi/rebasilisk
+
 ## Tecnologie
 TypeScript, Angular, Node.js, Python, FastAPI, PostgreSQL, Docker, Playwright & CI/CD.
 
