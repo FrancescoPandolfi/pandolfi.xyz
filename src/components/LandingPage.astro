@@ -14,15 +14,37 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": `${shared.baseUrl}/#portrait`,
+      url: `${shared.baseUrl}/francesco-pandolfi.jpg`,
+      contentUrl: `${shared.baseUrl}/francesco-pandolfi.jpg`,
+      width: 1024,
+      height: 1024,
+      caption: t.hero.portraitAlt,
+      creditText: shared.name,
+      copyrightNotice: `© ${shared.name}`,
+      license: `${shared.baseUrl}/`,
+      acquireLicensePage: `${canonicalUrl}#contact`,
+      creator: { "@id": `${shared.baseUrl}/#person` },
+    },
+    {
       "@type": "Person",
       "@id": `${shared.baseUrl}/#person`,
       name: shared.name,
+      givenName: "Francesco",
+      familyName: "Pandolfi",
+      alternateName: [
+        "Francesco Pandolfi Dev",
+        "Francesco Pandolfi Software Engineer",
+      ],
       jobTitle: shared.role,
       description: t.description,
-      url: canonicalUrl,
-      image: `${shared.baseUrl}/francesco-pandolfi.jpg`,
+      url: `${shared.baseUrl}/`,
+      mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
+      image: { "@id": `${shared.baseUrl}/#portrait` },
       email: `mailto:${shared.email}`,
       taxID: `IT${shared.piva}`,
+      nationality: { "@type": "Country", name: "Italy" },
       sameAs: [shared.linkedin, shared.github],
       knowsLanguage: ["it", "en"],
       knowsAbout: t.knowsAbout,
@@ -35,6 +57,7 @@ const jsonLd = {
           ? `${shared.name} — Consulenza Software & AI`
           : `${shared.name} — Software & AI Consulting`,
       url: canonicalUrl,
+      image: { "@id": `${shared.baseUrl}/#portrait` },
       email: shared.email,
       vatID: `IT${shared.piva}`,
       founder: { "@id": `${shared.baseUrl}/#person` },
@@ -50,14 +73,17 @@ const jsonLd = {
       publisher: { "@id": `${shared.baseUrl}/#person` },
     },
     {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: t.title,
       description: t.description,
       inLanguage: t.inLanguage,
+      dateModified: "2026-12-26",
       isPartOf: { "@id": `${shared.baseUrl}/#website` },
+      mainEntity: { "@id": `${shared.baseUrl}/#person` },
       about: { "@id": `${shared.baseUrl}/#person` },
+      primaryImageOfPage: { "@id": `${shared.baseUrl}/#portrait` },
     },
   ],
 };
@@ -103,6 +129,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:image" content={shared.ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.ogAlt} />
@@ -112,6 +139,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
     <meta name="twitter:title" content={t.title} />
     <meta name="twitter:description" content={t.description} />
     <meta name="twitter:image" content={shared.ogImage} />
+    <meta name="twitter:image:alt" content={t.ogAlt} />
 
     <!-- Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -259,7 +287,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
             <a
               href={shared.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="overlay-menu-link inline-flex items-center gap-3"
               data-menu-link
             >
@@ -274,7 +302,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
             <a
               href={shared.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="overlay-menu-link inline-flex items-center gap-3"
               data-menu-link
             >
@@ -309,16 +337,16 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
             <p class="micro-copy font-semibold tracking-[0.06em] text-ink">
               {t.hero.jpLabel}
             </p>
-            <p class="micro-copy font-semibold tracking-[0.03em] text-ink mt-0.5">
+            <h1 class="micro-copy font-semibold tracking-[0.03em] text-ink mt-0.5">
               {t.hero.microLabel}
-            </p>
+            </h1>
           </div>
 
           <div class="my-auto w-full max-w-[1440px] flex flex-col items-center">
-            <h1 id="hero-title" class="display-hero anim-hero-blur w-full">
+            <p id="hero-title" class="display-hero anim-hero-blur w-full">
               <span class="block">{t.hero.line1}</span>
               <span class="display-hero-line-2">{t.hero.line2}</span>
-            </h1>
+            </p>
 
             <p class="micro-copy hero-subline font-medium text-center mt-5 sm:mt-7 px-4 anim-micro-load">
               <span>{t.hero.subline}</span><span class="agent-caret" aria-hidden="true"></span>
@@ -342,10 +370,12 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
               class="portrait-frame anim-portrait-load w-[280px] sm:w-[360px] lg:w-[420px] aspect-[420/560] overflow-hidden will-change-[clip-path]"
             >
               <img
-                src="/francesco-pandolfi.jpg"
+                src="/francesco-pandolfi-ritratto.jpg"
                 alt={t.hero.portraitAlt}
+                title={t.hero.portraitAlt}
                 width="640"
                 height="640"
+                loading="eager"
                 fetchpriority="high"
                 decoding="async"
                 class="duotone-img w-full h-full object-cover object-[50%_18%]"
@@ -932,7 +962,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
               <a
                 href={shared.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 class="paix-social-link cursor-lens mt-1.5 inline-flex items-center gap-1.5"
               >
                 <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
@@ -943,7 +973,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
               <a
                 href={shared.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 class="paix-social-link cursor-lens inline-flex items-center gap-1.5"
               >
                 <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">

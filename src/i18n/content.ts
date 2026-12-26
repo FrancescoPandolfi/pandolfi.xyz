@@ -1,7 +1,7 @@
 export type Lang = "it" | "en";
 
 export const shared = {
-  baseUrl: "https://www.pandolfi.xyz",
+  baseUrl: "https://francescopandolfi.it",
   name: "Francesco Pandolfi",
   role: "Software & AI Engineer",
   email: "francesco.pan@gmail.com",
@@ -9,7 +9,7 @@ export const shared = {
   linkedin: "https://www.linkedin.com/in/francesco-pandolfi-dev/",
   github: "https://github.com/FrancescoPandolfi",
   piva: "01480410552",
-  ogImage: "https://www.pandolfi.xyz/og-image.png",
+  ogImage: "https://francescopandolfi.it/og-image.jpg",
 };
 
 export interface SiteContent {
@@ -131,7 +131,7 @@ export const content: Record<Lang, SiteContent> = {
       line2: "CON L'AI DENTRO",
       ctaLabel: "→ SCRIVIMI",
       scrollLabel: "SCORRI ↓",
-      portraitAlt: "Ritratto di Francesco Pandolfi",
+      portraitAlt: "Francesco Pandolfi — Software Engineer & AI, freelance",
     },
     manifesto: {
       lines: [
@@ -245,7 +245,7 @@ export const content: Record<Lang, SiteContent> = {
       subline: "HAI UN'IDEA O VUOI UN PARERE? RISPONDO SEMPRE.",
       copyLabel: "[ COPIA EMAIL ]",
       copiedLabel: "[ COPIATA ✓ ]",
-      colophon: `${shared.name.toUpperCase()} — P.IVA ${shared.piva} — PANDOLFI.XYZ`,
+      colophon: `${shared.name.toUpperCase()} — P.IVA ${shared.piva} — FRANCESCOPANDOLFI.IT`,
     },
     serviceTypes: [
       "Estrazione di dati dai documenti",
@@ -301,7 +301,7 @@ export const content: Record<Lang, SiteContent> = {
       line2: "WITH AI INSIDE",
       ctaLabel: "→ EMAIL ME",
       scrollLabel: "SCROLL ↓",
-      portraitAlt: "Portrait of Francesco Pandolfi",
+      portraitAlt: "Francesco Pandolfi — Freelance Software & AI Engineer",
     },
     manifesto: {
       lines: [
@@ -415,7 +415,7 @@ export const content: Record<Lang, SiteContent> = {
         "GOT AN IDEA, OR WANT A SECOND OPINION? I ALWAYS REPLY.",
       copyLabel: "[ COPY EMAIL ]",
       copiedLabel: "[ COPIED ✓ ]",
-      colophon: `${shared.name.toUpperCase()} — VAT IT${shared.piva} — PANDOLFI.XYZ`,
+      colophon: `${shared.name.toUpperCase()} — VAT IT${shared.piva} — FRANCESCOPANDOLFI.IT`,
     },
     serviceTypes: [
       "Data extraction from documents",

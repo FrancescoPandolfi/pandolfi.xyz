@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.pandolfi.xyz",
+  site: "https://francescopandolfi.it",
   compressHTML: true,
   vite: {
     plugins: [tailwindcss()],
