@@ -92,6 +92,44 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 | **Gravatar** | `https://gravatar.com/francescopandolfi` | Created & configured (`2026-12-27`): exact handle `francescopandolfi`, bio, role, `Italy`, official link `https://francescopandolfi.it/`. **Pending:** manual upload of `public/francesco-pandolfi.jpg` as avatar. |
 | **Medium** | `https://medium.com/@francescopandolfi` | Existing account with exact handle `@francescopandolfi`. **Pending:** update bio, portrait photo, and link to `https://francescopandolfi.it/` directly in browser (settings page hit Cloudflare block during automation). |
 
+### How to Use Each Profile (SEO, Entity & Google Images Playbook)
+
+**Golden consistency rules (every profile, current and future):**
+- Always use exact display name **`Francesco Pandolfi`** (never initials or nicknames).
+- Always upload the **same real portrait** (`public/francesco-pandolfi.jpg`) so Google Vision clusters the face across multiple high-authority domains and surfaces it in Google Images / Knowledge Panel.
+- Always link back to the exact canonical URL **`https://francescopandolfi.it/`** (never `pandolfi.xyz`, never `www.`).
+- Whenever creating a new profile, wire its URL into `src/i18n/content.ts` (`shared`), `src/components/LandingPage.astro` (`Person.sameAs`), `public/llms.txt`, and this table.
+
+**Per-platform playbook:**
+1. **DEV Community (`https://dev.to/francescopandolfi`) — Technical authority & fast Google indexing**
+   - Best channel for publishing original technical posts (in English, and optionally Italian) — DEV has very high domain authority and Google indexes articles within hours.
+   - Publish 2–4 deep, practical posts on your real work: e.g., *Rebasilisk* (`"Why I built a zero-dependency Git client in 1 Python file + 1 HTML file"`), deterministic AI document extraction for B2B ERPs, Angular/TypeScript enterprise patterns, Playwright automated checks.
+   - Use targeted tags (`#ai`, `#opensource`, `#git`, `#typescript`, `#angular`, `#python`, `#showdev`).
+   - End every article with a short author sign-off linking to **`https://francescopandolfi.it/`** (and/or GitHub repo) — natural contextual backlinks.
+   - If you ever publish an article on your own site first, set `canonical_url` in DEV frontmatter to point to `francescopandolfi.it`.
+
+2. **Medium (`https://medium.com/@francescopandolfi`) — Second high-DR domain + cross-posting**
+   - First finish profile setup in browser: upload `public/francesco-pandolfi.jpg`, add short bio (`Freelance Software & AI Engineer — Business software & ERPs, with AI inside.`), and write an **About** page linking to `https://francescopandolfi.it/`, GitHub, and LinkedIn.
+   - Cross-post the same articles you publish on DEV.to using Medium’s **"Import a story"** (or set Canonical Link in Story Settings) so there is zero duplicate-content penalty while you gain an extra indexed result on Google for *"Francesco Pandolfi"*.
+   - Submit top articles to big dev publications (e.g., *Towards Data Science*, *Better Programming*, *ITNEXT*, *JavaScript in Plain English*) for strong referral traffic and authority.
+
+3. **LinkedIn (`https://www.linkedin.com/in/francesco-pandolfi-dev/`) — #1 business identity & social proof**
+   - Keep `francescopandolfi.it` in Contact Info, add a **Featured** link card to `https://francescopandolfi.it/` (displays our custom `og-image.jpg`), and mention `https://francescopandolfi.it/` at the end of the **About** section.
+   - Use the crisp minimal `1584×396` cover banner so the profile matches `francescopandolfi.it` visually.
+   - Whenever you ship a Dev.to article, a *Rebasilisk* release, or an AI-in-ERP case study, share a concise LinkedIn post summarizing the takeaway with the link in the post/first comment — drives branded searches (`"Francesco Pandolfi"`) which directly boost Google rankings.
+
+4. **GitHub (`https://github.com/FrancescoPandolfi`) — Developer proof & open-source backlinks**
+   - Keep profile README (`FrancescoPandolfi/FrancescoPandolfi`), sidebar bio, location (`Italy`), real avatar, and website (`https://francescopandolfi.it/`) aligned.
+   - In pinned/public repos (especially `rebasilisk`, `thrust`, `daily-ai-news`, `blade-arena`), keep the author link pointing to `https://francescopandolfi.it/` in each repo’s `README.md` footer and fill the repo **Website** field when relevant.
+
+5. **Gravatar (`https://gravatar.com/francescopandolfi`) — Global avatar & identity hub**
+   - Upload `public/francesco-pandolfi.jpg` at `gravatar.com/profile/avatars` so every WordPress blog comment, Disqus thread, Git/developer service, or newsletter tied to `francesco.pan@gmail.com` automatically displays your real portrait and links back to your profile.
+   - Optionally connect verified accounts (GitHub, LinkedIn) inside Gravatar → *Account verificati* for extra `rel="me"` bidirectional trust signals.
+
+6. **Future high-leverage additions (when ready):**
+   - **YouTube** (`@francescopandolfi`): 1–2 short 2–5 min screen-recorded demos (e.g., *Rebasilisk* demo or AI document extraction in an ERP) with `"Francesco Pandolfi"` in channel name + video description link to `https://francescopandolfi.it/` + thumbnail featuring your portrait. YouTube videos frequently grab top Google SERP & Image slots.
+   - **About.me / X / Crunchbase / Sessionize**: fast extra `sameAs` nodes if needed to push remaining namesake results down page 1.
+
 ---
 
 ## 7. Next High-Impact Actions (Backlog)
@@ -118,6 +156,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - **LinkedIn banners:** Generated 3 minimal `1584×396` cover banner variants matching `francescopandolfi.it` palette (Editorial, Ultra-minimal Swiss, Abstract architectural) awaiting user selection.
 - **Docs & Repo housekeeping:** Added `AGENTS.md` (with mandatory log-update rule) and `docs/SEO_LOG.md`; updated `README.md` and local `AGENTS.local.md` to `francescopandolfi.it`; removed legacy unused `public/og-image.png`.
 - **Typography polish:** Converted all user-facing straight apostrophes `'` to typographic `’` (U+2019) across IT/EN copy (`src/i18n/content.ts`) and `public/llms.txt`, and documented the rule in `AGENTS.md`.
+- **Profile playbook:** Expanded `docs/SEO_LOG.md` Section 6 with concrete usage playbooks for DEV Community, Medium, LinkedIn, GitHub, Gravatar, and future `sameAs` channels.
 
 ### 2026-12-26
 - **Image SEO assets:** Created `public/francesco-pandolfi.jpg` (`1024×1024`), `public/francesco-pandolfi-ritratto.jpg` (`640×640`), and `public/og-image.jpg` (`1200×630`) with embedded EXIF/IPTC/XMP metadata.
