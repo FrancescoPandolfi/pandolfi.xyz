@@ -117,6 +117,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - **New `sameAs` profiles (`86e02ff`):** Set up `https://dev.to/francescopandolfi` and `https://gravatar.com/francescopandolfi`, mapped `https://medium.com/@francescopandolfi`, and added all three to `src/i18n/content.ts`, `src/components/LandingPage.astro` (`Person.sameAs`), and `public/llms.txt`.
 - **LinkedIn banners:** Generated 3 minimal `1584×396` cover banner variants matching `francescopandolfi.it` palette (Editorial, Ultra-minimal Swiss, Abstract architectural) awaiting user selection.
 - **Docs & Repo housekeeping:** Added `AGENTS.md` (with mandatory log-update rule) and `docs/SEO_LOG.md`; updated `README.md` and local `AGENTS.local.md` to `francescopandolfi.it`; removed legacy unused `public/og-image.png`.
+- **Typography polish:** Converted all user-facing straight apostrophes `'` to typographic `’` (U+2019) across IT/EN copy (`src/i18n/content.ts`) and `public/llms.txt`, and documented the rule in `AGENTS.md`.
 
 ### 2026-12-26
 - **Image SEO assets:** Created `public/francesco-pandolfi.jpg` (`1024×1024`), `public/francesco-pandolfi-ritratto.jpg` (`640×640`), and `public/og-image.jpg` (`1200×630`) with embedded EXIF/IPTC/XMP metadata.

@@ -110,10 +110,10 @@ export const content: Record<Lang, SiteContent> = {
     path: "/",
     altPath: "/en/",
     title:
-      "Francesco Pandolfi — Software Engineer & AI, freelance | Software B2B con l'AI dentro",
+      "Francesco Pandolfi — Software Engineer & AI, freelance | Software B2B con l’AI dentro",
     description:
-      "Software engineer freelance. Aiuto aziende e software house a portare l'AI nei gestionali che usano già: meno dati ricopiati a mano e AI collegata ai programmi di tutti i giorni. Sviluppo software B2B da 7 anni.",
-    ogAlt: "Francesco Pandolfi — Software B2B, con l'AI dentro",
+      "Software engineer freelance. Aiuto aziende e software house a portare l’AI nei gestionali che usano già: meno dati ricopiati a mano e AI collegata ai programmi di tutti i giorni. Sviluppo software B2B da 7 anni.",
+    ogAlt: "Francesco Pandolfi — Software B2B, con l’AI dentro",
     nav: {
       ariaLabel: "Navigazione principale",
       menuOpenLabel: "Apri menu",
@@ -131,7 +131,7 @@ export const content: Record<Lang, SiteContent> = {
       microLabel: "FRANCESCO PANDOLFI — SOFTWARE ENGINEER & AI, FREELANCE",
       subline: "DA 7 ANNI SVILUPPO SOFTWARE PER AZIENDE",
       line1: "SOFTWARE B2B,",
-      line2: "CON L'AI DENTRO",
+      line2: "CON L’AI DENTRO",
       ctaLabel: "→ SCRIVIMI",
       scrollLabel: "SCORRI ↓",
       portraitAlt: "Francesco Pandolfi — Software Engineer & AI, freelance",
@@ -142,7 +142,7 @@ export const content: Record<Lang, SiteContent> = {
         "> MENO ERRORI",
         "> PIÙ LAVORO VERO :›",
       ],
-      lead: "Aiuto aziende e software house a portare l'AI nei gestionali che usano già.",
+      lead: "Aiuto aziende e software house a portare l’AI nei gestionali che usano già.",
       pillars: [
         {
           code: "01",
@@ -152,7 +152,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           code: "02",
           label: "Metodo",
-          text: "Ogni risultato dell'AI passa da controlli automatici prima di arrivare a te.",
+          text: "Ogni risultato dell’AI passa da controlli automatici prima di arrivare a te.",
         },
         {
           code: "03",
@@ -163,7 +163,7 @@ export const content: Record<Lang, SiteContent> = {
       ctaInline: "→ PARLIAMO DEL TUO PROGETTO →",
     },
     triptych: {
-      line1: "SE L'AI NON TI SERVE,",
+      line1: "SE L’AI NON TI SERVE,",
       line2: "TE LO DICO",
       captions: [
         "01 / AI NEL GESTIONALE",
@@ -195,7 +195,7 @@ export const content: Record<Lang, SiteContent> = {
       ],
       approachLabel: "CHI SONO:",
       approachHeadline:
-        "Sono Francesco, sviluppatore freelance. Conosco i gestionali dall'interno, quindi so dove l'AI fa risparmiare tempo e dove è meglio una regola semplice.",
+        "Sono Francesco, sviluppatore freelance. Conosco i gestionali dall’interno, quindi so dove l’AI fa risparmiare tempo e dove è meglio una regola semplice.",
     },
     impactSection: {
       jpLabel: "実績",
@@ -205,10 +205,10 @@ export const content: Record<Lang, SiteContent> = {
         {
           problem: "Ricopi ordini a mano?",
           solution:
-            "L'AI li legge e prepara i dati. Tu controlli e confermi.",
+            "L’AI li legge e prepara i dati. Tu controlli e confermi.",
         },
         {
-          problem: "L'AI resta fuori dal gestionale?",
+          problem: "L’AI resta fuori dal gestionale?",
           solution:
             "La collego ai dati e ai programmi con cui lavori ogni giorno.",
         },
@@ -231,7 +231,7 @@ export const content: Record<Lang, SiteContent> = {
           title: "Garanzie, ordini e riparazioni",
           meta: "In team",
           detail:
-            "Una piattaforma con negozio online per i rivenditori. Curo buona parte dell'interfaccia Angular, i test end-to-end e parti del backend Java.",
+            "Una piattaforma con negozio online per i rivenditori. Curo buona parte dell’interfaccia Angular, i test end-to-end e parti del backend Java.",
         },
         {
           title: "Rebasilisk",
@@ -245,14 +245,14 @@ export const content: Record<Lang, SiteContent> = {
     contactSection: {
       marqueeText: "CONTATTI",
       kicker: "SCRIVI DIRETTAMENTE A ME ☟",
-      subline: "HAI UN'IDEA O VUOI UN PARERE? RISPONDO SEMPRE.",
+      subline: "HAI UN’IDEA O VUOI UN PARERE? RISPONDO SEMPRE.",
       copyLabel: "[ COPIA EMAIL ]",
       copiedLabel: "[ COPIATA ✓ ]",
       colophon: `${shared.name.toUpperCase()} — P.IVA ${shared.piva} — FRANCESCOPANDOLFI.IT`,
     },
     serviceTypes: [
       "Estrazione di dati dai documenti",
-      "Integrazione dell'AI nei gestionali",
+      "Integrazione dell’AI nei gestionali",
       "Miglioramento di gestionali esistenti",
     ],
     knowsAbout: [
@@ -317,7 +317,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           code: "01",
           label: "Experience",
-          text: "As part of a team, I've contributed to 40+ ERPs and B2B platforms.",
+          text: "As part of a team, I’ve contributed to 40+ ERPs and B2B platforms.",
         },
         {
           code: "02",
@@ -330,11 +330,11 @@ export const content: Record<Lang, SiteContent> = {
           text: "I work by the project or as a consultant, also inside an existing team.",
         },
       ],
-      ctaInline: "→ LET'S TALK ABOUT YOUR PROJECT →",
+      ctaInline: "→ LET’S TALK ABOUT YOUR PROJECT →",
     },
     triptych: {
-      line1: "IF YOU DON'T NEED AI,",
-      line2: "I'LL TELL YOU",
+      line1: "IF YOU DON’T NEED AI,",
+      line2: "I’LL TELL YOU",
       captions: [
         "01 / AI IN YOUR ERP",
         "02 / DATA FROM DOCUMENTS",
@@ -365,7 +365,7 @@ export const content: Record<Lang, SiteContent> = {
       ],
       approachLabel: "ABOUT ME:",
       approachHeadline:
-        "I'm Francesco, a freelance developer. I know business software from the inside, so I know where AI saves time and where a simple rule works better.",
+        "I’m Francesco, a freelance developer. I know business software from the inside, so I know where AI saves time and where a simple rule works better.",
     },
     impactSection: {
       jpLabel: "実績",
