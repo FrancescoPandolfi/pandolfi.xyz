@@ -88,7 +88,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 | --- | --- | --- |
 | **LinkedIn** | `https://www.linkedin.com/in/francesco-pandolfi-dev/` | Real portrait live; `francescopandolfi.it` in Contact Info. **Pending:** swap cover banner to new minimal `1584×396` design; add `francescopandolfi.it` to Featured & About. |
 | **GitHub** | `https://github.com/FrancescoPandolfi` | Real portrait avatar live; `francescopandolfi.it` in Website; clean English profile `README.md` (no broken badges, no duplicate banner); sidebar bio aligned + `Italy` location set (`2026-12-27`). |
-| **DEV Community** | `https://dev.to/francescopandolfi` | Created & fully configured (`2026-12-27`): exact handle `@francescopandolfi`, real portrait imported from GitHub, bio, stack, `Rebasilisk`, `Italy`, Website `https://francescopandolfi.it/`. |
+| **DEV Community** | `https://dev.to/francescopandolfi` | Created & fully configured (`2026-12-27`): exact handle `@francescopandolfi`, real portrait, bio, stack, `Rebasilisk`, `Italy`, Website `https://francescopandolfi.it/`. **1st article live:** `https://dev.to/francescopandolfi/how-i-built-a-browser-git-client-in-1-python-file-and-1-html-file-no-deps-no-electron-1kc2`. |
 | **Gravatar** | `https://gravatar.com/francescopandolfi` | Completed (`2026-12-27`): exact handle `francescopandolfi`, real portrait avatar uploaded, custom theme matching `francescopandolfi.it` (`#121110` / `#1b1918` / `#f06962`), bio, role, `Italy`, official link `https://francescopandolfi.it/`. Optional: connect Verified Accounts (GitHub/LinkedIn). |
 | **Medium** | `https://medium.com/@francescopandolfi` | Existing account with exact handle `@francescopandolfi`. **Pending:** update bio, portrait photo, and link to `https://francescopandolfi.it/` directly in browser (settings page hit Cloudflare block during automation). |
 
@@ -138,7 +138,8 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - [ ] Optional: connect GitHub & LinkedIn under **Gravatar** *Account verificati* (`rel="me"`).
 - [ ] Update **Medium** (`@francescopandolfi`) avatar, bio, and About link to `https://francescopandolfi.it/`.
 - [ ] Upload chosen minimal cover banner (`1584×396`) on **LinkedIn** + add `https://francescopandolfi.it/` in Featured & About.
-- [ ] Publish 2–3 technical articles on **Dev.to** / **Medium** (e.g., *Rebasilisk* architecture, deterministic AI document extraction in B2B ERPs) linking back to `https://francescopandolfi.it/`.
+- [x] Publish 1st technical article on **DEV.to** (`Rebasilisk` deep dive, `2026-12-27`, linking to `https://francescopandolfi.it/`).
+- [ ] Publish 2nd technical article on **DEV.to** / **Medium** (e.g., deterministic AI document extraction in B2B ERPs) + cross-post *Rebasilisk* to Medium via *Import a story*.
 - [ ] Optional extra `sameAs` profiles: **YouTube** (short *Rebasilisk* / AI ERP demo with portrait thumbnail & "Francesco Pandolfi" in title), **About.me**, **X / Twitter**, **Crunchbase**, **Sessionize**.
 - [ ] Backlink & PR push: share *Rebasilisk* on `r/ItalyInformatica` / `r/git` / LinkedIn; pitch Italian tech podcasts (*Gitbar*, *PointerPodcast*, *Schrödinger Hat*).
 - [ ] Monitor Search Console `Profile page` validation result and impressions/clicks on `francescopandolfi.it` after 2–4 weeks.
@@ -158,6 +159,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - **Docs & Repo housekeeping:** Added `AGENTS.md` (with mandatory log-update rule) and `docs/SEO_LOG.md`; updated `README.md` and local `AGENTS.local.md` to `francescopandolfi.it`; removed legacy unused `public/og-image.png`.
 - **Typography polish:** Converted all user-facing straight apostrophes `'` to typographic `’` (U+2019) across IT/EN copy (`src/i18n/content.ts`) and `public/llms.txt`, and documented the rule in `AGENTS.md`.
 - **Profile playbook:** Expanded `docs/SEO_LOG.md` Section 6 with concrete usage playbooks for DEV Community, Medium, LinkedIn, GitHub, Gravatar, and future `sameAs` channels.
+- **First DEV.to article published:** Published *"How I built a browser Git client in 1 Python file and 1 HTML file (no deps, no Electron)"* at `https://dev.to/francescopandolfi/how-i-built-a-browser-git-client-in-1-python-file-and-1-html-file-no-deps-no-electron-1kc2` with tags `#showdev #git #python #opensource`, native GitHub repo embed, and natural backlink `[Francesco Pandolfi](https://francescopandolfi.it/)`.
 - **Gravatar completed:** Verified real portrait avatar live on `https://gravatar.com/francescopandolfi` and applied custom theme matching `francescopandolfi.it` (`#121110` background, `#1b1918` surface, `#f06962` coral accent).
 
 ### 2026-12-26
