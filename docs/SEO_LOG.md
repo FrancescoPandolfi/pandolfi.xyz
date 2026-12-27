@@ -44,8 +44,8 @@ Key files: `astro.config.mjs`, `src/i18n/content.ts`, `src/components/LandingPag
   - `ProfilePage` (`#webpage`) with `mainEntity`, `about`, `primaryImageOfPage`, and **full ISO 8601 DateTime** `dateModified` (e.g. `"2026-12-27T20:35:00+01:00"` — required by Google `ProfilePage` validator).
 - **Outbound Identity Links:** LinkedIn and GitHub anchors use `rel="me noopener noreferrer"`.
 - **Sitemap & Crawl Directives:**
-  - `public/sitemap.xml` includes `xmlns:xhtml` (`hreflang`) and `xmlns:image` entries for all 3 key images (`francesco-pandolfi.jpg`, `francesco-pandolfi-ritratto.jpg`, `og-image.jpg`).
-  - `public/robots.txt` allows all crawlers and points to `https://francescopandolfi.it/sitemap.xml`.
+  - `public/sitemap.xml` includes `xmlns:xhtml` (`hreflang`) and `xmlns:image` entries for `francesco-pandolfi.jpg` and `og-image.jpg` (excluding the engraved hero artwork `francesco-pandolfi-ritratto.jpg`).
+  - `public/robots.txt` allows all crawlers, points to `https://francescopandolfi.it/sitemap.xml`, and explicitly disallows `Googlebot-Image` from indexing `/francesco-pandolfi-ritratto.jpg` so Google Images and SERP thumbnails surface only the real color photo (`francesco-pandolfi.jpg`) while preserving the engraved duotone hero on the site.
   - `public/llms.txt` provides structured AI-search summary with canonical URLs, portrait URL, and official profiles.
 
 ---
@@ -151,6 +151,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 ## 8. Changelog
 
 ### 2026-12-28
+- **Google Images / SERP thumbnail consolidation (zero visual change):** Kept the original engraved coral hero (`francesco-pandolfi-ritratto.jpg`) untouched on the site, disallowed `Googlebot-Image` from indexing `/francesco-pandolfi-ritratto.jpg` in `public/robots.txt`, and removed it from `public/sitemap.xml` so Google Images and Search thumbnails show only the real color portrait (`francesco-pandolfi.jpg`, already indexed with Google’s `Su licenza` badge).
 - **Second DEV.to article published:** Published *"Putting AI inside a B2B ERP without breaking accounting: deterministic checks + human-in-the-loop"* at `https://dev.to/francescopandolfi/putting-ai-inside-a-b2b-erp-without-breaking-accounting-deterministic-checks-human-in-the-loop-47cb` with tags `#ai #architecture #python #typescript` and natural backlinks `[Francesco Pandolfi](https://francescopandolfi.it/)` + `francescopandolfi.it`.
 
 ### 2026-12-27

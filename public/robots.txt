@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /francesco-pandolfi-ritratto.jpg
+
 Sitemap: https://francescopandolfi.it/sitemap.xml

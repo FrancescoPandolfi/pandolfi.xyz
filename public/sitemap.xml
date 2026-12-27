@@ -13,10 +13,7 @@
     <image:image>
       <image:loc>https://francescopandolfi.it/og-image.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://francescopandolfi.it/francesco-pandolfi-ritratto.jpg</image:loc>
-    </image:image>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -31,7 +28,7 @@
     <image:image>
       <image:loc>https://francescopandolfi.it/og-image.jpg</image:loc>
     </image:image>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
