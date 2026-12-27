@@ -8,6 +8,9 @@ export const shared = {
   emailLines: ["FRANCESCO.PAN", "@GMAIL.", "COM"],
   linkedin: "https://www.linkedin.com/in/francesco-pandolfi-dev/",
   github: "https://github.com/FrancescoPandolfi",
+  devto: "https://dev.to/francescopandolfi",
+  gravatar: "https://gravatar.com/francescopandolfi",
+  medium: "https://medium.com/@francescopandolfi",
   piva: "01480410552",
   ogImage: "https://francescopandolfi.it/og-image.jpg",
 };
