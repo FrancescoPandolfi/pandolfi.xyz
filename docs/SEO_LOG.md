@@ -89,7 +89,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 | **LinkedIn** | `https://www.linkedin.com/in/francesco-pandolfi-dev/` | Real portrait live; `francescopandolfi.it` in Contact Info. **Pending:** swap cover banner to new minimal `1584×396` design; add `francescopandolfi.it` to Featured & About. |
 | **GitHub** | `https://github.com/FrancescoPandolfi` | Real portrait avatar live; `francescopandolfi.it` in Website; clean English profile `README.md` (no broken badges, no duplicate banner); sidebar bio aligned + `Italy` location set (`2026-12-27`). |
 | **DEV Community** | `https://dev.to/francescopandolfi` | Created & fully configured (`2026-12-27`): exact handle `@francescopandolfi`, real portrait imported from GitHub, bio, stack, `Rebasilisk`, `Italy`, Website `https://francescopandolfi.it/`. |
-| **Gravatar** | `https://gravatar.com/francescopandolfi` | Created & configured (`2026-12-27`): exact handle `francescopandolfi`, bio, role, `Italy`, official link `https://francescopandolfi.it/`. **Pending:** manual upload of `public/francesco-pandolfi.jpg` as avatar. |
+| **Gravatar** | `https://gravatar.com/francescopandolfi` | Completed (`2026-12-27`): exact handle `francescopandolfi`, real portrait avatar uploaded, custom theme matching `francescopandolfi.it` (`#121110` / `#1b1918` / `#f06962`), bio, role, `Italy`, official link `https://francescopandolfi.it/`. Optional: connect Verified Accounts (GitHub/LinkedIn). |
 | **Medium** | `https://medium.com/@francescopandolfi` | Existing account with exact handle `@francescopandolfi`. **Pending:** update bio, portrait photo, and link to `https://francescopandolfi.it/` directly in browser (settings page hit Cloudflare block during automation). |
 
 ### How to Use Each Profile (SEO, Entity & Google Images Playbook)
@@ -123,7 +123,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
    - In pinned/public repos (especially `rebasilisk`, `thrust`, `daily-ai-news`, `blade-arena`), keep the author link pointing to `https://francescopandolfi.it/` in each repo’s `README.md` footer and fill the repo **Website** field when relevant.
 
 5. **Gravatar (`https://gravatar.com/francescopandolfi`) — Global avatar & identity hub**
-   - Upload `public/francesco-pandolfi.jpg` at `gravatar.com/profile/avatars` so every WordPress blog comment, Disqus thread, Git/developer service, or newsletter tied to `francesco.pan@gmail.com` automatically displays your real portrait and links back to your profile.
+   - Real portrait (`public/francesco-pandolfi.jpg`) and custom `francescopandolfi.it` theme (`#121110` / `#1b1918` / `#f06962`) are live, so every WordPress blog comment, Disqus thread, Git/developer service, or newsletter tied to `francesco.pan@gmail.com` automatically displays your real portrait and links back to your profile.
    - Optionally connect verified accounts (GitHub, LinkedIn) inside Gravatar → *Account verificati* for extra `rel="me"` bidirectional trust signals.
 
 6. **Future high-leverage additions (when ready):**
@@ -134,7 +134,8 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 
 ## 7. Next High-Impact Actions (Backlog)
 
-- [ ] Upload `public/francesco-pandolfi.jpg` on **Gravatar** (`gravatar.com/profile/avatars`).
+- [x] Upload `public/francesco-pandolfi.jpg` on **Gravatar** (`gravatar.com/profile/avatars`) and apply matching custom theme.
+- [ ] Optional: connect GitHub & LinkedIn under **Gravatar** *Account verificati* (`rel="me"`).
 - [ ] Update **Medium** (`@francescopandolfi`) avatar, bio, and About link to `https://francescopandolfi.it/`.
 - [ ] Upload chosen minimal cover banner (`1584×396`) on **LinkedIn** + add `https://francescopandolfi.it/` in Featured & About.
 - [ ] Publish 2–3 technical articles on **Dev.to** / **Medium** (e.g., *Rebasilisk* architecture, deterministic AI document extraction in B2B ERPs) linking back to `https://francescopandolfi.it/`.
@@ -157,6 +158,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - **Docs & Repo housekeeping:** Added `AGENTS.md` (with mandatory log-update rule) and `docs/SEO_LOG.md`; updated `README.md` and local `AGENTS.local.md` to `francescopandolfi.it`; removed legacy unused `public/og-image.png`.
 - **Typography polish:** Converted all user-facing straight apostrophes `'` to typographic `’` (U+2019) across IT/EN copy (`src/i18n/content.ts`) and `public/llms.txt`, and documented the rule in `AGENTS.md`.
 - **Profile playbook:** Expanded `docs/SEO_LOG.md` Section 6 with concrete usage playbooks for DEV Community, Medium, LinkedIn, GitHub, Gravatar, and future `sameAs` channels.
+- **Gravatar completed:** Verified real portrait avatar live on `https://gravatar.com/francescopandolfi` and applied custom theme matching `francescopandolfi.it` (`#121110` background, `#1b1918` surface, `#f06962` coral accent).
 
 ### 2026-12-26
 - **Image SEO assets:** Created `public/francesco-pandolfi.jpg` (`1024×1024`), `public/francesco-pandolfi-ritratto.jpg` (`640×640`), and `public/og-image.jpg` (`1200×630`) with embedded EXIF/IPTC/XMP metadata.
