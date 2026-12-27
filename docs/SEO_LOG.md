@@ -88,7 +88,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 | --- | --- | --- |
 | **LinkedIn** | `https://www.linkedin.com/in/francesco-pandolfi-dev/` | Real portrait live; `francescopandolfi.it` in Contact Info, **About**, and **Featured** (with `og-image.jpg` preview card, `2026-12-27`). **Pending:** swap cover banner to new minimal `1584×396` design if desired. |
 | **GitHub** | `https://github.com/FrancescoPandolfi` | Real portrait avatar live; `francescopandolfi.it` in Website; clean English profile `README.md`; sidebar bio aligned + `Italy` location; author backlinks to `https://francescopandolfi.it/` added in READMEs of all 4 pinned repos (`rebasilisk`, `thrust`, `daily-ai-news`, `blade-arena`, `2026-12-27`). |
-| **DEV Community** | `https://dev.to/francescopandolfi` | Created & fully configured (`2026-12-27`): exact handle `@francescopandolfi`, real portrait, bio, stack, `Rebasilisk`, `Italy`, Website `https://francescopandolfi.it/`. **1st article live:** `https://dev.to/francescopandolfi/how-i-built-a-browser-git-client-in-1-python-file-and-1-html-file-no-deps-no-electron-1kc2`. |
+| **DEV Community** | `https://dev.to/francescopandolfi` | Created & fully configured (`2026-12-27`): exact handle `@francescopandolfi`, real portrait, bio, stack, `Rebasilisk`, `Italy`, Website `https://francescopandolfi.it/`. **2 articles live:** (1) *Rebasilisk* (`.../how-i-built-a-browser-git-client-in-1-python-file-and-1-html-file-no-deps-no-electron-1kc2`), (2) *B2B ERP AI* (`.../putting-ai-inside-a-b2b-erp-without-breaking-accounting-deterministic-checks-human-in-the-loop-47cb`). |
 | **Gravatar** | `https://gravatar.com/francescopandolfi` | Completed (`2026-12-27`): exact handle `francescopandolfi`, real portrait avatar uploaded, custom theme matching `francescopandolfi.it` (`#121110` / `#1b1918` / `#f06962`), bio, role, `Italy`, official link `https://francescopandolfi.it/`. Optional: connect Verified Accounts (GitHub/LinkedIn). |
 | **Medium** | `https://medium.com/@francescopandolfi` | Existing account with exact handle `@francescopandolfi`. **Pending:** update bio, portrait photo, and link to `https://francescopandolfi.it/` directly in browser (settings page hit Cloudflare block during automation). |
 
@@ -141,7 +141,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 - [x] Add `Francesco Pandolfi` → `https://francescopandolfi.it/` author backlinks to all 4 pinned GitHub repos (`rebasilisk`, `thrust`, `daily-ai-news`, `blade-arena`, `2026-12-27`).
 - [ ] Upload chosen minimal cover banner (`1584×396`) on **LinkedIn** (if not already uploaded).
 - [x] Publish 1st technical article on **DEV.to** (`Rebasilisk` deep dive, `2026-12-27`, linking to `https://francescopandolfi.it/`).
-- [ ] Publish 2nd technical article on **DEV.to** / **Medium** (e.g., deterministic AI document extraction in B2B ERPs) + cross-post *Rebasilisk* to Medium via *Import a story*.
+- [x] Publish 2nd technical article on **DEV.to** (deterministic AI + human-in-the-loop in B2B ERPs, `2026-12-28`, linking to `https://francescopandolfi.it/`).
 - [ ] Optional extra `sameAs` profiles: **YouTube** (short *Rebasilisk* / AI ERP demo with portrait thumbnail & "Francesco Pandolfi" in title), **About.me**, **X / Twitter**, **Crunchbase**, **Sessionize**.
 - [ ] Backlink & PR push: share *Rebasilisk* on `r/ItalyInformatica` / `r/git` / LinkedIn; pitch Italian tech podcasts (*Gitbar*, *PointerPodcast*, *Schrödinger Hat*).
 - [ ] Monitor Search Console `Profile page` validation result and impressions/clicks on `francescopandolfi.it` after 2–4 weeks.
@@ -149,6 +149,9 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 ---
 
 ## 8. Changelog
+
+### 2026-12-28
+- **Second DEV.to article published:** Published *"Putting AI inside a B2B ERP without breaking accounting: deterministic checks + human-in-the-loop"* at `https://dev.to/francescopandolfi/putting-ai-inside-a-b2b-erp-without-breaking-accounting-deterministic-checks-human-in-the-loop-47cb` with tags `#ai #architecture #python #typescript` and natural backlinks `[Francesco Pandolfi](https://francescopandolfi.it/)` + `francescopandolfi.it`.
 
 ### 2026-12-27
 - **GSC Change of Address:** Retried and confirmed `https://www.pandolfi.xyz/` → `francescopandolfi.it` (`Validation passed`, `This site is currently moving`).
