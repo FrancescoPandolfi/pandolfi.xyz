@@ -155,11 +155,11 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
       document.documentElement.classList.add("has-js");
     </script>
 
-    <!-- Fonts: Agentic Serif (Instrument Serif) + JetBrains Mono + Inter -->
+    <!-- Fonts: Agentic Serif (Instrument Serif) + JetBrains Mono + Instrument Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -443,7 +443,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
 
             <div data-parallax="0.12" class="w-full will-change-transform">
               <div class="reveal-up mt-10 sm:mt-12 w-full flex flex-col items-center" style="--delay: 90ms;">
-                <p class="font-sans text-[15px] sm:text-[17px] leading-[1.6] text-ink max-w-[56ch] text-center font-normal">
+                <p class="font-sans text-[17px] sm:text-[20px] leading-[1.6] text-ink max-w-[56ch] text-center font-normal">
                   {t.manifesto.lead}
                 </p>
 
@@ -455,7 +455,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
                         <span aria-hidden="true" class="opacity-45">/</span>
                         <span>{pillar.label}</span>
                       </p>
-                      <p class="font-sans text-[13.5px] leading-[1.6] text-ink/95 font-normal">
+                      <p class="font-sans text-[15px] leading-[1.6] text-ink/95 font-normal">
                         {pillar.text}
                       </p>
                     </div>
@@ -853,7 +853,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
                   {t.impactSection.services.map((service) => (
                     <article class="service-row">
                       <h3 class="display-service">{service.problem}</h3>
-                      <p class="font-sans text-[15px] sm:text-[16px] leading-[1.6]">{service.solution}</p>
+                      <p class="font-sans text-[16px] sm:text-[18px] leading-[1.6]">{service.solution}</p>
                     </article>
                   ))}
                 </div>
@@ -864,7 +864,7 @@ const marqueeCopies = [0, 1, 2, 3, 4, 5];
                     <article class="work-item">
                       <p class="micro-copy font-semibold opacity-65">{work.meta}</p>
                       <h3 class="display-list mt-2">{work.title}</h3>
-                      <p class="font-sans text-[14px] leading-[1.6] mt-3">{work.detail}</p>
+                      <p class="font-sans text-[15px] sm:text-[16px] leading-[1.6] mt-3">{work.detail}</p>
                       {work.url && (
                         <a
                           href={work.url}
