@@ -151,6 +151,7 @@ All profiles below are wired into `src/i18n/content.ts`, `Person.sameAs` in `src
 ## 8. Changelog
 
 ### 2026-12-28
+- **Contact email updated to `ciao@francescopandolfi.it`:** Updated `shared.email` and `shared.emailLines` (`["CIAO@", "FRANCESCO", "PANDOLFI.IT"]`) in `src/i18n/content.ts` (updating all `mailto:` CTAs, copy button, and JSON-LD `Person.email` / `ProfessionalService.email`), updated `public/llms.txt`, and bumped `ProfilePage.dateModified` to `"2026-12-28T10:42:00+01:00"`.
 - **Google Images / SERP thumbnail consolidation (zero visual change):** Kept the original engraved coral hero (`francesco-pandolfi-ritratto.jpg`) untouched on the site, disallowed `Googlebot-Image` from indexing `/francesco-pandolfi-ritratto.jpg` in `public/robots.txt`, and removed it from `public/sitemap.xml` so Google Images and Search thumbnails show only the real color portrait (`francesco-pandolfi.jpg`, already indexed with Google’s `Su licenza` badge).
 - **Second DEV.to article published:** Published *"Putting AI inside a B2B ERP without breaking accounting: deterministic checks + human-in-the-loop"* at `https://dev.to/francescopandolfi/putting-ai-inside-a-b2b-erp-without-breaking-accounting-deterministic-checks-human-in-the-loop-47cb` with tags `#ai #architecture #python #typescript` and natural backlinks `[Francesco Pandolfi](https://francescopandolfi.it/)` + `francescopandolfi.it`.
 

@@ -21,7 +21,7 @@ TypeScript, Angular, Node.js, Python, FastAPI, PostgreSQL, Docker, Playwright & 
 ## Contatti & Dati Legali
 - Sito web: https://francescopandolfi.it/ (EN: https://francescopandolfi.it/en/)
 - Foto ritratto: https://francescopandolfi.it/francesco-pandolfi.jpg
-- Email: francesco.pan@gmail.com
+- Email: ciao@francescopandolfi.it
 - LinkedIn: https://www.linkedin.com/in/francesco-pandolfi-dev/
 - GitHub: https://github.com/FrancescoPandolfi
 - DEV Community: https://dev.to/francescopandolfi
